@@ -7,6 +7,7 @@ A small website for sizing stone wall lamps, live at [lamps.everyness.studio](ht
 ## What it does
 
 - Lets you change height, width and depth separately, or keep the proportions. Edge angles are worked out again for the new shape. Slab thickness, hook pockets and keyholes stay the same size, and the pieces around them adjust so the joints still meet.
+- Lets you pick the stone for each lamp, or for each colour in a mixed lamp, from a list with small pictures. The lit picture is painted with that stone, with the veins running round the corners.
 - Shows a cutting drawing with sizes in mm, at page size or true size, a side view of every angled edge, and how the pieces meet.
 - Joins corners at an angle, with an unfolded layout so the veins can run round them.
 - Shows the bulb, holder and hook bar behind the stone from the front, side, above and below, and warns when the bulb is too close.
@@ -32,7 +33,12 @@ This repo is the master copy. Every change is made here first, on the `main` bra
 | `public/calc.js` | The sums: sizes, weight and stone. It uses no page code, so you can reuse it elsewhere |
 | `public/fit.js` | Where the light sits behind the stone, with typical bulb sizes |
 | `public/lamps.js` | The 22 lamps and all their pieces |
-| `public/img/` | A picture of each lamp |
+| `public/art.js` | Each lamp picture as shapes, ready to be painted with any stone |
+| `public/stones.js` | The list of stones and their edge colours |
+| `public/stones/` | A repeating texture for each stone, 900 mm across, and its small picture |
+| `public/img/` | A small picture of each lamp for the strip at the top |
+
+The stone names follow the onyx range on [glaze.ae](https://glaze.ae/en/products/onyx). The textures are drawn from scratch to look like each type. They are not Glaze's photos, and this project is not connected to Glaze.
 
 ## Add or change a lamp
 

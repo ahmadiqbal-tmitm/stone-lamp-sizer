@@ -4,7 +4,7 @@
 <meta property="og:title" content="Stone lamp sizer"><meta property="og:description" content="Size 22 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost."><meta property="og:url" content="https://lamps.everyness.studio/">
 <!-- Delete the next line when you want Google to list the site -->
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/9.webp?v=de307c92">
+<link rel="icon" href="img/9.webp?v=e79ba9f0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -47,7 +47,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 .sr b{font-size:26px;line-height:1.15;display:block}.sr .name{display:flex;gap:8px;align-items:center;font-weight:600}.dot{width:16px;height:16px;border-radius:50%;border:1px solid #0003;flex:none}
 .tot{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px}.tot b{font-size:28px;line-height:1.1}
 .tick{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600}
-@media(max-width:640px){.work{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;height:440px}}
+#stn{display:grid;gap:14px}.sp{position:relative}.sp .cur{display:flex;gap:12px;align-items:center;width:100%;min-height:64px;padding:6px 14px 6px 6px;border:1px solid var(--soft);border-radius:8px;background:var(--field);text-align:left;font-weight:600}.sp .cur::after{content:'';width:10px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);margin-left:auto;flex:none}.sp .cur[aria-expanded=true]::after{transform:rotate(225deg) translate(-3px,-3px)}
+.sp img{width:78px;height:52px;object-fit:cover;border-radius:5px;flex:none;display:block;background:var(--wash)}.sp .cur small,.sl small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.sl{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:min(420px,60vh);overflow-y:auto;overscroll-behavior:contain;background:var(--field);border:1px solid var(--soft);border-radius:8px;box-shadow:0 12px 32px #0004;padding:6px}.sl[hidden]{display:none}
+.sl h4{margin:10px 6px 4px;font-size:14px;color:var(--soft);font-weight:600}.sl .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px}.sl button{display:flex;gap:12px;align-items:center;border:0;border-radius:6px;background:none;text-align:left;padding:5px;min-height:62px;line-height:1.25}.sl button:hover{background:var(--wash)}.sl button[aria-selected=true]{background:var(--act);color:var(--on)}.sl button[aria-selected=true] small{color:inherit}
+#sth{font-size:14px;margin-top:-6px}#sth a{color:var(--act);font-weight:600}.pick .t{position:relative}.pick .bd{position:absolute;right:4px;bottom:2px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;object-fit:cover;transform:none}.pick .bd[hidden]{display:none}@media(min-width:641px){.stage{position:sticky;top:0;align-self:start;height:clamp(460px,100vh,780px);min-height:0}}
+.dot{background-size:cover}
+@media(max-width:640px){.room{width:86px!important}.work{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;height:440px}}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.sr{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
 <header class="wall"><div class="top"><h1>Stone lamp sizer</h1><p>Pick a style, set its size, and everything else follows.</p></div>
@@ -57,6 +63,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 <div class="stage" id="stage"></div>
 <div class="panel">
  <div><h2 id="name"></h2><p id="desc" style="margin-top:8px"></p></div>
+ <div id="stn"></div><p class="soft" id="sth"></p>
  <div class="hrow"><div><label for="h">Height</label><span class="unit"><input type="text" inputmode="decimal" id="h" data-size="h" autocomplete="off"><i>mm</i></span><input type="range" id="hr" data-size="h" aria-label="Height slider"></div>
  <div><label for="w">Width</label><span class="unit"><input type="text" inputmode="decimal" id="w" data-size="w" autocomplete="off"><i>mm</i></span><input type="range" id="wr" data-size="w" aria-label="Width slider"></div>
  <div><label for="d">Depth</label><span class="unit"><input type="text" inputmode="decimal" id="d" data-size="d" autocomplete="off"><i>mm</i></span><input type="range" id="dr" data-size="d" aria-label="Depth slider"></div></div>
@@ -116,28 +123,37 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 </main>
 <footer class="wall band"><div class="in"><p style="max-width:70ch">These are design drawings, and none of the lamps has been built or tested yet. Make one in card or MDF first, use LED bulbs only, and have an electrician do the wiring.</p></div></footer>
 
-<script src="lamps.js?v=4b4c37af"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
+<script src="stones.js?v=cb4b1aa1"></script><script src="art.js?v=e15056f3"></script><script src="lamps.js?v=4b4c37af"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
 <script>
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(LAMPS.map(l=>[l.n,l]));
-const ST={honey:['Honey onyx','#e9b464'],white:['White onyx or quartzite','#f6efe4'],green:['Green onyx','#5fa777'],honey10:['Honey onyx, 10 mm','#e9b464'],green10:['Green onyx, 10 mm','#5fa777'],white10:['White onyx or quartzite, 10 mm','#f6efe4']};
+for(const l of LAMPS)for(const p of l.pieces)p.name=p.name.replace('Green centre','Centre').replace('White wing','Wing').replace('Green piece','Middle ring piece'); // the colours are now yours to pick
+const GEN={honey:['Honey onyx','onyx-miele-honey-cc'],white:['White onyx or quartzite','onyx-white'],green:['Green onyx','onyx-green-cc']},SB=Object.fromEntries(STONES.map(s=>[s.k,s]));
+const ST={},TX={},TEN=s=>/10$/.test(s),stem=s=>s.replace(/-?10$/,''); // TX says which stone texture a choice is drawn with
+for(const x of ['','10']){const mm=x?', 10 mm':'';for(const g in GEN){ST[g+x]=[GEN[g][0]+mm];TX[g+x]=GEN[g][1]}for(const s of STONES){const k=s.k+(x&&'-10');ST[k]=[s.n+mm];TX[k]=s.k}}
+const pickOf=(n,b)=>{const v=S.lamp[n]?.s?.[b];return v&&ST[v]?v:b},tn=(n,b)=>SB[TX[pickOf(n,b)]];
 const S={sel:9,waste:25,price:{},lamp:{},mode:'fit',keep:false},f3=v=>(+v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:3}),f1=v=>(Math.round(v*10)/10).toLocaleString('en',{maximumFractionDigits:1}),f0=v=>Math.round(v).toLocaleString('en');
 const n1=v=>String(Math.round(v*10)/10),num=t=>{const s=String(t).trim().replace(/,(?=\d{3}\b)/g,'').replace(',','.');return s===''||isNaN(+s)?null:+s};
 const st=n=>S.lamp[n]||(S.lamp[n]={}),zOf=n=>full(by[n],st(n)),hOf=n=>zOf(n).h,qOf=n=>st(n).q||0;
-const ord=(n,c=qOf(n))=>order(by[n],zOf(n),c,S.waste),f2=v=>(+v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ord=(n,c=qOf(n))=>{const a=order(by[n],zOf(n),c,S.waste),o={};for(const b in a){const s=pickOf(n,b);if(!o[s])o[s]=a[b];else for(const f of ['net','m2','ft'])o[s][f]+=a[b][f]}return o},f2=v=>(+v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
 const cost=o=>{let c=0;for(const s in o){if(S.price[s]==null)return null;c+=o[s].m2*S.price[s]}return c};
 const aed=c=>c==null?'Add a price':'AED '+f0(c),sum=(o,k)=>Object.values(o).reduce((a,b)=>a+b[k],0);
 const LIM={h:[80,2000,'height'],w:[40,2000,'width'],d:[30,600,'depth']},okS=(a,v)=>v!=null&&v>=LIM[a][0]&&v<=LIM[a][1],okQ=v=>v!=null&&v>=0&&v<=9999&&Number.isInteger(v);
 
 // ---- picture on the wall
-const img=(l,j,k,x,y)=>{const [iw,ih,ox,oy]=l.img;return `<image href="img/${l.n}.webp?v=de307c92" preserveAspectRatio="none" x="${x-ox*j}" y="${y-oy*k}" width="${iw*j}" height="${ih*k}"/>`};
+// every face of the lamp is painted with the chosen stone. The same sheet of stone runs across neighbouring faces, so the veins turn the corners
+let artKey='';
+const alt=(l,h,w)=>`${l.name} in ${Object.keys(l.base).map(b=>ST[pickOf(l.n,b)][0]).join(' and ')}, lit, ${n1(h)} mm tall and ${n1(w)} mm wide`;
+const art=l=>`<defs><radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".38" stop-color="#ffd58c" stop-opacity=".2"/><stop offset=".62" stop-color="#7a4210" stop-opacity=".06"/><stop offset="1" stop-color="#231106" stop-opacity=".43"/></radialGradient>${Object.keys(l.base).map(b=>`<pattern id="x-${b}" patternUnits="userSpaceOnUse" width="900" height="900"><image href="${'stones/'+tn(l.n,b).k+'.webp?v=78989933'}" width="900.5" height="900.5" preserveAspectRatio="none"/></pattern>`).join('')}</defs><g transform="translate(110 110)">${ART[l.n].replace(/@(\w+)(?:\.(\w))?@/g,(m,b,c)=>c?tn(l.n,b)[c]:'x-'+b)}</g>`;
 function stage(){
  const l=by[S.sel],z=zOf(l.n),{h,w}=z,k=h/l.H,j=w/l.W,b=$('stage').getBoundingClientRect(),V=Math.max(l.H*1.75,h*b.height/(b.height-275),(w+l.D*j*.5)*b.height/(b.width-90),l.W*1.6*b.height/b.width),W=V*b.width/b.height,p=V/b.height;
  const x=W/2-w/2,y=(b.height/2-72)*p+h/2,a=x-26*p,c=y+30*p,L=`stroke="#fff" stroke-width="${1.5*p}"`,t=8*p;
  const dim=`<path d="M${a} ${y}V${y-h}M${a-t} ${y}h${2*t}M${a-t} ${y-h}h${2*t}M${x} ${c}h${w}M${x} ${c-t}v${2*t}M${x+w} ${c-t}v${2*t}" fill="none" ${L}/><text x="${a-12*p}" y="${y-h/2}" font-size="${17*p}" text-anchor="middle" transform="rotate(-90 ${a-12*p} ${y-h/2})">${n1(h)} mm</text><text x="${x+w/2}" y="${c+24*p}" font-size="${17*p}" text-anchor="middle">${n1(w)} mm</text>`;
  const R=2700,rw=1750,cy=R-1650;
- $('stage').innerHTML=`<svg viewBox="0 0 ${W} ${V}" role="img" aria-label="${l.name}, lit, ${n1(h)} mm tall and ${n1(w)} mm wide">${img(l,j,k,x,y)}${dim}</svg>
- <div class="room"><svg viewBox="0 0 ${rw} ${R}" role="img" aria-label="The lamp on a wall 2.7 metres high beside a person 1.7 metres tall"><rect width="${rw}" height="${R}" fill="#6b5750"/><path d="M0 ${R-15}H${rw}" stroke="#cbb8ae" stroke-width="30"/><g fill="#d9c8bf"><circle cx="1290" cy="${R-1590}" r="110"/><path d="M1290 ${R-1450}c-170 0-215 90-215 230v440h80V${R-1080}l25 1065h95l15-600 15 600h95l25-1065v300h80v-440c0-140-45-230-215-230z"/></g>${img(l,j,k,560-w/2,cy+h/2)}</svg><p>2.7 m wall, 1.7 m person</p></div>`;
+ const pos=`translate(${x-l.img[2]*j} ${y-l.img[3]*k}) scale(${j} ${k})`,X0=560-w/2,Y0=cy+h/2,pos2=`translate(${X0-l.img[2]*j} ${Y0-l.img[3]*k}) scale(${j} ${k})`,key=l.n+Object.keys(l.base).map(b=>pickOf(l.n,b)).join();
+ if(key===artKey){const v=$('stage').firstElementChild;v.setAttribute('viewBox',`0 0 ${W} ${V}`);v.setAttribute('aria-label',alt(l,h,w));$('art').parentNode.setAttribute('transform',pos);$('art2').setAttribute('transform',pos2);$('dim').innerHTML=dim;return}
+ artKey=key;$('stage').innerHTML=`<svg viewBox="0 0 ${W} ${V}" role="img" aria-label="${alt(l,h,w)}"><g transform="${pos}"><g id="art">${art(l)}</g></g><g id="dim">${dim}</g></svg>
+ <div class="room"><svg viewBox="0 0 ${rw} ${R}" role="img" aria-label="The lamp on a wall 2.7 metres high beside a person 1.7 metres tall"><rect width="${rw}" height="${R}" fill="#6b5750"/><path d="M0 ${R-15}H${rw}" stroke="#cbb8ae" stroke-width="30"/><g fill="#d9c8bf"><circle cx="1290" cy="${R-1590}" r="110"/><path d="M1290 ${R-1450}c-170 0-215 90-215 230v440h80V${R-1080}l25 1065h95l15-600 15 600h95l25-1065v300h80v-440c0-140-45-230-215-230z"/></g><g id="art2" transform="${pos2}"><use href="#art"/></g></svg><p>2.7 m wall, 1.7 m person</p></div>`;
 }
 new ResizeObserver(()=>{stage();pieces()}).observe($('stage'));
 
@@ -149,7 +165,7 @@ function dv(a,b,x,e,u){const s=x<e?-1:1,t=n1(Math.abs(b-a)),X=s<0?x-1.6*u:x+4.8*
 const lev=(p,k)=>Math.max(-1,...p.dims.filter(d=>d[0]==k).map(d=>d[3]))+1;
 const mar=p=>[10*lev(p,'v')+14,10*lev(p,'h')+14,Math.max(4,10*lev(p,'V')+2),10*lev(p,'H')+4];
 const NO='①②③④⑤⑥';
-const deg1=d=>+d.toFixed(1)+'°',ink=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"${x}/>`,tone=p=>({honey:'#fdf0da',green:'#e4f1e4'})[p.s.replace('10','')]||'#fbfaf7';
+const deg1=d=>+d.toFixed(1)+'°',ink=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"${x}/>`,tone=p=>tn(S.sel,p.s).p;
 const left=(x,y,t,u,c,e='end')=>`<text x="${x}" y="${y}" font-size="${4.2*u}" text-anchor="${e}" font-weight="600" fill="${c}" stroke="#fff" stroke-width="${1.2*u}" paint-order="stroke">${t}</text>`;
 // one slice across the piece, looking along the angled edge
 function slice(p,L,E,u,s){
@@ -225,7 +241,7 @@ function light(l){
  let html='';
  // front, stone see-through
  {const s=Math.min(1.5,(wc-70)/g.W,400/g.H),u=3.2/s,at=([x,y])=>[x,g.H-y];let o='';const sc=scales(l,zOf(l.n)),e=FRONT[l.n]||[];
-  const tint=p=>({honey:'#f3d5a4',white:'#efe6da',green:'#bfdcbb'})[p.s.replace('10','')],shape=(q,h=[],c=mainS)=>`<path d="${'M'+q.map(p=>at(p).join(' ')).join('L')+'Z'+h.map(k=>'M'+k.map(p=>at(p).join(' ')).join('L')+'Z').join('')}" fill="${c}" fill-opacity=".5" fill-rule="evenodd" ${ln(u)}/>`;
+  const tint=p=>tn(l.n,p.s).q,shape=(q,h=[],c=mainS)=>`<path d="${'M'+q.map(p=>at(p).join(' ')).join('L')+'Z'+h.map(k=>'M'+k.map(p=>at(p).join(' ')).join('L')+'Z').join('')}" fill="${c}" fill-opacity=".5" fill-rule="evenodd" ${ln(u)}/>`;
   const back=[],fore=[];
   if(l.pieces[0].p3){const ox=l.fit.off||[0,0];for(const p of l.pieces){if(!p.p3)continue;const base=p.p3,sets=[base];if(p.mir)sets.push(base.map(([x,y,z])=>[2*p.c[0]-x,y,z]));if(l.n==9&&p.id=='B')sets.push(base.map(([x,y,z])=>[2*p.c[0]-x,y,z]));if(l.n==23&&/[CD]/.test(p.id))for(const q of [...sets])sets.push(q.map(([x,y,z])=>[x,2*p.c[1]-y,z]));
     if(l.round){sets.length=0;for(let i=0;i<8;i++){const c=Math.cos(i*Math.PI/4),d=Math.sin(i*Math.PI/4);sets.push(base.map(([x,y,z])=>[150+(x-150)*c-(y-150)*d,150+(x-150)*d+(y-150)*c,z]))}}
@@ -298,7 +314,7 @@ function draw(p,c,u,s,u2,s2){
  for(const [d,a,b,l] of c.dims){o+=d=='h'?dh(a,b,H+(7+10*l)*u,H,u):d=='H'?dh(a,b,-(7+10*l)*u,0,u):d=='v'?dv(y(a),y(b),-(7+10*l)*u,0,u):dv(y(a),y(b),W+(7+10*l)*u,W,u)}
  o+=dh(0,W,H+(7+10*lev(p,'h'))*u,H,u)+dv(H,0,-(7+10*lev(p,'v'))*u,0,u);
  const [ml,mb,mr,mt]=mar(p).map(v=>v*u),vw=W+ml+mr,vh=H+mt+mb;
- return `<div class="pc"><h3>${p.id}. ${p.name}</h3><p class="q">Cut ${p.q}${p.mir?`, ${['','one','two'][p.mir]} mirrored`:''}</p><p>${n1(W)} × ${n1(H)} × ${p.t} mm${Object.keys(by[S.sel].base).length>1?', '+ST[p.s][0].replace(', 10 mm','').replace(' or quartzite','').toLowerCase():''}</p>${p.note||p.face=='back'?`<p>${c.note}${p.face!='front'?` Drawn from the ${p.face}.`:''}</p>`:''}${c.text.map(x=>`<p>${x}</p>`).join('')}<svg viewBox="${-ml} ${-mt} ${vw} ${vh}" width="${(vw*s).toFixed(1)}" height="${(vh*s).toFixed(1)}" role="img" aria-label="${p.name}, ${n1(W)} by ${n1(H)} mm">${o}</svg>${sides(p,c,u2,s2)}</div>`;
+ return `<div class="pc"><h3>${p.id}. ${p.name}</h3><p class="q">Cut ${p.q}${p.mir?`, ${['','one','two'][p.mir]} mirrored`:''}</p><p>${n1(W)} × ${n1(H)} × ${p.t} mm${Object.keys(by[S.sel].base).length>1?', '+ST[pickOf(S.sel,p.s)][0].replace(', 10 mm','').replace(' or quartzite',''):''}</p>${p.note||p.face=='back'?`<p>${c.note}${p.face!='front'?` Drawn from the ${p.face}.`:''}</p>`:''}${c.text.map(x=>`<p>${x}</p>`).join('')}<svg viewBox="${-ml} ${-mt} ${vw} ${vh}" width="${(vw*s).toFixed(1)}" height="${(vh*s).toFixed(1)}" role="img" aria-label="${p.name}, ${n1(W)} by ${n1(H)} mm">${o}</svg>${sides(p,c,u2,s2)}</div>`;
 }
 function pieces(){
  const l=by[S.sel],sc=scales(l,zOf(l.n)),cs=l.pieces.map(p=>cut(l,p,sc)),T=S.mode=='true',wc=$('sheet').clientWidth-42;let s=96/25.4,u=1;
@@ -312,17 +328,29 @@ $('ruler').innerHTML=`<svg width="${101*96/25.4}" height="${6*96/25.4}" viewBox=
 
 // ---- fields and totals
 const priceBox=(s,p)=>`<div><label class="lab" for="${p}-${s}">Price per m²</label><span class="unit"><input type="text" inputmode="decimal" id="${p}-${s}" data-price="${s}" autocomplete="off"><i>AED</i></span></div>`;
-const nm=s=>`<span class="name"><span class="dot" style="background:${ST[s][1]}"></span>${ST[s][0]}</span>`;
-$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=de307c92" alt="" loading="lazy"></span>${l.name}</button>`).join('');
+const nm=s=>`<span class="name"><span class="dot" style="background-image:url(${'stones/t-'+TX[s]+'.webp?v=78989933'})"></span>${ST[s][0]}</span>`;
+$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=e79ba9f0" alt="" loading="lazy"><img class="bd" alt="" hidden></span>${l.name}</button>`).join('');
 $('rows').innerHTML=LAMPS.map(l=>`<tr data-r="${l.n}"><td class="nm"><button class="link" data-n="${l.n}">${l.n}. ${l.name}</button></td><td data-l="Height, mm"><input type="text" inputmode="decimal" id="h-${l.n}" data-h="${l.n}" aria-label="${l.name} height in mm" autocomplete="off"></td><td data-l="Units"><input type="text" inputmode="numeric" id="q-${l.n}" data-q="${l.n}" placeholder="0" aria-label="Units of ${l.name}" autocomplete="off"></td><td data-l="Width × depth"></td><td class="r" data-l="m²"></td><td class="r" data-l="Sq ft"></td><td class="r" data-l="Cost, AED"></td></tr>`).join('');
 const put=(e,v)=>{if(e&&e!==document.activeElement&&e.value!==String(v))e.value=v};
 function lampView(){ // when the style changes
  const l=by[S.sel];$('name').textContent=l.n+'. '+l.name;$('desc').textContent=l.desc;$('watch').textContent=l.watch;$('steps').innerHTML=l.steps.map(t=>`<li>${t}</li>`).join('');$('thk').textContent=l.pieces[0].t;
  for(const [a,A] of [['h','H'],['w','W'],['d','D']]){const r=$(a+'r');r.min=Math.max(LIM[a][0],Math.round(l[A]*.5));r.max=Math.min(LIM[a][1],Math.round(l[A]*2.5));r.step=1}
  for(const a of ['d','dr'])$(a).disabled=l.fixD;
- $('srows').innerHTML=Object.keys(l.base).map(s=>`<div class="sr"><div>${nm(s)}<b data-m2="${s}"></b><span data-ft="${s}" style="display:block"></span><span class="soft" data-m="${s}" style="font-size:14px"></span></div>${priceBox(s,'p')}</div>`).join('');
+ stonePick(l);$('srows').innerHTML=[...new Set(Object.keys(l.base).map(b=>pickOf(l.n,b)))].map(s=>`<div class="sr"><div>${nm(s)}<b data-m2="${s}"></b><span data-ft="${s}" style="display:block"></span><span class="soft" data-m="${s}" style="font-size:14px"></span></div>${priceBox(s,'p')}</div>`).join('');
  document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.n===S.sel;b.setAttribute('aria-pressed',on);if(on){const p=$('pick');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+52})}});
 }
+const PART={27:{green:'Centre',white:'Wings and sides'},31:{green:'Side petals',white:'Front petal'},32:{honey10:'Narrow diamonds',green10:'Middle ring',white10:'Outer pieces'}};
+const th=s=>`<img src="${'stones/t-'+TX[s]+'.webp?v=78989933'}" alt="" width="78" height="52" loading="lazy">`;
+let openB='';
+function stonePick(l){ // the stone list, one for each colour of stone in the lamp
+ const B=Object.keys(l.base);
+ $('stn').innerHTML=B.map(b=>{const v=pickOf(l.n,b),x=TEN(b),row=s=>`<button role="option" data-pick="${s}" data-b="${b}" aria-selected="${s===v}">${th(s)}<span>${ST[s][0].replace(', 10 mm','')}</span></button>`;
+  return `<div class="sp"><span class="lab" id="sl-${b}">${B.length>1?'Stone: '+(PART[l.n]?.[b]||ST[b][0]).toLowerCase():'Stone'}</span><button class="cur" data-open="${b}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl-${b} sv-${b}">${th(v)}<span id="sv-${b}">${ST[v][0]}</span></button><div class="sl" id="so-${b}" role="listbox" aria-labelledby="sl-${b}" hidden><h4>Not decided yet</h4><div class="g">${row(b)}</div><h4>Glaze onyx range</h4><div class="g">${STONES.map(s=>row(s.k+(x?'-10':''))).join('')}</div></div></div>`}).join('');
+ const g=[...new Set(B.map(b=>pickOf(l.n,b)).filter(s=>!GEN[stem(s)]))];
+ $('sth').innerHTML=(g.length?`See ${g.map(s=>`<a href="https://glaze.ae/en/products/onyx/${stem(s)}" target="_blank" rel="noopener">${SB[stem(s)].n} at Glaze</a>`).join(' and ')}. `:'')+'Stone pictures are drawn to look like each type. Real slabs all differ, so choose from the slab itself.';
+ document.querySelectorAll('#pick button').forEach(b=>{const n=+b.dataset.n,c=Object.keys(by[n].base).map(k=>pickOf(n,k)).find(s=>!GEN[stem(s)]),i=b.querySelector('.bd');i.hidden=!c;if(c&&i.dataset.s!==c){i.dataset.s=c;i.src='stones/t-'+TX[c]+'.webp?v=78989933'}});
+}
+function openList(b,back){document.querySelectorAll('.sl').forEach(e=>{const on=e.id=='so-'+b;e.hidden=!on;e.parentNode.querySelector('.cur').setAttribute('aria-expanded',on)});const was=openB;openB=b;if(b){const e=$('so-'+b),s=e.querySelector('[aria-selected=true]');e.scrollTop=Math.max(0,s.offsetTop-120);s.focus({preventScroll:true});const r=e.getBoundingClientRect(),over=r.bottom-innerHeight+12;if(over>0)scrollBy({top:over,behavior:'auto'})}else if(back&&was)document.querySelector(`[data-open="${was}"]`).focus({preventScroll:true})}
 let listKey='';
 function paint(draws=true){
  const l=by[S.sel],z=sizeLamp(l,zOf(l.n)),nq=qOf(l.n),o=ord(l.n,nq||1),small=tooSmall(l,z),same=isOrig(l.n);
@@ -350,12 +378,12 @@ function paint(draws=true){
 
 // ---- keeping your numbers
 const KEY='stone-lamp-sizer';let ready=false;
-const docOf=id=>id=='prices'?{...S.price}:id=='page'?{waste:S.waste,sel:S.sel,keep:S.keep}:{h:st(id.slice(4)).h??null,w:st(id.slice(4)).w??null,d:st(id.slice(4)).d??null,q:st(id.slice(4)).q??null,on:qOf(id.slice(4))>0};
+const docOf=id=>id=='prices'?{...S.price}:id=='page'?{waste:S.waste,sel:S.sel,keep:S.keep}:{h:st(id.slice(4)).h??null,w:st(id.slice(4)).w??null,d:st(id.slice(4)).d??null,q:st(id.slice(4)).q??null,s:{...(st(id.slice(4)).s||{})},on:qOf(id.slice(4))>0};
 const say=t=>$('saved').textContent=t;
 function save(){const all={prices:docOf('prices'),page:docOf('page')};for(const l of LAMPS)all['lamp'+l.n]=docOf('lamp'+l.n);try{localStorage.setItem(KEY,JSON.stringify(all));say('Saved on this device only.')}catch(e){say("Your browser won't save changes here. They will be lost when you close the page.")}}
 function load(id,d){if(id=='prices'){S.price={};for(const s in ST)if(typeof d[s]=='number')S.price[s]=d[s]}
  else if(id=='page'){if(typeof d.waste=='number')S.waste=d.waste;if(typeof d.keep=='boolean')S.keep=d.keep;if(!ready&&by[d.sel])S.sel=d.sel}
- else{const n=+id.slice(4);if(by[n]){const g=a=>okS(a,d[a])?d[a]:undefined;S.lamp[n]={h:g('h'),w:g('w'),d:g('d'),q:okQ(d.q)?d.q:undefined}}}}
+ else{const n=+id.slice(4);if(by[n]){const g=a=>okS(a,d[a])?d[a]:undefined;S.lamp[n]={h:g('h'),w:g('w'),d:g('d'),q:okQ(d.q)?d.q:undefined,s:Object.fromEntries(Object.entries(d.s||{}).filter(([b,v])=>b in by[n].base&&ST[v]&&TEN(b)===TEN(v)))}}}}
 try{const all=JSON.parse(localStorage.getItem(KEY)||'{}');for(const id in all)load(id,all[id]);if(all.page)say('Saved on this device only.')}catch(e){}
 ready=true;
 
@@ -377,6 +405,11 @@ document.addEventListener('input',e=>{const t=e.target,v=num(t.value),n=+(t.data
  if(t.id=='waste'){const k=v!=null&&v>=0&&v<=200;bad(t,!k);if(!k)return;S.waste=v;paint(false);return save('page')}
  if(t.dataset.price){const e0=t.value.trim()==='',k=e0||v!=null&&v>=0;bad(t,!k);if(!k)return;if(e0)delete S.price[t.dataset.price];else S.price[t.dataset.price]=v;paint(false);save('prices')}});
 document.addEventListener('focusout',e=>{if(e.target.matches('input[type=text]')){bad(e.target,false);setTimeout(()=>paint(false))}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pick]'),o=e.target.closest('[data-open]');
+ if(p){const s=st(S.sel),b=p.dataset.b,v=p.dataset.pick;s.s={...s.s};if(v===b)delete s.s[b];else s.s[b]=v;openB='';lampView();paint();document.querySelector(`[data-open="${b}"]`).focus({preventScroll:true});const r=$('stage').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('stage').scrollIntoView({block:'start',behavior:'auto'});return save('lamp'+S.sel)}
+ if(o)return openList(openB===o.dataset.open?'':o.dataset.open,true);
+ if(openB&&!e.target.closest('.sl'))openList('')});
+document.addEventListener('keydown',e=>{if(!openB)return;if(e.key=='Escape')return openList('',true);const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],a=[...$('so-'+openB).querySelectorAll('button')],i=a.indexOf(document.activeElement);if(d&&i>=0){e.preventDefault();a[Math.max(0,Math.min(a.length-1,i+d))].focus()}});
 lampView();paint();
 }
 </script></body></html>
