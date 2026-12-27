@@ -4,7 +4,7 @@
 <meta property="og:title" content="Stone lamp sizer"><meta property="og:description" content="Size 22 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost."><meta property="og:url" content="https://lamps.everyness.studio/">
 <!-- Delete the next line when you want Google to list the site -->
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/9.webp?v=f8643e7e">
+<link rel="icon" href="img/9.webp?v=de307c92">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -116,7 +116,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 </main>
 <footer class="wall band"><div class="in"><p style="max-width:70ch">These are design drawings, and none of the lamps has been built or tested yet. Make one in card or MDF first, use LED bulbs only, and have an electrician do the wiring.</p></div></footer>
 
-<script src="lamps.js?v=25dbcaf5"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
+<script src="lamps.js?v=4b4c37af"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
 <script>
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(LAMPS.map(l=>[l.n,l]));
@@ -130,7 +130,7 @@ const aed=c=>c==null?'Add a price':'AED '+f0(c),sum=(o,k)=>Object.values(o).redu
 const LIM={h:[80,2000,'height'],w:[40,2000,'width'],d:[30,600,'depth']},okS=(a,v)=>v!=null&&v>=LIM[a][0]&&v<=LIM[a][1],okQ=v=>v!=null&&v>=0&&v<=9999&&Number.isInteger(v);
 
 // ---- picture on the wall
-const img=(l,j,k,x,y)=>{const [iw,ih,ox,oy]=l.img;return `<image href="img/${l.n}.webp?v=f8643e7e" preserveAspectRatio="none" x="${x-ox*j}" y="${y-oy*k}" width="${iw*j}" height="${ih*k}"/>`};
+const img=(l,j,k,x,y)=>{const [iw,ih,ox,oy]=l.img;return `<image href="img/${l.n}.webp?v=de307c92" preserveAspectRatio="none" x="${x-ox*j}" y="${y-oy*k}" width="${iw*j}" height="${ih*k}"/>`};
 function stage(){
  const l=by[S.sel],z=zOf(l.n),{h,w}=z,k=h/l.H,j=w/l.W,b=$('stage').getBoundingClientRect(),V=Math.max(l.H*1.75,h*b.height/(b.height-275),(w+l.D*j*.5)*b.height/(b.width-90),l.W*1.6*b.height/b.width),W=V*b.width/b.height,p=V/b.height;
  const x=W/2-w/2,y=(b.height/2-72)*p+h/2,a=x-26*p,c=y+30*p,L=`stroke="#fff" stroke-width="${1.5*p}"`,t=8*p;
@@ -313,7 +313,7 @@ $('ruler').innerHTML=`<svg width="${101*96/25.4}" height="${6*96/25.4}" viewBox=
 // ---- fields and totals
 const priceBox=(s,p)=>`<div><label class="lab" for="${p}-${s}">Price per m²</label><span class="unit"><input type="text" inputmode="decimal" id="${p}-${s}" data-price="${s}" autocomplete="off"><i>AED</i></span></div>`;
 const nm=s=>`<span class="name"><span class="dot" style="background:${ST[s][1]}"></span>${ST[s][0]}</span>`;
-$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=f8643e7e" alt="" loading="lazy"></span>${l.name}</button>`).join('');
+$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=de307c92" alt="" loading="lazy"></span>${l.name}</button>`).join('');
 $('rows').innerHTML=LAMPS.map(l=>`<tr data-r="${l.n}"><td class="nm"><button class="link" data-n="${l.n}">${l.n}. ${l.name}</button></td><td data-l="Height, mm"><input type="text" inputmode="decimal" id="h-${l.n}" data-h="${l.n}" aria-label="${l.name} height in mm" autocomplete="off"></td><td data-l="Units"><input type="text" inputmode="numeric" id="q-${l.n}" data-q="${l.n}" placeholder="0" aria-label="Units of ${l.name}" autocomplete="off"></td><td data-l="Width × depth"></td><td class="r" data-l="m²"></td><td class="r" data-l="Sq ft"></td><td class="r" data-l="Cost, AED"></td></tr>`).join('');
 const put=(e,v)=>{if(e&&e!==document.activeElement&&e.value!==String(v))e.value=v};
 function lampView(){ // when the style changes
