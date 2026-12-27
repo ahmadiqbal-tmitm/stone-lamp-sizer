@@ -1,6 +1,6 @@
 # Stone lamp sizer
 
-A small website for sizing stone wall lamps. Pick one of 22 styles, type the height you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
+A small website for sizing stone wall lamps, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 22 styles, type the height you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
 
 > **Not tested yet.** These are design drawings. None of the lamps has been built, and the hook pockets, angled edges and bulb limits are estimates. Make a full-size test in card or MDF before you cut stone. Use LED bulbs only and have an electrician do the wiring.
 
