@@ -27,7 +27,7 @@ function cut(L,p,[kx,ky,kz]){
    dims:p.dims.map(([k,A,B,l])=>/h/i.test(k)?[k,X(...A),X(...B),l]:[k,Y(...A),Y(...B),l]),
    text:p.tx.map(([,,t])=>{let i=0;const r=/Radius/i.test(t);return t.replace(/\{(.+?)\}/g,(_,v)=>r?shown(v*kx):p.arc?shown(v*kx):shown(v*(i++?b:a)))}),note:p.note};
  }
- const sc=q=>[q[0]*kx,q[1]*ky,q[2]*kz],q3=p.p3.map(sc),[F,mode,sx,sy]=p.fr,[f0,f1,f2]=F.map(sc),c=sc(p.c);
+ const sc=q=>[q[0]*kx,q[1]*ky,L.shallow?(q[2]>0?L.D*kz-(L.D-q[2])*kx:0):q[2]*kz],q3=p.p3.map(sc),[F,mode,sx,sy]=p.fr,[f0,f1,f2]=F.map(sc),c=sc(p.c);
  const e=unit3(sub3(f1,f0)),w=sub3(f2,f0),along=dot3(w,e),m=unit3(w.map((v,i)=>v-along*e[i])),U=(mode=='h'?e:m).map(v=>v*sx),V=(mode=='h'?m:e).map(v=>v*sy);
  const flat=q=>{const r=sub3(q,f0);return [dot3(r,U),dot3(r,V)]},raw=q3.map(flat),x0=Math.min(...raw.map(q=>q[0])),y0=Math.min(...raw.map(q=>q[1])),at=q=>{const [x,y]=flat(sc(q));return [x-x0+(q[3]||0),y-y0+(q[4]||0)]};
  const out=raw.map(([x,y])=>[x-x0,y-y0]),n=facing(q3,c);
