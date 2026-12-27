@@ -1,12 +1,12 @@
 # Stone lamp sizer
 
-A small website for sizing stone wall lamps, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 22 styles, type the height you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
+A small website for sizing stone wall lamps, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 22 styles, type the height, width and depth you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
 
 > **Not tested yet.** These are design drawings. None of the lamps has been built, and the hook pockets, angled edges and bulb limits are estimates. Make a full-size test in card or MDF before you cut stone. Use LED bulbs only and have an electrician do the wiring.
 
 ## What it does
 
-- Resizes each lamp from its height. Slab thickness, hook pockets and keyholes stay the same size, and the pieces around them adjust so the joints still meet.
+- Lets you change height, width and depth separately, or keep the proportions. Edge angles are worked out again for the new shape. Slab thickness, hook pockets and keyholes stay the same size, and the pieces around them adjust so the joints still meet.
 - Shows a cutting drawing with sizes in mm, at page size or true size.
 - Adds up stone in square metres and square feet, with an extra for waste.
 - Works out the cost from your own price per square foot.
@@ -33,6 +33,9 @@ Each lamp in `public/lamps.js` lists its original height `H`, width `W`, depth `
 
 - A point written `[x, y]` scales with the lamp.
 - A point written `[x, y, fx, fy]` keeps the part `fx, fy` at a fixed size. Use this for slab thickness, pockets and keyholes.
+- `ax` says which lamp size each side of the piece follows: `x` width, `y` height, `z` depth. It is `xy` if missing.
+- `arc` keeps rounded tops round when only the height changes.
+- Angled pieces use `p3` in place of `out`: their corners in space, `[x, y, z]`. The flat shape and the joint angles are worked out from these.
 - `q` is how many of that piece to cut, `t` is its thickness and `s` is its stone.
-- `base` is the stone one lamp needs at its original height, in square mm.
-- `need` sets when the "too small for the light" warning shows.
+- `base` is the stone one lamp needs at its original size, in square mm.
+- `need` sets when the "too small for the light" warning shows, for each of the three sizes.
