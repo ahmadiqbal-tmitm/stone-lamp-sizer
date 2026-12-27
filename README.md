@@ -20,6 +20,10 @@ There is nothing to install or build. Download the files and open `public/index.
 
 For Cloudflare, `wrangler.jsonc` holds the settings. Change or remove its `routes` line first, because it points to our own address.
 
+## Updates
+
+This repo is the master copy. Every change is made here first, on the `main` branch. Cloudflare then puts it on [lamps.everyness.studio](https://lamps.everyness.studio) by itself, usually within a minute. Nothing is uploaded to Cloudflare by hand. To undo a change, revert its commit.
+
 ## Files
 
 | File | What it holds |
