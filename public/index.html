@@ -123,7 +123,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 </main>
 <footer class="wall band"><div class="in"><p style="max-width:70ch">These are design drawings, and none of the lamps has been built or tested yet. Make one in card or MDF first, use LED bulbs only, and have an electrician do the wiring.</p></div></footer>
 
-<script src="stones.js?v=cb4b1aa1"></script><script src="art.js?v=e15056f3"></script><script src="lamps.js?v=4b4c37af"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
+<script src="stones.js?v=34a9a793"></script><script src="art.js?v=e15056f3"></script><script src="lamps.js?v=4b4c37af"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
 <script>
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(LAMPS.map(l=>[l.n,l]));
@@ -144,7 +144,7 @@ const LIM={h:[80,2000,'height'],w:[40,2000,'width'],d:[30,600,'depth']},okS=(a,v
 // every face of the lamp is painted with the chosen stone. The same sheet of stone runs across neighbouring faces, so the veins turn the corners
 let artKey='';
 const alt=(l,h,w)=>`${l.name} in ${Object.keys(l.base).map(b=>ST[pickOf(l.n,b)][0]).join(' and ')}, lit, ${n1(h)} mm tall and ${n1(w)} mm wide`;
-const art=l=>`<defs><radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".38" stop-color="#ffd58c" stop-opacity=".2"/><stop offset=".62" stop-color="#7a4210" stop-opacity=".06"/><stop offset="1" stop-color="#231106" stop-opacity=".43"/></radialGradient>${Object.keys(l.base).map(b=>`<pattern id="x-${b}" patternUnits="userSpaceOnUse" width="900" height="900"><image href="${'stones/'+tn(l.n,b).k+'.webp?v=78989933'}" width="900.5" height="900.5" preserveAspectRatio="none"/></pattern>`).join('')}</defs><g transform="translate(110 110)">${ART[l.n].replace(/@(\w+)(?:\.(\w))?@/g,(m,b,c)=>c?tn(l.n,b)[c]:'x-'+b)}</g>`;
+const art=l=>`<defs><radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".38" stop-color="#ffd58c" stop-opacity=".2"/><stop offset=".62" stop-color="#7a4210" stop-opacity=".06"/><stop offset="1" stop-color="#231106" stop-opacity=".43"/></radialGradient>${Object.keys(l.base).map(b=>`<pattern id="x-${b}" patternUnits="userSpaceOnUse" width="900" height="900"><image href="${'stones/'+tn(l.n,b).k+'.webp?v=1a46b9e3'}" width="900.5" height="900.5" preserveAspectRatio="none"/></pattern>`).join('')}</defs><g transform="translate(110 110)">${ART[l.n].replace(/@(\w+)(?:\.(\w))?@/g,(m,b,c)=>c?tn(l.n,b)[c]:'x-'+b)}</g>`;
 function stage(){
  const l=by[S.sel],z=zOf(l.n),{h,w}=z,k=h/l.H,j=w/l.W,b=$('stage').getBoundingClientRect(),V=Math.max(l.H*1.75,h*b.height/(b.height-275),(w+l.D*j*.5)*b.height/(b.width-90),l.W*1.6*b.height/b.width),W=V*b.width/b.height,p=V/b.height;
  const x=W/2-w/2,y=(b.height/2-72)*p+h/2,a=x-26*p,c=y+30*p,L=`stroke="#fff" stroke-width="${1.5*p}"`,t=8*p;
@@ -328,7 +328,7 @@ $('ruler').innerHTML=`<svg width="${101*96/25.4}" height="${6*96/25.4}" viewBox=
 
 // ---- fields and totals
 const priceBox=(s,p)=>`<div><label class="lab" for="${p}-${s}">Price per m²</label><span class="unit"><input type="text" inputmode="decimal" id="${p}-${s}" data-price="${s}" autocomplete="off"><i>AED</i></span></div>`;
-const nm=s=>`<span class="name"><span class="dot" style="background-image:url(${'stones/t-'+TX[s]+'.webp?v=78989933'})"></span>${ST[s][0]}</span>`;
+const nm=s=>`<span class="name"><span class="dot" style="background-image:url(${'stones/t-'+TX[s]+'.webp?v=1a46b9e3'})"></span>${ST[s][0]}</span>`;
 $('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=e79ba9f0" alt="" loading="lazy"><img class="bd" alt="" hidden></span>${l.name}</button>`).join('');
 $('rows').innerHTML=LAMPS.map(l=>`<tr data-r="${l.n}"><td class="nm"><button class="link" data-n="${l.n}">${l.n}. ${l.name}</button></td><td data-l="Height, mm"><input type="text" inputmode="decimal" id="h-${l.n}" data-h="${l.n}" aria-label="${l.name} height in mm" autocomplete="off"></td><td data-l="Units"><input type="text" inputmode="numeric" id="q-${l.n}" data-q="${l.n}" placeholder="0" aria-label="Units of ${l.name}" autocomplete="off"></td><td data-l="Width × depth"></td><td class="r" data-l="m²"></td><td class="r" data-l="Sq ft"></td><td class="r" data-l="Cost, AED"></td></tr>`).join('');
 const put=(e,v)=>{if(e&&e!==document.activeElement&&e.value!==String(v))e.value=v};
@@ -340,15 +340,15 @@ function lampView(){ // when the style changes
  document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.n===S.sel;b.setAttribute('aria-pressed',on);if(on){const p=$('pick');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+52})}});
 }
 const PART={27:{green:'Centre',white:'Wings and sides'},31:{green:'Side petals',white:'Front petal'},32:{honey10:'Narrow diamonds',green10:'Middle ring',white10:'Outer pieces'}};
-const th=s=>`<img src="${'stones/t-'+TX[s]+'.webp?v=78989933'}" alt="" width="78" height="52" loading="lazy">`;
+const th=s=>`<img src="${'stones/t-'+TX[s]+'.webp?v=1a46b9e3'}" alt="" width="78" height="52" loading="lazy">`;
 let openB='';
 function stonePick(l){ // the stone list, one for each colour of stone in the lamp
  const B=Object.keys(l.base);
  $('stn').innerHTML=B.map(b=>{const v=pickOf(l.n,b),x=TEN(b),row=s=>`<button role="option" data-pick="${s}" data-b="${b}" aria-selected="${s===v}">${th(s)}<span>${ST[s][0].replace(', 10 mm','')}</span></button>`;
-  return `<div class="sp"><span class="lab" id="sl-${b}">${B.length>1?'Stone: '+(PART[l.n]?.[b]||ST[b][0]).toLowerCase():'Stone'}</span><button class="cur" data-open="${b}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl-${b} sv-${b}">${th(v)}<span id="sv-${b}">${ST[v][0]}</span></button><div class="sl" id="so-${b}" role="listbox" aria-labelledby="sl-${b}" hidden><h4>Not decided yet</h4><div class="g">${row(b)}</div><h4>Glaze onyx range</h4><div class="g">${STONES.map(s=>row(s.k+(x?'-10':''))).join('')}</div></div></div>`}).join('');
+  return `<div class="sp"><span class="lab" id="sl-${b}">${B.length>1?'Stone: '+(PART[l.n]?.[b]||ST[b][0]).toLowerCase():'Stone'}</span><button class="cur" data-open="${b}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl-${b} sv-${b}">${th(v)}<span id="sv-${b}">${ST[v][0]}</span></button><div class="sl" id="so-${b}" role="listbox" aria-labelledby="sl-${b}" hidden><h4>Not decided yet</h4><div class="g">${row(b)}</div>${[['Glaze quartzite: Lumix and Crystallo','quartzite'],['Glaze onyx range',undefined]].map(([h,c])=>`<h4>${h}</h4><div class="g">${STONES.filter(s=>s.c===c).map(s=>row(s.k+(x?'-10':''))).join('')}</div>`).join('')}</div></div>`}).join('');
  const g=[...new Set(B.map(b=>pickOf(l.n,b)).filter(s=>!GEN[stem(s)]))];
- $('sth').innerHTML=(g.length?`See ${g.map(s=>`<a href="https://glaze.ae/en/products/onyx/${stem(s)}" target="_blank" rel="noopener">${SB[stem(s)].n} at Glaze</a>`).join(' and ')}. `:'')+'Stone pictures are drawn to look like each type. Real slabs all differ, so choose from the slab itself.';
- document.querySelectorAll('#pick button').forEach(b=>{const n=+b.dataset.n,c=Object.keys(by[n].base).map(k=>pickOf(n,k)).find(s=>!GEN[stem(s)]),i=b.querySelector('.bd');i.hidden=!c;if(c&&i.dataset.s!==c){i.dataset.s=c;i.src='stones/t-'+TX[c]+'.webp?v=78989933'}});
+ $('sth').innerHTML=(g.length?`See ${g.map(s=>`<a href="https://glaze.ae/en/products/${SB[stem(s)].c||'onyx'}/${stem(s)}" target="_blank" rel="noopener">${SB[stem(s)].n} at Glaze</a>`).join(' and ')}. `:'')+g.filter(s=>SB[stem(s)].t).map(s=>`Glaze lists ${SB[stem(s)].n} slabs ${SB[stem(s)].t} thick${TEN(s)?', but these pieces are drawn 10 mm thick':''}. `).join('')+'Stone pictures are drawn to look like each type. Real slabs all differ, so choose from the slab itself.';
+ document.querySelectorAll('#pick button').forEach(b=>{const n=+b.dataset.n,c=Object.keys(by[n].base).map(k=>pickOf(n,k)).find(s=>!GEN[stem(s)]),i=b.querySelector('.bd');i.hidden=!c;if(c&&i.dataset.s!==c){i.dataset.s=c;i.src='stones/t-'+TX[c]+'.webp?v=1a46b9e3'}});
 }
 function openList(b,back){document.querySelectorAll('.sl').forEach(e=>{const on=e.id=='so-'+b;e.hidden=!on;e.parentNode.querySelector('.cur').setAttribute('aria-expanded',on)});const was=openB;openB=b;if(b){const e=$('so-'+b),s=e.querySelector('[aria-selected=true]');e.scrollTop=Math.max(0,s.offsetTop-120);s.focus({preventScroll:true});const r=e.getBoundingClientRect(),over=r.bottom-innerHeight+12;if(over>0)scrollBy({top:over,behavior:'auto'})}else if(back&&was)document.querySelector(`[data-open="${was}"]`).focus({preventScroll:true})}
 let listKey='';

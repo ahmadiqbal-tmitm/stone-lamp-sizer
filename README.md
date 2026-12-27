@@ -38,7 +38,7 @@ This repo is the master copy. Every change is made here first, on the `main` bra
 | `public/stones/` | A repeating texture for each stone, 900 mm across, and its small picture |
 | `public/img/` | A small picture of each lamp for the strip at the top |
 
-The stone names follow the onyx range on [glaze.ae](https://glaze.ae/en/products/onyx). The textures are drawn from scratch to look like each type. They are not Glaze's photos, and this project is not connected to Glaze.
+The stone names follow the onyx range on [glaze.ae](https://glaze.ae/en/products/onyx), plus Lumix and the Crystallo types from its [quartzite range](https://glaze.ae/en/products/quartzite). The textures are drawn from scratch to look like each type. They are not Glaze's photos, and this project is not connected to Glaze.
 
 ## Add or change a lamp
 

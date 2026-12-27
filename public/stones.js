@@ -1,4 +1,4 @@
-// The onyx range on glaze.ae/en/products/onyx, read on 27 December 2026. The textures in /stones are our own drawings of each look, not Glaze's photos.
+// The onyx range on glaze.ae, plus Lumix and the Crystallo types from its quartzite range (c), read on 27 December 2026. t is the slab thickness on the product page, where it was read. The textures in /stones are our own drawings of each look, not Glaze's photos.
 // a, b, e, v are light to dark tones for edges; p and q are pale tints for the cutting drawings.
 const STONES=[
 {"k":"onyx-alabaster-cc","n":"Onyx Alabaster C/C","a":"#f3d8a9","b":"#eac077","e":"#a68347","v":"#614c29","p":"#fbf3e5","q":"#f3dab0"},
@@ -23,7 +23,7 @@ const STONES=[
 {"k":"onyx-green-vc","n":"Onyx Green V/C","a":"#dee6d0","b":"#c7d9ba","e":"#88987f","v":"#4f584a","p":"#f4f8f2","q":"#dee9d8"},
 {"k":"onyx-grey-cc","n":"Onyx Grey C/C","a":"#d7d5ce","b":"#bcbbb6","e":"#7f7f7b","v":"#4a4a48","p":"#f2f2f1","q":"#d7d8d5"},
 {"k":"onyx-grey-vc","n":"Onyx Grey V/C","a":"#cdc6bd","b":"#aaa399","e":"#706a63","v":"#413e3a","p":"#efedec","q":"#cdc9c4"},
-{"k":"onyx-miele-honey-cc","n":"Onyx Miele (Honey) C/C","a":"#f2d7b6","b":"#e9bf8e","e":"#a5825a","v":"#604b34","p":"#faf3ea","q":"#f2d9be"},
+{"k":"onyx-miele-honey-cc","n":"Onyx Miele (Honey) C/C","t":"2 cm or 3 cm","a":"#f2d7b6","b":"#e9bf8e","e":"#a5825a","v":"#604b34","p":"#faf3ea","q":"#f2d9be"},
 {"k":"onyx-miele-honey-vc","n":"Onyx Miele (Honey) V/C","a":"#eeccaf","b":"#e2ad83","e":"#9f7250","v":"#5c422e","p":"#f9efe8","q":"#eecfb7"},
 {"k":"onyx-nastro-azzurro","n":"Onyx Nastro Azzurro","a":"#e9e5d8","b":"#dad6c8","e":"#98968b","v":"#585751","p":"#f8f7f5","q":"#e9e7e0"},
 {"k":"onyx-olive-grey-cc","n":"Onyx Olive Grey C/C","a":"#d7d1bf","b":"#bbb49d","e":"#7e7966","v":"#49463b","p":"#f2f1ed","q":"#d7d3c6"},
@@ -39,5 +39,13 @@ const STONES=[
 {"k":"onyx-white","n":"Onyx White","a":"#f6f3e8","b":"#f0eee4","e":"#abaaa2","v":"#63635e","p":"#fcfcfa","q":"#f6f5f0"},
 {"k":"onyx-white-fantasy","n":"Onyx White Fantasy","a":"#f0ece7","b":"#e5e3e1","e":"#a2a1a0","v":"#5e5d5d","p":"#fafaf9","q":"#f0efef"},
 {"k":"onyx-yellow-arcoiris","n":"Onyx Yellow Arcoiris","a":"#ebdec3","b":"#ddcaa4","e":"#9b8b6c","v":"#5a513f","p":"#f8f5ee","q":"#ebe0ca"},
-{"k":"onyx-yellow-oriental","n":"Onyx Yellow Oriental","a":"#e9d09e","b":"#dab364","e":"#987836","v":"#59461f","p":"#f8f0e2","q":"#e9d2a5"}
+{"k":"onyx-yellow-oriental","n":"Onyx Yellow Oriental","a":"#e9d09e","b":"#dab364","e":"#987836","v":"#59461f","p":"#f8f0e2","q":"#e9d2a5"},
+{"k":"lumix-crystallo","n":"Lumix (Crystallo)","c":"quartzite","t":"2 cm or 3 cm","a":"#e7e7e2","b":"#d6dbd8","e":"#959998","v":"#575959","p":"#f7f8f8","q":"#e7eae9"},
+{"k":"crystallo-dazur","n":"Crystallo d\u2019Azur","c":"quartzite","t":"2 cm or 3 cm","a":"#efeadf","b":"#e4dfd3","e":"#a19d95","v":"#5d5b56","p":"#faf9f7","q":"#efece6"},
+{"k":"crystallo-murano","n":"Crystallo Murano","c":"quartzite","t":"2 cm","a":"#b5d8b9","b":"#81c093","e":"#4d835e","v":"#2c4c36","p":"#e7f3eb","q":"#b5dac0"},
+{"k":"crystallo-nobile","n":"Crystallo Nobile","c":"quartzite","t":"2 cm","a":"#bab7b1","b":"#8a8886","e":"#555353","v":"#313030","p":"#e9e8e8","q":"#bab9b9"},
+{"k":"crystallo-ragnatella","n":"Crystallo Ragnatella","c":"quartzite","t":"2 cm or 3 cm","a":"#ebe7e0","b":"#dddad6","e":"#9a9997","v":"#5a5958","p":"#f8f8f7","q":"#ebeae8"},
+{"k":"cristallo-rosa-pink-quartz","n":"Crystallo Rosa (Pink Quartz)","c":"quartzite","t":"2 cm or 3 cm","a":"#ebd3cf","b":"#ddb8b9","e":"#9b7c7e","v":"#5a4849","p":"#f8f1f2","q":"#ebd5d7"},
+{"k":"crystallo-vitrum","n":"Crystallo Vitrum","c":"quartzite","t":"2 cm","a":"#f4f1ea","b":"#edece6","e":"#a8a8a4","v":"#626260","p":"#fbfbfa","q":"#f4f4f1"},
+{"k":"statuario-crystallo","n":"Statuario Crystallo","c":"quartzite","t":"2 cm or 3 cm","a":"#f5f2ed","b":"#efedeb","e":"#aaa9a8","v":"#636262","p":"#fcfbfb","q":"#f5f5f4"}
 ];
