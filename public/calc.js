@@ -23,7 +23,7 @@ function cut(L,p,[kx,ky,kz]){
    if(p.arc){const [H,spring,bot,inset]=p.arc,top=(H+inset)*b-inset*kx,lo=bot*kx,hi=top-(H-spring)*kx;return f+(t<=bot?t*kx:t>=spring?top-(H-t)*kx:lo+(t-bot)/(spring-bot)*(hi-lo))}
    return b*t+f};
   const at=q=>[X(q[0],q[2]),Y(q[1],q[3])],line=q=>q.map(at);
-  return {out:line(p.out),holes:p.holes.map(line),pk:p.pk.map(line),rd:p.rd.map(r=>[...at(r),r[4],r[5]]),gr:p.gr.map(line),bv:p.bv.map(([A,B,t])=>[at(A),at(B),t]),
+  return {out:line(p.out),holes:p.holes.map(line),pk:p.pk.map(line),rd:p.rd.map(r=>[...at(r),r[4],r[5]]),gr:p.gr.map(line),bv:p.bv.map(([A,B,t,to])=>[at(A),at(B),t,{deg:parseFloat(t),side:1,to}]),
    dims:p.dims.map(([k,A,B,l])=>/h/i.test(k)?[k,X(...A),X(...B),l]:[k,Y(...A),Y(...B),l]),
    text:p.tx.map(([,,t])=>{let i=0;const r=/Radius/i.test(t);return t.replace(/\{(.+?)\}/g,(_,v)=>r?shown(v*kx):p.arc?shown(v*kx):shown(v*(i++?b:a)))}),note:p.note};
  }
@@ -32,7 +32,11 @@ function cut(L,p,[kx,ky,kz]){
  const flat=q=>{const r=sub3(q,f0);return [dot3(r,U),dot3(r,V)]},raw=q3.map(flat),x0=Math.min(...raw.map(q=>q[0])),y0=Math.min(...raw.map(q=>q[1])),at=q=>{const [x,y]=flat(sc(q));return [x-x0+(q[3]||0),y-y0+(q[4]||0)]};
  const out=raw.map(([x,y])=>[x-x0,y-y0]),n=facing(q3,c);
  return {out,holes:p.holes.map(h=>h.map(at)),pk:p.pk.map(h=>h.map(at)),rd:p.rd.map(r=>[...at(r.slice(0,3)),r[3],r[4]]),gr:p.gr.map(h=>h.map(at)),
-  bv:p.bv.map(([i,j,o])=>{const t=deg(Math.abs(n[2]));return [out[i],out[j],shown(o=='wall'?90-t:o=='flat'?t:deg(dot3(n,facing(o.map(sc),c)))/2)+'°']}),
+  // side is 1 when the inside face ends up shorter than the outside, and -1 when it is longer
+  bv:p.bv.map(([i,j,o,to])=>{const f=deg(Math.abs(n[2]));let a,side;
+   if(o=='wall'){a=90-f;side=n[2]>=0?1:-1}else if(o=='flat'){a=f;side=-1}
+   else{const O=o.map(sc);a=deg(dot3(n,facing(O,c)))/2;const far=O.map(v=>dot3(n,sub3(v,q3[i]))).sort((x,y)=>Math.abs(y)-Math.abs(x))[0];side=far<=0?1:-1}
+   return [out[i],out[j],shown(a)+'°',{deg:a,side,to}]}),
   dims:p.dims.map(([k,A,B,l])=>{const i=/h/i.test(k)?0:1;return [k,at(A)[i],at(B)[i],l]}),text:[],
   note:p.note.replace(/\{(.+?)\}/g,(_,v)=>{const N=q3.length;for(let i=0;i<N;i++)if(Math.abs(Math.sqrt(dot3(...Array(2).fill(sub3(p.p3[i],p.p3[(i+1)%N]))))-v)<.6){const s=sub3(q3[i],q3[(i+1)%N]);return shown(Math.sqrt(dot3(s,s)))}return v})};
 }
@@ -51,5 +55,5 @@ function tooSmall(L,z){
  for(const [k,x,y,d,n,min] of L.need){const a=[x,y,d],v=a[0]*s[0]+a[1]*s[1]+a[2]*s[2]+n;if(v<min-1e-6){const i=I[k];bad[k]=Math.max(bad[k]||0,Math.ceil((s[i]+(min-v)/a[i])*size[i]-1e-6))}}
  return Object.entries(bad);
 }
-function order(L,z,count,waste){const r=sizeLamp(L,z),o={};for(const s in r.stone){const net=r.stone[s]*count,one=Math.round(r.stone[s]*(1+waste/100)*SQFT*100)/100;o[s]={net,m2:net*(1+waste/100),ft:+(one*count).toFixed(2)}}return o} // sq ft is rounded per lamp, so units x sq ft each always matches the total
+function order(L,z,count,waste){const r=sizeLamp(L,z),o={};for(const s in r.stone){const m2=+(Math.round(r.stone[s]*(1+waste/100)*1000)/1000*count).toFixed(3);o[s]={net:r.stone[s]*count,m2,ft:m2*SQFT}}return o} // m² is rounded to 3 places per lamp, so units x m² x price always matches the total
 if(typeof module!='undefined')module.exports={area,box,full,scales,cut,sizeLamp,tooSmall,order,SQFT};

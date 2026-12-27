@@ -79,7 +79,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 .sheet{background:#fff;color:#1f2b2a;border:1px solid var(--rule);border-radius:10px;padding:20px;overflow-x:auto}
 .pcs{display:flex;flex-wrap:wrap;gap:28px 24px;align-items:end}.sheet.true .pcs{width:max-content;max-width:2600px}
 .pc h3{font-size:17px}.pc p{font-size:14px;line-height:1.4;max-width:280px}.pc .q{color:#7a4a00;font-weight:600}.pc svg{display:block;margin-top:8px;overflow:visible}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:18px}.key span{display:flex;gap:8px;align-items:center}.key svg{width:34px;height:10px}
+.pc h4,#jn h4{margin:0;font-size:15px}.side{margin-top:14px;padding-top:10px;border-top:1px solid #d5dbd9}.side p{margin-top:2px}#jn{margin-top:28px;padding-top:18px;border-top:2px solid #1f2b2a}#jn h3{font-size:18px}#jn>p{font-size:14px;margin:4px 0 16px}
+.pcs{align-items:start}.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:18px}.key span{display:flex;gap:8px;align-items:center}.key svg{width:34px;height:10px}
 #ruler{margin-bottom:18px;font-size:14px}#ruler p{max-width:60ch;margin-top:6px}
 .after{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;margin-top:28px}.after ol{padding-left:22px}.after h3{margin-bottom:6px}
 </style>
@@ -87,8 +88,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
  <div class="ph"><div><h2>Pieces to cut for one lamp</h2><p>Sizes are in mm and follow your height, width and depth. The angles do too. The stone stays <span id="thk"></span> mm thick, and the hook pockets and keyholes stay the same size, so the pieces still fit each other.</p></div>
  <div class="seg"><button class="btn" id="fit" aria-pressed="true">Fit to page</button><button class="btn" id="true" aria-pressed="false">True size</button></div></div>
  <div class="sheet" id="sheet"><div id="ruler" hidden></div>
- <div class="key"><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#111" stroke-width="2.5"/></svg>Cut right through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1b6fb5" stroke-width="2.5" stroke-dasharray="7 4"/></svg>Pocket, 10 deep, not through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#e06a1b" stroke-width="4"/></svg>Edge cut at this angle from square</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1e8e4e" stroke-width="2.5" stroke-dasharray="9 4"/></svg>Shallow groove</span></div>
- <div class="pcs" id="pcs"></div></div>
+ <div class="key"><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#111" stroke-width="2.5"/></svg>Cut right through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1b6fb5" stroke-width="2.5" stroke-dasharray="7 4"/></svg>Pocket, 10 deep, not through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#e06a1b" stroke-width="4"/></svg>Edge cut at this angle from square. ① ② number the edges, to match the side views</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1e8e4e" stroke-width="2.5" stroke-dasharray="9 4"/></svg>Shallow groove</span></div>
+ <div class="pcs" id="pcs"></div><div id="jn"></div></div>
  <div class="after"><div><h3>Putting it together</h3><ol id="steps"></ol></div><div><h3>Watch out</h3><p id="watch"></p></div>
  <div><h3>Before you cut stone</h3><p>These sizes come from drawings, and no lamp has been built yet. Make one in card or MDF first, with the real bulb and holder inside, then hang one in stone.</p></div></div>
 </div></section>
@@ -116,11 +117,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(LAMPS.map(l=>[l.n,l]));
 const ST={honey:['Honey onyx','#e9b464'],white:['White onyx or quartzite','#f6efe4'],green:['Green onyx','#5fa777'],honey10:['Honey onyx, 10 mm','#e9b464'],green10:['Green onyx, 10 mm','#5fa777'],white10:['White onyx or quartzite, 10 mm','#f6efe4']};
-const S={sel:9,waste:25,price:{},lamp:{},mode:'fit',keep:false},f1=v=>(Math.round(v*10)/10).toLocaleString('en',{maximumFractionDigits:1}),f0=v=>Math.round(v).toLocaleString('en');
+const S={sel:9,waste:25,price:{},lamp:{},mode:'fit',keep:false},f3=v=>(+v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:3}),f1=v=>(Math.round(v*10)/10).toLocaleString('en',{maximumFractionDigits:1}),f0=v=>Math.round(v).toLocaleString('en');
 const n1=v=>String(Math.round(v*10)/10),num=t=>{const s=String(t).trim().replace(/,(?=\d{3}\b)/g,'').replace(',','.');return s===''||isNaN(+s)?null:+s};
 const st=n=>S.lamp[n]||(S.lamp[n]={}),zOf=n=>full(by[n],st(n)),hOf=n=>zOf(n).h,qOf=n=>st(n).q||0;
 const ord=(n,c=qOf(n))=>order(by[n],zOf(n),c,S.waste),f2=v=>(+v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
-const cost=o=>{let c=0;for(const s in o){if(S.price[s]==null)return null;c+=o[s].ft*S.price[s]}return c};
+const cost=o=>{let c=0;for(const s in o){if(S.price[s]==null)return null;c+=o[s].m2*S.price[s]}return c};
 const aed=c=>c==null?'Add a price':'AED '+f0(c),sum=(o,k)=>Object.values(o).reduce((a,b)=>a+b[k],0);
 const LIM={h:[80,2000,'height'],w:[40,2000,'width'],d:[30,600,'depth']},okS=(a,v)=>v!=null&&v>=LIM[a][0]&&v<=LIM[a][1],okQ=v=>v!=null&&v>=0&&v<=9999&&Number.isInteger(v);
 
@@ -143,7 +144,53 @@ function dh(a,b,y,e,u){const s=y>e?1:-1,t=n1(b-a);return dl(`M${a} ${e+s*1.5*u}V
 function dv(a,b,x,e,u){const s=x<e?-1:1,t=n1(Math.abs(b-a)),X=s<0?x-1.6*u:x+4.8*u;return dl(`M${e+s*1.5*u} ${a}H${x+s*1.5*u}M${e+s*1.5*u} ${b}H${x+s*1.5*u}M${x} ${a}V${b}M${x-u} ${a+u}l${2*u} ${-2*u}M${x-u} ${b+u}l${2*u} ${-2*u}`)(u)+lab(X,(a+b)/2,t,u,Math.abs(b-a)<t.length*2.7*u?3.4:4.2,'#1f2b2a',-90)}
 const lev=(p,k)=>Math.max(-1,...p.dims.filter(d=>d[0]==k).map(d=>d[3]))+1;
 const mar=p=>[10*lev(p,'v')+14,10*lev(p,'h')+14,Math.max(4,10*lev(p,'V')+2),10*lev(p,'H')+4];
-function draw(p,c,u,s){
+const NO='①②③④⑤⑥';
+const deg1=d=>+d.toFixed(1)+'°',ink=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"${x}/>`,tone=p=>({honey:'#fdf0da',green:'#e4f1e4'})[p.s.replace('10','')]||'#fbfaf7';
+const left=(x,y,t,u,c,e='end')=>`<text x="${x}" y="${y}" font-size="${4.2*u}" text-anchor="${e}" font-weight="600" fill="${c}" stroke="#fff" stroke-width="${1.2*u}" paint-order="stroke">${t}</text>`;
+// one slice across the piece, looking along the angled edge
+function slice(p,L,E,u,s){
+ const T=p.t,cutAt=L>84,V=cutAt?84:L,e=E.map(x=>x?x.side*T*Math.tan(x.deg*Math.PI/180):0),x0=Math.min(0,e[0]),x1=Math.max(V,V-e[1]);
+ let o=`<path d="M0 0H${V}L${V-e[1]} ${T}H${e[0]}Z" fill="${tone(p)}" stroke="#111" stroke-width="${.55*u}" stroke-linejoin="round"/>`;
+ E.forEach((x,i)=>{if(!x)return;const X=i?V:0,Y=i?V-e[1]:e[0],m=i?Math.max(X,Y):Math.min(X,Y);o+=ink(`M${X} 0V${T}`,'#5b6966',.35*u,` stroke-dasharray="${1.6*u} ${1.2*u}"`)+ink(`M${X} 0L${Y} ${T}`,'#e06a1b',1.1*u)+left(m+(i?2:-2)*u,T/2+1.5*u,NO[x.i]+' '+deg1(x.deg),u,'#a8420a',i?'start':'end')});
+ if(cutAt){const m=V/2,g=2.2*u,z=x=>`M${x} ${-1.5*u}L${x+g} ${T*.33}L${x-g} ${T*.66}L${x} ${T+1.5*u}`;o+=`<path d="${z(m-g)}L${m+g} ${T+1.5*u}L${m} ${T*.66}L${m+2*g} ${T*.33}L${m+g} ${-1.5*u}Z" fill="#fff"/>`+ink(z(m-g),'#111',.4*u)+ink(z(m+g),'#111',.4*u)}
+ // true lengths, also when the middle is left out of the drawing
+ const bar=(a,b,y,v,up)=>dl(`M${a} ${up?-1.5*u:T+1.5*u}V${up?y-1.5*u:y+1.5*u}M${b} ${up?-1.5*u:T+1.5*u}V${up?y-1.5*u:y+1.5*u}M${a} ${y}H${b}M${a-u} ${y+u}l${2*u} ${-2*u}M${b-u} ${y+u}l${2*u} ${-2*u}`)(u)+lab((a+b)/2,y+(up?-1.6:5.2)*u,v,u);
+ o+=bar(0,V,-7*u,'Outside '+n1(L),1)+bar(e[0],V-e[1],T+7*u,'Inside '+n1(L-e[0]-e[1]),0);
+ const l=x0-19*u,w=x1+19*u-l,top=-15*u,h=T+30*u;
+ return `<svg viewBox="${l} ${top} ${w} ${h}" width="${(w*s).toFixed(1)}" height="${(h*s).toFixed(1)}" role="img" aria-label="Side view: outside ${n1(L)} mm, inside ${n1(L-e[0]-e[1])} mm, edges ${E.filter(Boolean).map(x=>deg1(x.deg)).join(' and ')}">${o}</svg>`;
+}
+const goes=(x,l)=>x.to=='wall'?'sits against the wall':x.to=='flat'?`is cut flush with the lamp's side, top or bottom`:'meets '+x.to;
+function sides(p,c,u,s){
+ if(!c.bv.length)return '';const O=c.out,mid=[0,1].map(i=>O.reduce((a,q)=>a+q[i],0)/O.length),done=new Set();let o='';
+ const list=c.bv.map(([a,b,,x],i)=>({...x,i,a,b}));
+ for(const E of list){if(done.has(E.i))continue;done.add(E.i);const m=Math.hypot(E.b[0]-E.a[0],E.b[1]-E.a[1]),d=[(E.b[0]-E.a[0])/m,(E.b[1]-E.a[1])/m];let n=[-d[1],d[0]];if((mid[0]-E.a[0])*n[0]+(mid[1]-E.a[1])*n[1]<0)n=[-n[0],-n[1]];
+  // straight across from the middle of this edge to the other side of the piece
+  const M=[(E.a[0]+E.b[0])/2,(E.a[1]+E.b[1])/2];let L=0,hit=null;
+  O.forEach((q,i)=>{const r=O[(i+1)%O.length],w=[r[0]-q[0],r[1]-q[1]],D=n[0]*w[1]-n[1]*w[0];if(Math.abs(D)<1e-9)return;const v=[q[0]-M[0],q[1]-M[1]],k=(v[0]*w[1]-v[1]*w[0])/D,h=(v[0]*n[1]-v[1]*n[0])/D;if(k>.5&&h>=-1e-6&&h<=1+1e-6&&k>L){L=k;hit=[q,r]}});
+  const par=hit&&Math.abs((hit[1][0]-hit[0][0])*d[1]-(hit[1][1]-hit[0][1])*d[0])<.02*Math.hypot(hit[1][0]-hit[0][0],hit[1][1]-hit[0][1]);
+  const F=par&&list.find(x=>x.i!==E.i&&!done.has(x.i)&&Math.abs((x.a[0]-M[0])*n[0]+(x.a[1]-M[1])*n[1]-L)<.5&&Math.abs((x.b[0]-M[0])*n[0]+(x.b[1]-M[1])*n[1]-L)<.5);
+  if(F)done.add(F.i);const say1=x=>`${NO[x.i]} ${goes(x)}`;
+  if(par){const P=F?[E,F]:[E,null];if(n[0]<-.5)P.reverse();o+=slice(p,L,P,u,s)+`<p>${P.filter(Boolean).map(say1).join('. ')}.</p>`}
+  else{ // nothing square across from it, so show just this edge
+   const same=list.filter(x=>!done.has(x.i)&&Math.abs(x.deg-E.deg)<.05&&x.side===E.side);same.forEach(x=>done.add(x.i));o+=corner(p,[E,...same],u,s)+`<p>${[E,...same].map(say1).join('. ')}.</p>`}
+ }
+ return `<div class="side"><h4>Side view of the angled edges</h4>${o}</div>`;
+}
+function corner(p,G,u,s){const T=p.t,x=G[0],e=x.side*T*Math.tan(x.deg*Math.PI/180),V=Math.max(44,e+22),g=2*u,l=Math.min(0,e)-(15+7*G.length)*u,w=V+8*u-l,top=-9*u,h=T+24*u;
+ let o=`<path d="M0 0H${V}L${V+g} ${T*.33}L${V-g} ${T*.66}L${V} ${T}H${e}Z" fill="${tone(p)}"/>`+ink(`M${V} 0H0L${e} ${T}H${V}`,'#111',.55*u)+ink(`M${V} 0L${V+g} ${T*.33}L${V-g} ${T*.66}L${V} ${T}`,'#111',.4*u)+ink(`M0 0V${T+3*u}`,'#5b6966',.35*u,` stroke-dasharray="${1.6*u} ${1.2*u}"`)+ink(`M0 0L${e} ${T}`,'#e06a1b',1.1*u)+left(Math.min(0,e)-2*u,T/2+1.5*u,G.map(q=>NO[q.i]).join('')+' '+deg1(x.deg),u,'#a8420a');
+ o+=left(V-3*u,-2.6*u,'Outside face',u,'#1f2b2a')+dh(Math.min(0,e),Math.max(0,e),T+7*u,T,u)+left(Math.max(0,e)+3*u,T+7*u+1.5*u,x.side>0?'shorter inside':'longer inside',u,'#1f2b2a','start');
+ const W=Math.max(w,Math.max(0,e)+36*u-l);return `<svg viewBox="${l} ${top} ${W} ${h}" width="${(W*s).toFixed(1)}" height="${(h*s).toFixed(1)}" role="img" aria-label="Side view of an edge cut ${deg1(x.deg)} from square, inside ${n1(Math.abs(e))} mm ${x.side>0?'shorter':'longer'}">${o}</svg>`}
+// two pieces meeting, or one piece against the wall, seen from the end
+function meet(A,B,x,u,s){
+ const T=A.t,b=x.deg*Math.PI/180,k=x.side,c=Math.cos(b),q=k*Math.sin(b),R=54,wall=x.to=='wall',In=[0,T/c],p1=[R*c,R*q],p2=[R*c-T*q,R*q+T*c];
+ const slab=(P,f)=>`<path d="M0 0L${f*p1[0]} ${p1[1]}L${f*p2[0]} ${p2[1]}L0 ${In[1]}Z" fill="${tone(P)}" stroke="#111" stroke-width="${.55*u}" stroke-linejoin="round"/>`,mx=(p1[0]+p2[0])/2*.6,my=(In[1]/2)*.4+(p1[1]+p2[1])/2*.6+1.5*u;
+ let o=slab(A,1)+left(mx,my,A.id,u*1.3,'#1f2b2a','middle');
+ if(wall)o+=`<rect x="${-7*u}" y="${-10*u}" width="${7*u}" height="${Math.max(p2[1],In[1])+18*u}" fill="#d9d3cf"/>`+left(-3.5*u,Math.max(p2[1],In[1])+13*u,'Wall',u,'#1f2b2a','middle');else o+=slab(B,-1)+left(-mx,my,B.id,u*1.3,'#1f2b2a','middle');
+ o+=ink(`M0 0V${In[1]}`,'#e06a1b',1.2*u);
+ const lo=Math.max(p2[1],In[1])+18*u,hi=Math.min(0,p1[1])-10*u,l=wall?-12*u:-p1[0]-4*u,w=(wall?p1[0]+4*u:p1[0]+4*u)-l;
+ return `<div class="pc"><h4>${wall?A.id+' against the wall':A.id+' and '+B.id}</h4><p>${wall?`${n1(90-k*x.deg)}° between the stone and the wall, on the inside. Cut the edge at ${deg1(x.deg)}.`:`${n1(180-2*x.deg)}° between them on the inside. Cut both edges at ${deg1(x.deg)}.`}</p><svg viewBox="${l} ${hi} ${w} ${lo-hi}" width="${(w*s).toFixed(1)}" height="${((lo-hi)*s).toFixed(1)}" role="img" aria-label="${wall?A.id+' against the wall':A.id+' meets '+B.id}, seen from the end">${o}</svg></div>`;
+}
+function draw(p,c,u,s,u2,s2){
  const out=c.out,[W,H]=box(out),y=v=>H-v,pts=q=>q.map(([a,b])=>a.toFixed(2)+','+y(b).toFixed(2)).join(' '),path=q=>'M'+q.map(([a,b])=>a.toFixed(2)+' '+y(b).toFixed(2)).join('L')+'Z',D=path(out)+c.holes.map(path).join('');
  let o=`<path d="${D}" fill="${{honey:'#fdf0da',green:'#e4f1e4'}[p.s.replace('10','')]||'#fbfaf7'}" fill-rule="evenodd"/>`;
  if(p.grid){let g='';for(let i=0;i<=W;i+=10)g+=`M${i} 0V${H}`;for(let i=0;i<=H;i+=10)g+=`M0 ${H-i}H${W}`;o+=`<path d="${g}" stroke="#bfd0cb" stroke-width="${.2*u}" fill="none"/>`}
@@ -151,7 +198,7 @@ function draw(p,c,u,s){
  for(const [a,b] of c.gr){o+=`<path d="M${a[0]} ${y(a[1])}L${b[0]} ${y(b[1])}" stroke="#1e8e4e" stroke-width="${.7*u}" stroke-dasharray="${4*u} ${1.6*u}"/>`}
  const cx=out.reduce((a,q)=>a+q[0],0)/out.length,cy=out.reduce((a,q)=>a+q[1],0)/out.length,hasP=c.rd.some(r=>/Pocket/.test(r[3]));
  const edges=out.map((q,i)=>[q,out[(i+1)%out.length]]),put2=[],slim=out.length<5&&!c.pk.length&&!c.holes.length&&edges.some(([a,b])=>Math.abs(a[0]-b[0])>1&&Math.abs(a[1]-b[1])>1),gap=(x,y,a,b)=>{const X=b[0]-a[0],Y=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*X+(y-a[1])*Y)/(X*X+Y*Y)));return Math.hypot(a[0]+t*X-x,a[1]+t*Y-y)};
- const thin=W<44*u;c.bv.forEach(([a,b,t],bi)=>{const dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy);let nx=-dy/m,ny=dx/m;if((cx-a[0])*nx+(cy-a[1])*ny<0){nx=-nx;ny=-ny}
+ const thin=W<44*u;c.bv.forEach(([a,b,t0],bi)=>{const t=NO[bi]+' '+t0,dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy);let nx=-dy/m,ny=dx/m;if((cx-a[0])*nx+(cy-a[1])*ny<0){nx=-nx;ny=-ny}
   const i=1.4*u,tt=hasP&&Math.abs(dy)>Math.abs(dx)?[.22,.8][bi%2]:thin&&Math.abs(dy)>Math.abs(dx)?[.36,.62][bi%2]:H<30*u&&c.bv.length>1?[.35,.65][bi%2]:.5;let mx=a[0]+dx*tt+nx*7.5*u,my=a[1]+dy*tt+ny*7.5*u;
   if(slim){let best=-1e9;for(const f of [.5,.42,.58,.34,.66,.26,.74,.18,.82])for(const g of Math.abs(dx)<1||Math.abs(dy)<1?[7]:[7,-6]){const X=a[0]+dx*f+nx*g*u,Y=a[1]+dy*f+ny*g*u; // the clearest spot along the edge, inside the piece if it fits
    const v=Math.min(14*u,...put2.map(q=>Math.hypot(q[0]-X,q[1]-Y)))*2+Math.min(7*u,...edges.filter(e=>e[0]!==a||e[1]!==b).map(e=>gap(X,Y,...e)))*3-Math.abs(f-.5)*4*u-(g<0?6*u:0);if(v>best){best=v;mx=X;my=Y}}put2.push([mx,my])}
@@ -162,17 +209,20 @@ function draw(p,c,u,s){
  for(const [d,a,b,l] of c.dims){o+=d=='h'?dh(a,b,H+(7+10*l)*u,H,u):d=='H'?dh(a,b,-(7+10*l)*u,0,u):d=='v'?dv(y(a),y(b),-(7+10*l)*u,0,u):dv(y(a),y(b),W+(7+10*l)*u,W,u)}
  o+=dh(0,W,H+(7+10*lev(p,'h'))*u,H,u)+dv(H,0,-(7+10*lev(p,'v'))*u,0,u);
  const [ml,mb,mr,mt]=mar(p).map(v=>v*u),vw=W+ml+mr,vh=H+mt+mb;
- return `<div class="pc"><h3>${p.id}. ${p.name}</h3><p class="q">Cut ${p.q}${p.mir?`, ${['','one','two'][p.mir]} mirrored`:''}</p><p>${n1(W)} × ${n1(H)} × ${p.t} mm${Object.keys(by[S.sel].base).length>1?', '+ST[p.s][0].replace(', 10 mm','').replace(' or quartzite','').toLowerCase():''}</p>${p.note||p.face=='back'?`<p>${c.note}${p.face!='front'?` Drawn from the ${p.face}.`:''}</p>`:''}${c.text.map(x=>`<p>${x}</p>`).join('')}<svg viewBox="${-ml} ${-mt} ${vw} ${vh}" width="${(vw*s).toFixed(1)}" height="${(vh*s).toFixed(1)}" role="img" aria-label="${p.name}, ${n1(W)} by ${n1(H)} mm">${o}</svg></div>`;
+ return `<div class="pc"><h3>${p.id}. ${p.name}</h3><p class="q">Cut ${p.q}${p.mir?`, ${['','one','two'][p.mir]} mirrored`:''}</p><p>${n1(W)} × ${n1(H)} × ${p.t} mm${Object.keys(by[S.sel].base).length>1?', '+ST[p.s][0].replace(', 10 mm','').replace(' or quartzite','').toLowerCase():''}</p>${p.note||p.face=='back'?`<p>${c.note}${p.face!='front'?` Drawn from the ${p.face}.`:''}</p>`:''}${c.text.map(x=>`<p>${x}</p>`).join('')}<svg viewBox="${-ml} ${-mt} ${vw} ${vh}" width="${(vw*s).toFixed(1)}" height="${(vh*s).toFixed(1)}" role="img" aria-label="${p.name}, ${n1(W)} by ${n1(H)} mm">${o}</svg>${sides(p,c,u2,s2)}</div>`;
 }
 function pieces(){
  const l=by[S.sel],sc=scales(l,zOf(l.n)),cs=l.pieces.map(p=>cut(l,p,sc)),T=S.mode=='true',wc=$('sheet').clientWidth-42;let s=96/25.4,u=1;
  if(!T){s=2;for(const [i,p] of l.pieces.entries()){const [w,h]=box(cs[i].out),m=mar(p);s=Math.min(s,(wc-(m[0]+m[2])*3.2)/w,460/h)}u=3.2/s}
- $('sheet').classList.toggle('true',T);$('pcs').innerHTML=l.pieces.map((p,i)=>draw(p,cs[i],u,s)).join('');$('ruler').hidden=!T;
+ const s2=T?96/25.4:2.1,u2=T?1:3.2/s2,J=new Map();
+ l.pieces.forEach((p,i)=>cs[i].bv.forEach(([,,,x])=>{if(x.to=='flat')return;const B=l.pieces.find(q=>q.id==x.to);J.set([p.id,x.to].sort().join()+x.deg.toFixed(1),J.get([p.id,x.to].sort().join()+x.deg.toFixed(1))||meet(p,B,x,u2,s2))}));
+ $('jn').innerHTML=J.size?`<h3>How the angled edges meet, seen from the end</h3><p>The outside of the lamp is at the top of each drawing. The orange line is the cut.</p><div class="pcs">${[...J.values()].join('')}</div>`:'<p>Every edge on this lamp is cut square, so there are no angled joints to match.</p>';
+ $('sheet').classList.toggle('true',T);$('pcs').innerHTML=l.pieces.map((p,i)=>draw(p,cs[i],u,s,u2,s2)).join('');$('ruler').hidden=!T;
 }
 $('ruler').innerHTML=`<svg width="${101*96/25.4}" height="${6*96/25.4}" viewBox="-.5 -.5 101 6" role="img" aria-label="A bar 100 mm long"><rect width="100" height="5" fill="#1f2b2a"/>${[10,30,50,70,90].map(i=>`<rect x="${i}" width="10" height="5" fill="#fff" stroke="#1f2b2a" stroke-width=".3"/>`).join('')}</svg><p>Hold a ruler on this bar. It should measure 100 mm. If it does not, change your browser zoom until it does, and the pieces will be their real size.</p>`;
 
 // ---- fields and totals
-const priceBox=(s,p)=>`<div><label class="lab" for="${p}-${s}">Price per sq ft</label><span class="unit"><input type="text" inputmode="decimal" id="${p}-${s}" data-price="${s}" autocomplete="off"><i>AED</i></span></div>`;
+const priceBox=(s,p)=>`<div><label class="lab" for="${p}-${s}">Price per m²</label><span class="unit"><input type="text" inputmode="decimal" id="${p}-${s}" data-price="${s}" autocomplete="off"><i>AED</i></span></div>`;
 const nm=s=>`<span class="name"><span class="dot" style="background:${ST[s][1]}"></span>${ST[s][0]}</span>`;
 $('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp" alt="" loading="lazy"></span>${l.name}</button>`).join('');
 $('rows').innerHTML=LAMPS.map(l=>`<tr data-r="${l.n}"><td class="nm"><button class="link" data-n="${l.n}">${l.n}. ${l.name}</button></td><td data-l="Height, mm"><input type="text" inputmode="decimal" id="h-${l.n}" data-h="${l.n}" aria-label="${l.name} height in mm" autocomplete="off"></td><td data-l="Units"><input type="text" inputmode="numeric" id="q-${l.n}" data-q="${l.n}" placeholder="0" aria-label="Units of ${l.name}" autocomplete="off"></td><td data-l="Width × depth"></td><td class="r" data-l="m²"></td><td class="r" data-l="Sq ft"></td><td class="r" data-l="Cost, AED"></td></tr>`).join('');
@@ -181,7 +231,7 @@ function lampView(){ // when the style changes
  const l=by[S.sel];$('name').textContent=l.n+'. '+l.name;$('desc').textContent=l.desc;$('watch').textContent=l.watch;$('steps').innerHTML=l.steps.map(t=>`<li>${t}</li>`).join('');$('thk').textContent=l.pieces[0].t;
  for(const [a,A] of [['h','H'],['w','W'],['d','D']]){const r=$(a+'r');r.min=Math.max(LIM[a][0],Math.round(l[A]*.5));r.max=Math.min(LIM[a][1],Math.round(l[A]*2.5));r.step=1}
  for(const a of ['d','dr'])$(a).disabled=l.fixD;
- $('srows').innerHTML=Object.keys(l.base).map(s=>`<div class="sr"><div>${nm(s)}<b data-ft="${s}"></b><b data-m2="${s}"></b><span class="soft" data-m="${s}" style="font-size:14px"></span></div>${priceBox(s,'p')}</div>`).join('');
+ $('srows').innerHTML=Object.keys(l.base).map(s=>`<div class="sr"><div>${nm(s)}<b data-m2="${s}"></b><span data-ft="${s}" style="display:block"></span><span class="soft" data-m="${s}" style="font-size:14px"></span></div>${priceBox(s,'p')}</div>`).join('');
  document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.n===S.sel;b.setAttribute('aria-pressed',on);if(on){const p=$('pick');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+52})}});
 }
 let listKey='';
@@ -192,17 +242,17 @@ function paint(draws=true){
  $('facts').innerHTML=[[z.kg.toFixed(1)+' kg','per lamp, about'],[l.pieces.reduce((a,p)=>a+p.q,0),'pieces to cut']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  const N=$('note'),bulb=/candle/.test(l.light)?'the candle bulb':/spot/.test(l.light)?'the spotlight':'the bulbs';N.className=small.length?'warn':'soft';
  N.textContent=small.length?`Too small for the light. For ${bulb} and hooks to fit, make the ${small.map(([a,v])=>`${a} at least ${v} mm`).join(' and the ')}. That limit is an estimate.`:Math.max(...z.s)>1.25?`Bigger than the drawing I checked. The lamp is heavier, and ${/^1/.test(l.light)?'one bulb':'two bulbs'} may leave dark corners. Try the light behind a full-size test piece first.`:`Light: ${l.light}. Hanging: ${l.hang[0].toLowerCase()+l.hang.slice(1)}.`;
- for(const s in o){document.querySelector(`[data-ft="${s}"]`).textContent=f2(o[s].ft)+' sq ft';document.querySelector(`[data-m2="${s}"]`).textContent=f1(o[s].m2)+' m²';document.querySelector(`[data-m="${s}"]`).textContent=`Without the extra: ${f1(o[s].net*SQFT)} sq ft, ${f1(o[s].net)} m²`}
+ for(const s in o){document.querySelector(`[data-ft="${s}"]`).textContent=f2(o[s].ft)+' sq ft';document.querySelector(`[data-m2="${s}"]`).textContent=f3(o[s].m2)+' m²';document.querySelector(`[data-m="${s}"]`).textContent=`Without the extra: ${f3(o[s].net)} m², ${f2(o[s].net*SQFT)} sq ft`}
  $('tq').textContent=nq>1?nq+' units':'one lamp';$('tc').textContent=aed(cost(o));
  const T={};let cnt=0,styles=0;
  let shown=0;
- for(const m of LAMPS){const r=document.querySelector(`[data-r="${m.n}"]`),c=r.cells,y=zOf(m.n),n=qOf(m.n),q=ord(m.n),k=n?cost(q):0;r.className=(m.n===S.sel?'cur ':'')+(n?'has':'');r.hidden=!n&&!r.contains(document.activeElement);if(!r.hidden)shown++;put(c[1].firstChild,n1(hOf(m.n)));put(c[2].firstChild,n);c[3].textContent=`${n1(y.w)} × ${n1(y.d)}`;c[4].textContent=f1(sum(q,'m2'));c[5].textContent=n?f2(sum(q,'ft')):'0';c[6].textContent=k==null?'Needs a price':f0(k);for(const i of [4,5,6])c[i].classList.toggle('off',!n);
-  if(n){styles++;cnt+=n;for(const s in q){T[s]=T[s]||{m2:0,ft:0};T[s].m2+=q[s].m2;T[s].ft=+(T[s].ft+q[s].ft).toFixed(2)}}}
- const miss=Object.keys(ST).filter(s=>T[s]&&S.price[s]==null);let known=0;for(const s in T)if(S.price[s]!=null)known+=T[s].ft*S.price[s];
- $('tu').textContent=cnt;$('tm').textContent=f1(sum(T,'m2'));$('tf').textContent=cnt?f2(sum(T,'ft')):'0';$('ta').innerHTML=f0(known)+(miss.length?`<small>so far, ${miss.length===1?'1 stone needs':miss.length+' stones need'} a price below</small>`:'');
+ for(const m of LAMPS){const r=document.querySelector(`[data-r="${m.n}"]`),c=r.cells,y=zOf(m.n),n=qOf(m.n),q=ord(m.n),k=n?cost(q):0;r.className=(m.n===S.sel?'cur ':'')+(n?'has':'');r.hidden=!n&&!r.contains(document.activeElement);if(!r.hidden)shown++;put(c[1].firstChild,n1(hOf(m.n)));put(c[2].firstChild,n);c[3].textContent=`${n1(y.w)} × ${n1(y.d)}`;c[4].textContent=n?f3(sum(q,'m2')):'0';c[5].textContent=n?f2(sum(q,'ft')):'0';c[6].textContent=k==null?'Needs a price':f0(k);for(const i of [4,5,6])c[i].classList.toggle('off',!n);
+  if(n){styles++;cnt+=n;for(const s in q){T[s]=T[s]||{m2:0,ft:0};T[s].m2=+(T[s].m2+q[s].m2).toFixed(3);T[s].ft+=q[s].ft}}}
+ const miss=Object.keys(ST).filter(s=>T[s]&&S.price[s]==null);let known=0;for(const s in T)if(S.price[s]!=null)known+=T[s].m2*S.price[s];
+ $('tu').textContent=cnt;$('tm').textContent=cnt?f3(sum(T,'m2')):'0';$('tf').textContent=cnt?f2(sum(T,'ft')):'0';$('ta').innerHTML=f0(known)+(miss.length?`<small>so far, ${miss.length===1?'1 stone needs':miss.length+' stones need'} a price below</small>`:'');
  const keys=Object.keys(ST).filter(s=>T[s]),K=keys.join();
- if(K!==listKey){listKey=K;$('list').innerHTML=keys.map(s=>`<div class="sr"><div>${nm(s)}<b data-lf="${s}"></b><b data-lm="${s}"></b></div>${priceBox(s,'l')}<div class="c" data-lc="${s}"></div></div>`).join('')+(keys.length?'<div class="tot"><span>Total stone cost</span><b id="lt"></b></div>':'')}
- for(const s of keys){document.querySelector(`[data-lf="${s}"]`).textContent=f2(T[s].ft)+' sq ft';document.querySelector(`[data-lm="${s}"]`).textContent=f1(T[s].m2)+' m²';document.querySelector(`[data-lc="${s}"]`).textContent=S.price[s]==null?'–':'AED '+f0(T[s].ft*S.price[s])}
+ if(K!==listKey){listKey=K;$('list').innerHTML=keys.map(s=>`<div class="sr"><div>${nm(s)}<b data-lm="${s}"></b><span data-lf="${s}"></span></div>${priceBox(s,'l')}<div class="c" data-lc="${s}"></div></div>`).join('')+(keys.length?'<div class="tot"><span>Total stone cost</span><b id="lt"></b></div>':'')}
+ for(const s of keys){document.querySelector(`[data-lf="${s}"]`).textContent=f2(T[s].ft)+' sq ft';document.querySelector(`[data-lm="${s}"]`).textContent=f3(T[s].m2)+' m²';document.querySelector(`[data-lc="${s}"]`).textContent=S.price[s]==null?'–':'AED '+f0(T[s].m2*S.price[s])}
  if(keys.length){$('lt').textContent=miss.length?(known?'AED '+f0(known)+' so far':'Add prices'):'AED '+f0(known)}
  $('tbl').hidden=!shown;$('buy').hidden=!keys.length;$('ls').textContent=shown?`${cnt} ${cnt===1?'unit':'units'} in ${styles} ${styles===1?'style':'styles'}, with ${S.waste}% extra for waste. To add another style, pick it at the top and give it 1 or more units. Set units to 0 to take one out.`:'Nothing here yet. Pick a style at the top and give it 1 or more units, and it shows up here.';
  document.querySelectorAll('[data-price]').forEach(e=>put(e,S.price[e.dataset.price]??''));

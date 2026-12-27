@@ -7,9 +7,9 @@ A small website for sizing stone wall lamps, live at [lamps.everyness.studio](ht
 ## What it does
 
 - Lets you change height, width and depth separately, or keep the proportions. Edge angles are worked out again for the new shape. Slab thickness, hook pockets and keyholes stay the same size, and the pieces around them adjust so the joints still meet.
-- Shows a cutting drawing with sizes in mm, at page size or true size.
+- Shows a cutting drawing with sizes in mm, at page size or true size, a side view of every angled edge, and how the pieces meet.
 - Adds up stone in square metres and square feet, with an extra for waste.
-- Works out the cost from your own price per square foot.
+- Works out the cost from your own price per square metre.
 - Keeps a shopping list of the styles you choose. Your numbers are saved in your own browser and sent nowhere.
 
 ## Run it
