@@ -79,17 +79,21 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 .sheet{background:#fff;color:#1f2b2a;border:1px solid var(--rule);border-radius:10px;padding:20px;overflow-x:auto}
 .pcs{display:flex;flex-wrap:wrap;gap:28px 24px;align-items:end}.sheet.true .pcs{width:max-content;max-width:2600px}
 .pc h3{font-size:17px}.pc p{font-size:14px;line-height:1.4;max-width:280px}.pc .q{color:#7a4a00;font-weight:600}.pc svg{display:block;margin-top:8px;overflow:visible}
-.pc h4,#jn h4{margin:0;font-size:15px}.side{margin-top:14px;padding-top:10px;border-top:1px solid #d5dbd9}.side p{margin-top:2px}#jn{margin-top:28px;padding-top:18px;border-top:2px solid #1f2b2a}#jn h3{font-size:18px}#jn>p{font-size:14px;margin:4px 0 16px}
+#nt{margin-bottom:28px;padding-bottom:22px;border-bottom:2px solid #1f2b2a}#nt h3{font-size:18px}#nt>p{font-size:14px;line-height:1.45;max-width:86ch;margin:4px 0 14px}.key i{flex:none}.pc h4,#jn h4{margin:0;font-size:15px}.side{margin-top:14px;padding-top:10px;border-top:1px solid #d5dbd9}.side p{margin-top:2px}#jn{margin-top:28px;padding-top:18px;border-top:2px solid #1f2b2a}#jn h3{font-size:18px}#jn>p{font-size:14px;margin:4px 0 16px}
 .pcs{align-items:start}.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:18px}.key span{display:flex;gap:8px;align-items:center}.key svg{width:34px;height:10px}
 #ruler{margin-bottom:18px;font-size:14px}#ruler p{max-width:60ch;margin-top:6px}
 .after{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;margin-top:28px}.after ol{padding-left:22px}.after h3{margin-bottom:6px}
 </style>
+<section class="band" style="padding-bottom:0"><div class="in">
+ <div class="ph"><div><h2>How the light fits behind it</h2><p id="ltx"></p></div></div>
+ <div class="sheet"><div class="key" id="ltk"></div><div class="pcs" id="lt"></div><div id="ltn"></div></div>
+</div></section>
 <section class="band"><div class="in">
  <div class="ph"><div><h2>Pieces to cut for one lamp</h2><p>Sizes are in mm and follow your height, width and depth. The angles do too. The stone stays <span id="thk"></span> mm thick, and the hook pockets and keyholes stay the same size, so the pieces still fit each other.</p></div>
  <div class="seg"><button class="btn" id="fit" aria-pressed="true">Fit to page</button><button class="btn" id="true" aria-pressed="false">True size</button></div></div>
  <div class="sheet" id="sheet"><div id="ruler" hidden></div>
  <div class="key"><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#111" stroke-width="2.5"/></svg>Cut right through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1b6fb5" stroke-width="2.5" stroke-dasharray="7 4"/></svg>Pocket, 10 deep, not through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#e06a1b" stroke-width="4"/></svg>Edge cut at this angle from square. ① ② number the edges, to match the side views</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1e8e4e" stroke-width="2.5" stroke-dasharray="9 4"/></svg>Shallow groove</span></div>
- <div class="pcs" id="pcs"></div><div id="jn"></div></div>
+ <div id="nt"></div><div class="pcs" id="pcs"></div><div id="jn"></div></div>
  <div class="after"><div><h3>Putting it together</h3><ol id="steps"></ol></div><div><h3>Watch out</h3><p id="watch"></p></div>
  <div><h3>Before you cut stone</h3><p>These sizes come from drawings, and no lamp has been built yet. Make one in card or MDF first, with the real bulb and holder inside, then hang one in stone.</p></div></div>
 </div></section>
@@ -112,7 +116,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 </main>
 <footer class="wall band"><div class="in"><p style="max-width:70ch">These are design drawings, and none of the lamps has been built or tested yet. Make one in card or MDF first, use LED bulbs only, and have an electrician do the wiring.</p></div></footer>
 
-<script src="lamps.js"></script><script src="calc.js"></script>
+<script src="lamps.js"></script><script src="calc.js"></script><script src="fit.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(LAMPS.map(l=>[l.n,l]));
@@ -190,6 +194,91 @@ function meet(A,B,x,u,s){
  const lo=Math.max(p2[1],In[1])+18*u,hi=Math.min(0,p1[1])-10*u,l=wall?-12*u:-p1[0]-4*u,w=(wall?p1[0]+4*u:p1[0]+4*u)-l;
  return `<div class="pc"><h4>${wall?A.id+' against the wall':A.id+' and '+B.id}</h4><p>${wall?`${n1(90-k*x.deg)}° between the stone and the wall, on the inside. Cut the edge at ${deg1(x.deg)}.`:`${n1(180-2*x.deg)}° between them on the inside. Cut both edges at ${deg1(x.deg)}.`}</p><svg viewBox="${l} ${hi} ${w} ${lo-hi}" width="${(w*s).toFixed(1)}" height="${((lo-hi)*s).toFixed(1)}" role="img" aria-label="${wall?A.id+' against the wall':A.id+' meets '+B.id}, seen from the end">${o}</svg></div>`;
 }
+// the lamp unfolded, with made-up veins to show how they carry over the corners
+function nets(l,wc){
+ const N=unfold(l,zOf(l.n));if(!N.length)return '';let o='',slab=0;const sc=scales(l,zOf(l.n)),used={};
+ for(const net of N){const [W,H]=box(net.items.flatMap(i=>i.out)),c={};net.items.forEach(i=>c[i.id]=(c[i.id]||0)+1);const times=Math.min(...Object.keys(c).map(i=>Math.floor(l.pieces.find(p=>p.id==i).q/c[i])));slab+=W*H*times;for(const i in c)used[i]=c[i]*times}
+ for(const p of l.pieces){const [w,h]=box(cut(l,p,sc).out);slab+=(p.q-(used[p.id]||0))*w*h*(p.blank=='none'?0:1)}
+ const plain=Object.values(sizeLamp(l,zOf(l.n)).stone).reduce((a,b)=>a+b,0),more=slab/1e6>plain*1.03?` Keeping the veins matched leaves offcuts, so one lamp takes about ${f3((slab/1e6).toFixed(3))} m² of slab before waste, not ${f3(plain.toFixed(3))} m². Raise your extra for waste to cover it.`:'';
+ N.forEach((net,ni)=>{const all=net.items.flatMap(i=>i.out),x0=Math.min(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),[W,H]=box(all),s=Math.min(2,(wc-90)/W,430/H),u=3.2/s,y=v=>H-(v-y0),x=v=>v-x0,path=q=>'M'+q.map(p=>x(p[0]).toFixed(2)+' '+y(p[1]).toFixed(2)).join('L')+'Z',id=`net${l.n}-${ni}`;
+  const ids=[...new Set(net.items.map(i=>i.id))].sort(),fill=tone(l.pieces.find(p=>p.id==ids[0]));let r=l.n*97+ni*13;const rnd=()=>(r=(r*16807+11)%2147483647)/2147483647;for(let i=0;i<9;i++)rnd();
+  let v='';const nv=Math.max(6,Math.round(W*H/16000)+3);for(let i=0;i<nv;i++){let a=-(.25+rnd()*.45)*(i%4==3?-1:1),b=a,px=-W*.1+rnd()*W*(i%2?.3:.8),py=H*((i*.618+rnd()*.1)%1)+(i%4==3?-.1:.15)*H,d=`M${px.toFixed(1)} ${py.toFixed(1)}`;const st=Math.max(W,H)*.05;for(let j=0;j<24;j++){a+=(rnd()-.5)*.55+(b-a)*.25;px+=Math.cos(a)*st;py+=Math.sin(a)*st;d+=`L${px.toFixed(1)} ${py.toFixed(1)}`}v+=ink(d,'#8b6a48',(i%3?.45:1)*u,` opacity="${i%3?.55:.4}" stroke-linejoin="round"`)}
+  let g=`<clipPath id="${id}"><path d="${net.items.map(i=>path(i.out)+i.holes.map(path).join('')).join('')}" clip-rule="evenodd"/></clipPath>`;
+  net.items.forEach(i=>g+=`<path d="${path(i.out)+i.holes.map(path).join('')}" fill="${fill}" fill-rule="evenodd"/>`);
+  g+=`<g clip-path="url(#${id})">${v}</g>`;net.items.forEach(i=>g+=`<path d="${path(i.out)+i.holes.map(path).join('')}" fill="none" stroke="#111" stroke-width="${.5*u}" stroke-linejoin="round"/>`);
+  net.folds.forEach(([a,b])=>g+=ink(`M${x(a[0])} ${y(a[1])}L${x(b[0])} ${y(b[1])}`,'#e06a1b',1.1*u));
+  const L=l.pieces;net.items.forEach(i=>{const m=[0,1].map(k=>(Math.max(...i.out.map(p=>p[k]))+Math.min(...i.out.map(p=>p[k])))/2),cen=i.holes.length?[m[0],(Math.min(...i.out.map(p=>p[1]))+Math.min(...i.holes[0].map(p=>p[1])))/2]:i.out.length<4?[0,1].map(k=>i.out.reduce((a,p)=>a+p[k],0)/3):m;g+=left(x(cen[0]),y(cen[1])+2*u,i.id,u*1.5,'#1f2b2a','middle')});
+  g+=dh(0,W,H+8*u,H,u)+dv(H,0,-8*u,0,u);const twice=ids.every(d=>{const p=L.find(p=>p.id==d);return p.q>=2*net.items.filter(i=>i.id==d).length});
+  o+=`<div class="pc"><h4>${ids.length>1?ids.slice(0,-1).join(', ')+' and '+ids.at(-1):ids[0]}${twice?'. Cut this set twice, one mirrored':''}</h4><svg viewBox="${-16*u} ${-3*u} ${W+20*u} ${H+18*u}" width="${((W+20*u)*s).toFixed(1)}" height="${((H+18*u)*s).toFixed(1)}" role="img" aria-label="Unfolded layout, ${n1(W)} by ${n1(H)} mm">${g}</svg></div>`});
+ return `<h3>Cut these next to each other, so the veins run round the corners</h3><p>This is the outside of the lamp, unfolded flat. Keep the pieces in this order on one slab, with only the width of the saw between them, and don't turn any of them. Write the letter and an up arrow on each piece before you move it. The veins here are only an example.${more}</p><div class="pcs">${o}</div>`;
+}
+// the light behind the stone, from four sides
+const GL='#ffc93c',MT='#5b6966',PL='#e9eef0',WL='#d9d3cf';
+$('ltk').innerHTML=[['Stone','#f3d5a4'],['Bulb',GL],['Bulb holder and hook bar',MT],['Light plate',PL],['Wall',WL]].map(([t,c])=>`<span><i style="width:18px;height:14px;background:${c};border:1px solid #1f2b2a;border-radius:3px"></i>${t}</span>`).join('');
+function light(l){
+ const f=fitting(l,zOf(l.n)),{g,S,F,plates,bulbs,bars,pegs}=f,wc=$('sheet').clientWidth-42,B=b=>BULB[b.k],flat=b=>Math.abs(b.a)==90,mainS={honey:'#f3d5a4',white:'#efe6da',green:'#bfdcbb'}[l.n==27?'white':Object.keys(l.base)[0].replace('10','')],col=c=>c=='green'?'#bfdcbb':mainS;
+ const Q=(p,at)=>p.map(q=>at(q).map(v=>v.toFixed(1)).join(',')).join(' ');
+ // a bulb seen from its side, standing at the origin and pointing up
+ const sym=(b,u)=>{const x=B(b),w=x.hw/2,h=x.hl,r=x.r,ln=`stroke="#1f2b2a" stroke-width="${.5*u}"`;return `<rect x="${-w}" y="${-h}" width="${2*w}" height="${h}" rx="2" fill="${MT}"/>`+(b.k=='g'?`<rect x="${-r}" y="${-h-x.len}" width="${2*r}" height="${x.len}" rx="${r}" fill="${GL}" ${ln}/>`:b.k=='e'?`<path d="M-10 ${-h}C-22 ${-h-22} -22 ${-h-44} 0 ${-h-x.len}C22 ${-h-44} 22 ${-h-22} 10 ${-h}Z" fill="${GL}" ${ln}/>`:`<path d="M-10 ${-h}L${-r} ${-h-x.len+6}V${-h-x.len}H${r}V${-h-x.len+6}L10 ${-h}Z" fill="${GL}" ${ln}/>`)};
+ const put1=(b,X,Y,a,u)=>`<g transform="translate(${X} ${Y}) rotate(${a})">${sym(b,u)}</g>`,ln=u=>`stroke="#1f2b2a" stroke-width="${.55*u}" stroke-linejoin="round"`;
+ const wrap=(t,s1,x,y,w,h,s,o)=>`<div class="pc"><h4>${t}</h4><p>${s1}</p><svg viewBox="${x} ${y} ${w} ${h}" width="${(w*s).toFixed(1)}" height="${(h*s).toFixed(1)}" role="img" aria-label="${t}">${o}</svg></div>`;
+ let html='';
+ // front, stone see-through
+ {const s=Math.min(1.5,(wc-70)/g.W,400/g.H),u=3.2/s,at=([x,y])=>[x,g.H-y];let o='';const sc=scales(l,zOf(l.n)),e=FRONT[l.n]||[];
+  const tint=p=>({honey:'#f3d5a4',white:'#efe6da',green:'#bfdcbb'})[p.s.replace('10','')],shape=(q,h=[],c=mainS)=>`<path d="${'M'+q.map(p=>at(p).join(' ')).join('L')+'Z'+h.map(k=>'M'+k.map(p=>at(p).join(' ')).join('L')+'Z').join('')}" fill="${c}" fill-opacity=".5" fill-rule="evenodd" ${ln(u)}/>`;
+  const back=[],fore=[];
+  if(l.pieces[0].p3){const ox=l.fit.off||[0,0];for(const p of l.pieces){if(!p.p3)continue;const base=p.p3,sets=[base];if(p.mir)sets.push(base.map(([x,y,z])=>[2*p.c[0]-x,y,z]));if(l.n==9&&p.id=='B')sets.push(base.map(([x,y,z])=>[2*p.c[0]-x,y,z]));if(l.n==23&&/[CD]/.test(p.id))for(const q of [...sets])sets.push(q.map(([x,y,z])=>[x,2*p.c[1]-y,z]));
+    if(l.round){sets.length=0;for(let i=0;i<8;i++){const c=Math.cos(i*Math.PI/4),d=Math.sin(i*Math.PI/4);sets.push(base.map(([x,y,z])=>[150+(x-150)*c-(y-150)*d,150+(x-150)*d+(y-150)*c,z]))}}
+    for(const q of sets){const m=q.reduce((a,v)=>a+v[1],0)/q.length;if(l.round&&p.id=='D'&&Math.abs(q.reduce((a,v)=>a+v[0],0)/3-150)<5)continue;fore.push(shape(q.map(([x,y])=>[(x-ox[0])*g.kx,(y-ox[1])*g.ky]),[],tint(p)))}}}
+  else for(const [id,x,y,m] of e(g)){const c=cut(l,l.pieces.find(p=>p.id==id),sc),mv=q=>[x+(m?-q[0]:q[0]),y+q[1]];fore.push(shape(c.out.map(mv),c.holes.map(h=>h.map(mv)),tint(l.pieces.find(p=>p.id==id))))}
+  for(const [a,b,c,d] of S.front||[])fore.push(shape([[a,b],[c,b],[c,d],[a,d]]));
+  for(const p of plates)o+=`<rect x="${p.x-p.w/2}" y="${g.H-p.y-p.h/2}" width="${p.w}" height="${p.h}" rx="4" fill="${PL}" ${ln(u)}/>`;
+  const ends=S.plan.chains?S.plan.chains[0].in:null,xa=ends?ends[0][0]-8:l.n==22?22*g.kx:S.plan.slabs[0][2]-8,xb=ends?ends.at(-1)[0]+8:l.n==22?g.W-22*g.kx:S.plan.slabs[1][0]+8;
+  for(const y of bars)o+=`<rect x="${xa}" y="${g.H-y}" width="${xb-xa}" height="7" fill="${MT}"/>`;
+  for(const b of bulbs)o+=put1(b,b.x,g.H-b.y,b.a,u);
+  if(pegs)for(const [x,y] of pegs.at)o+=`<circle cx="${x}" cy="${g.H-y}" r="6" fill="${MT}"/>`;
+  o+=fore.join('')+dh(0,g.W,g.H+7*u,g.H,u)+dv(g.H,0,-7*u,0,u);
+  html+=wrap('From the front','The stone is drawn see-through.',-15*u,-3*u,g.W+19*u,g.H+18*u,s,o)}
+ // side, cut through
+ {const s=Math.min(1.5,400/g.H,(wc-90)/(g.D+40)),u=3.2/s,at=([z,y])=>[z,g.H-y],R=([a,b,c,d,k])=>`<rect x="${a}" y="${g.H-d}" width="${c-a}" height="${d-b}" fill="${col(k)}" ${ln(u)}/>`;let o=`<rect x="${-10*u}" y="${-4*u}" width="${10*u}" height="${g.H+8*u}" fill="${WL}"/>`;
+  for(const [a,b,c,d] of S.side.pale||[])o+=`<rect x="${a}" y="${g.H-d}" width="${c-a}" height="${d-b}" fill="${mainS}" fill-opacity=".28" stroke="#1f2b2a" stroke-opacity=".5" stroke-width="${.4*u}"/>`;
+  for(const id of S.side.also||[])o+=`<polygon points="${Q(l.pieces.find(p=>p.id==id).p3.map(([x,y,z])=>[z*g.kz,(y-(l.fit.off?.[1]||0))*g.ky]),at)}" fill="${mainS}" fill-opacity=".45" stroke="#1f2b2a" stroke-opacity=".6" stroke-width="${.4*u}"/>`;
+  o+=`<clipPath id="sd"><rect x="0" y="-50" width="2000" height="4000"/></clipPath><g clip-path="url(#sd)">`+(S.side.rects||[]).map(R).join('')+(S.side.chains||[]).map(c=>`<polygon points="${Q([...c.p,...[...c.in].reverse()],at)}" fill="${mainS}" ${ln(u)}/>`).join('')+'</g>';
+  for(const [a,b,x0,x1] of S.side.holes||[]){const A=x0??Math.max(0,g.D-21/Math.cos(0)),Z=x1??g.D;const zs=S.side.chains?.[0]?[S.side.chains[0].in[1][0],S.side.chains[0].p[1][0]]:[A+1,Z];o+=`<rect x="${zs[0]-.4*u}" y="${g.H-b}" width="${zs[1]-zs[0]+.8*u}" height="${b-a}" fill="#fff"/>`+ink(`M${zs[0]} ${g.H-b}H${zs[1]}M${zs[0]} ${g.H-a}H${zs[1]}`,'#1f2b2a',.55*u)}
+  for(const p of plates)o+=`<rect x="${p.z}" y="${g.H-p.y-p.h/2}" width="${PLATE_T}" height="${p.h}" fill="${PL}" ${ln(u*.7)}/>`;
+  for(const y of bars)o+=`<path d="M0 ${g.H-y}H11V${g.H-y-9}H15V${g.H-y+7}H0Z" fill="${MT}"/>`;
+  if(pegs)for(const y of new Set(pegs.at.map(p=>p[1])))o+=`<rect x="0" y="${g.H-y-3}" width="${pegs.kind=='Hook'?16:22}" height="6" fill="${MT}"/>`;
+  const seen=new Set();for(const b of bulbs){const x=B(b),z0=F.z0||0;if(flat(b)){const k=b.y.toFixed();if(seen.has(k))continue;seen.add(k);o+=`<rect x="${z0+PLATE_T}" y="${g.H-b.y-5}" width="${Math.max(0,b.z-z0-PLATE_T)}" height="10" fill="${MT}"/><rect x="${b.z-x.hw/2}" y="${g.H-b.y-x.hw/2}" width="${x.hw}" height="${x.hw}" rx="2" fill="${MT}"/><circle cx="${b.z}" cy="${g.H-b.y}" r="${x.r}" fill="${GL}" ${ln(u)}/>`}
+   else{const m=b.a==180?-1:1;o+=`<rect x="${z0+PLATE_T}" y="${g.H-b.y-(m>0?x.hl*.8:-x.hl*.2)}" width="${Math.max(0,b.z-z0-PLATE_T)}" height="${x.hl*.6}" fill="${MT}"/>`+put1(b,b.z,g.H-b.y,b.a,u)}}
+  o+=dh(0,g.D,g.H+7*u,g.H,u);html+=wrap('From the side, cut in half',`Cut ${F.at||'through the middle'}. Wall on the left.`,-12*u,-5*u,g.D+24*u,g.H+20*u,s,o)}
+ // from above and from below
+ const s=Math.min(1.9,(wc-70)/g.W,300/g.D,340/g.W),u=3.2/s;
+ const plan=up=>{const y=z=>up?z:g.D-z,at=([x,z])=>[x,y(z)],rc=(a,b,c,d,f,e='')=>`<rect x="${a}" y="${Math.min(y(b),y(d))}" width="${c-a}" height="${Math.abs(d-b)}" fill="${f}" ${e}/>`;
+  let o=rc(-14*u,-9*u,g.W+14*u,0,WL)+left(g.W/2,y(-4.5*u)+1.5*u,'Wall',u,'#1f2b2a','middle');
+  for(const c of S.plan.chains||[]){o+=`<polygon points="${Q([...c.p,...[...c.in].reverse()],at)}" fill="${mainS}" ${ln(u)}/>`;c.p.slice(1,-1).forEach((p,i)=>o+=ink(`M${at(p)}L${at(c.in[i+1])}`,'#e06a1b',.8*u))}
+  if(S.plan.gap)o+=rc(S.plan.gap[0],g.D-20.5,S.plan.gap[1],g.D+.5*u,'#fff')+ink(S.plan.gap.map(x=>`M${x} ${y(g.D-20)}V${y(g.D)}`).join(''),'#1f2b2a',.55*u);
+  for(const [a,b,c,d,k] of S.plan.slabs||[])o+=rc(a,b,c,d,col(k),ln(u));
+  const list=[...plates.map(p=>({y:p.y,o:rc(p.x-p.w/2,p.z,p.x+p.w/2,p.z+PLATE_T,PL,ln(u*.7))})),
+   ...bars.map(v=>{const e=S.plan.chains?S.plan.chains[0].in:null,a=e?e[0][0]-8:l.n==22?22*g.kx:S.plan.slabs[0][2]-8,b=e?e.at(-1)[0]+8:l.n==22?g.W-22*g.kx:S.plan.slabs[1][0]+8;return {y:v,o:rc(a,F.z0||0,b,(F.z0||0)+15,MT,`fill-opacity=".55"`)}}),
+   ...(pegs?pegs.at.map(p=>({y:p[1],o:rc(p[0]-5,0,p[0]+5,pegs.kind=='Hook'?16:22,MT)})):[]),
+   ...bulbs.map(b=>{const x=B(b),z0=(F.z0||0)+PLATE_T;let h;
+    if(flat(b)){const t=b.a>0?1:-1;h=rc(Math.min(b.x,b.x+t*x.hl)+3,z0,Math.max(b.x,b.x+t*x.hl)-3,b.z,MT)+`<g transform="translate(${b.x} ${y(b.z)}) rotate(${b.a})">${sym(b,u)}</g>`}
+    else{const hold=rc(b.x-x.hw/2,b.z-x.hw/2,b.x+x.hw/2,b.z+x.hw/2,MT,'rx="3"'),gl=`<circle cx="${b.x}" cy="${y(b.z)}" r="${x.r}" fill="${GL}" ${ln(u)}/>`,near=(b.a==0)==up;h=rc(b.x-7,z0,b.x+7,b.z,MT)+(near?hold+gl:gl+hold)}
+    return {y:b.y+(b.a==0?20:b.a==180?-20:0),o:h}})].sort((a,b)=>up?a.y-b.y:b.y-a.y);
+  o+=list.map(i=>i.o).join('');
+  if(S.plan.ghost)o+=`<polyline points="${Q(S.plan.ghost,at)}" fill="none" stroke="#1f2b2a" stroke-width="${.5*u}" stroke-dasharray="${2.5*u} ${1.6*u}"/>`;
+  o+=up?dh(0,g.W,g.D+7*u,g.D,u):dh(0,g.W,-7*u,0,u);
+  const say={open:'Open at this end, so you can see the bulb and the light gets out.',narrow:'Mostly covered by stone at this end. Drawn see-through.',closed:'Closed by stone at this end. Drawn see-through.'}[F.open[up?0:1]];
+  const one=bulbs.length==1||bulbs.every(b=>!flat(b)&&b.a==bulbs[0].a),dir=bulbs[0].a,extra=one&&!flat(bulbs[0])?((dir==0)==up?' The tip of the bulb points at you.':' You see the back of the holder.'):!flat(bulbs[0])?' One bulb points at you.':'';
+  return wrap(up?'From above':'From below',say+extra,-15*u,up?-10*u:-13*u,g.W+30*u,g.D+23*u,s,o)};
+ $('lt').innerHTML=html+`<div style="display:grid;gap:26px">${plan(1)+plan(0)}</div>`;
+ const kinds=[...new Set(bulbs.map(b=>b.k))].map(k=>BULB[k]),t=f.gap;
+ $('ltx').textContent=`The plate, holder and ${bars.length?'hook bar':pegs?.kind=='Hook'?'hooks':'screws'} are fixed to the wall. The stone ${bars.length?'hooks over the bar':pegs?.kind=='Hook'?'hangs on the hooks':'is screwed or slotted on around them'} and hides them. These views follow your sizes.`;
+ $('ltn').innerHTML=`<p style="font-size:14px;line-height:1.45;margin-top:18px;max-width:86ch"><b${t<5?' style="color:#8f2f14"':''}>${t<0?`The bulb would touch the ${f.near} at this size. Make the lamp bigger.`:`Smallest gap between the glass and the ${f.near}: about ${n1(t)} mm.${t<5?' That is tight.':''}`}</b> Drawn with ${bulbs.length} ${kinds[0].name}${bulbs.length>1?'s':''}, ${n1(kinds[0].r*2)} mm wide and ${kinds[0].all} mm long with the holder. Those are typical sizes, so measure your real bulb and holder before you cut. Use LED bulbs only, and have an electrician choose the plate and do the wiring.</p>`;
+}
+// where the front pieces sit on the lamp: [piece, x, y, mirrored]
+const pairs=(id,W,y=0)=>[[id,0,y],[id,W,y,1]],FRONT={2:g=>[['A',0,0]],3:g=>[['B',0,270*g.ky]],4:g=>[['A',0,0],['B',35*g.kx,50*g.ky]],5:g=>pairs('A',g.W),8:g=>[['A',0,0]],15:g=>[['C',0,65*g.ky],['C',g.W,65*g.ky,1],['B',25*g.kx,35*g.ky],['B',g.W-25*g.kx,35*g.ky,1],['A',50*g.kx,0]],19:g=>[['A',0,0]],21:g=>[['A',0,0]],
+ 22:g=>[['A',0,0],['B',20*g.kx,20*g.kx],['C',40*g.kx,40*g.kx],['D',55*g.kx,55*g.kx]],24:g=>[['A',20*g.kx,60*g.ky+20],['D',20*g.kx,380*g.ky]],25:g=>[['A',0,0]],26:g=>[['A',0,0]],27:g=>[['A',23*g.kx,0],['B',0,65*g.ky],['B',g.W,65*g.ky,1]],28:g=>[['A',0,0]],29:g=>[['A',0,0]]};
 function draw(p,c,u,s,u2,s2){
  const out=c.out,[W,H]=box(out),y=v=>H-v,pts=q=>q.map(([a,b])=>a.toFixed(2)+','+y(b).toFixed(2)).join(' '),path=q=>'M'+q.map(([a,b])=>a.toFixed(2)+' '+y(b).toFixed(2)).join('L')+'Z',D=path(out)+c.holes.map(path).join('');
  let o=`<path d="${D}" fill="${{honey:'#fdf0da',green:'#e4f1e4'}[p.s.replace('10','')]||'#fbfaf7'}" fill-rule="evenodd"/>`;
@@ -216,8 +305,8 @@ function pieces(){
  if(!T){s=2;for(const [i,p] of l.pieces.entries()){const [w,h]=box(cs[i].out),m=mar(p);s=Math.min(s,(wc-(m[0]+m[2])*3.2)/w,460/h)}u=3.2/s}
  const s2=T?96/25.4:2.1,u2=T?1:3.2/s2,J=new Map();
  l.pieces.forEach((p,i)=>cs[i].bv.forEach(([,,,x])=>{if(x.to=='flat')return;const B=l.pieces.find(q=>q.id==x.to);J.set([p.id,x.to].sort().join()+x.deg.toFixed(1),J.get([p.id,x.to].sort().join()+x.deg.toFixed(1))||meet(p,B,x,u2,s2))}));
- $('jn').innerHTML=J.size?`<h3>How the angled edges meet, seen from the end</h3><p>The outside of the lamp is at the top of each drawing. The orange line is the cut.</p><div class="pcs">${[...J.values()].join('')}</div>`:'<p>Every edge on this lamp is cut square, so there are no angled joints to match.</p>';
- $('sheet').classList.toggle('true',T);$('pcs').innerHTML=l.pieces.map((p,i)=>draw(p,cs[i],u,s,u2,s2)).join('');$('ruler').hidden=!T;
+ $('jn').innerHTML=J.size?`<h3>How the angled edges meet, seen from the end</h3><p>The outside of the lamp is at the top of each drawing. The orange line is the cut.</p><div class="pcs">${[...J.values()].join('')}</div>`:`<p>${l.flat||'Every edge on this lamp is cut square, so there are no angled joints to match.'}</p>`;
+ light(l);$('nt').innerHTML=nets(l,wc);$('nt').hidden=!l.net;$('sheet').classList.toggle('true',T);$('pcs').innerHTML=l.pieces.map((p,i)=>draw(p,cs[i],u,s,u2,s2)).join('');$('ruler').hidden=!T;
 }
 $('ruler').innerHTML=`<svg width="${101*96/25.4}" height="${6*96/25.4}" viewBox="-.5 -.5 101 6" role="img" aria-label="A bar 100 mm long"><rect width="100" height="5" fill="#1f2b2a"/>${[10,30,50,70,90].map(i=>`<rect x="${i}" width="10" height="5" fill="#fff" stroke="#1f2b2a" stroke-width=".3"/>`).join('')}</svg><p>Hold a ruler on this bar. It should measure 100 mm. If it does not, change your browser zoom until it does, and the pieces will be their real size.</p>`;
 
@@ -240,8 +329,8 @@ function paint(draws=true){
  for(const a of ['h','w','d']){put($(a),n1(z[a]));$(a+'r').value=z[a]}$('keep').checked=S.keep;$('kn').textContent=l.fixD?'The depth of this style is set by its layers of stone, so it stays the same.':l.round?'This one is a round dome, so its height and width stay equal.':'';$('kn').hidden=!$('kn').textContent;
  put($('units'),nq);$('un').textContent=nq?'In your shopping list.':'Not in your shopping list yet. Add 1 or more units to put it there.';$('sh').textContent=nq?`Stone to buy for ${nq} ${nq===1?'unit':'units'}`:'Stone for one lamp';put($('waste'),S.waste);$('reset').disabled=same;$('reset').style.opacity=$('reset').disabled?.5:1;
  $('facts').innerHTML=[[z.kg.toFixed(1)+' kg','per lamp, about'],[l.pieces.reduce((a,p)=>a+p.q,0),'pieces to cut']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
- const N=$('note'),bulb=/candle/.test(l.light)?'the candle bulb':/spot/.test(l.light)?'the spotlight':'the bulbs';N.className=small.length?'warn':'soft';
- N.textContent=small.length?`Too small for the light. For ${bulb} and hooks to fit, make the ${small.map(([a,v])=>`${a} at least ${v} mm`).join(' and the ')}. That limit is an estimate.`:Math.max(...z.s)>1.25?`Bigger than the drawing I checked. The lamp is heavier, and ${/^1/.test(l.light)?'one bulb':'two bulbs'} may leave dark corners. Try the light behind a full-size test piece first.`:`Light: ${l.light}. Hanging: ${l.hang[0].toLowerCase()+l.hang.slice(1)}.`;
+ const N=$('note'),bulb=/candle/.test(l.light)?'the candle bulb':/spot/.test(l.light)?'the spotlight':'the bulbs';fz=fitting(l,z),touch=fz.gap<0?fz.near:'';N.className=small.length||touch?'warn':'soft';
+ N.textContent=small.length?`Too small for the light. For ${bulb} and hooks to fit, make the ${small.map(([a,v])=>`${a} at least ${v} mm`).join(' and the ')}. That limit is an estimate.`:touch?`At this size the bulb would touch the ${touch}. Look at the light drawings below, and make the lamp bigger.`:Math.max(...z.s)>1.25?`Bigger than the drawing I checked. The lamp is heavier, and ${/^1/.test(l.light)?'one bulb':'two bulbs'} may leave dark corners. Try the light behind a full-size test piece first.`:`Light: ${l.light}. Hanging: ${l.hang[0].toLowerCase()+l.hang.slice(1)}.`;
  for(const s in o){document.querySelector(`[data-ft="${s}"]`).textContent=f2(o[s].ft)+' sq ft';document.querySelector(`[data-m2="${s}"]`).textContent=f3(o[s].m2)+' m²';document.querySelector(`[data-m="${s}"]`).textContent=`Without the extra: ${f3(o[s].net)} m², ${f2(o[s].net*SQFT)} sq ft`}
  $('tq').textContent=nq>1?nq+' units':'one lamp';$('tc').textContent=aed(cost(o));
  const T={};let cnt=0,styles=0;

@@ -8,6 +8,8 @@ A small website for sizing stone wall lamps, live at [lamps.everyness.studio](ht
 
 - Lets you change height, width and depth separately, or keep the proportions. Edge angles are worked out again for the new shape. Slab thickness, hook pockets and keyholes stay the same size, and the pieces around them adjust so the joints still meet.
 - Shows a cutting drawing with sizes in mm, at page size or true size, a side view of every angled edge, and how the pieces meet.
+- Joins corners at an angle, with an unfolded layout so the veins can run round them.
+- Shows the bulb, holder and hook bar behind the stone from the front, side, above and below, and warns when the bulb is too close.
 - Adds up stone in square metres and square feet, with an extra for waste.
 - Works out the cost from your own price per square metre.
 - Keeps a shopping list of the styles you choose. Your numbers are saved in your own browser and sent nowhere.
@@ -24,6 +26,7 @@ For Cloudflare, `wrangler.jsonc` holds the settings. Change or remove its `route
 |---|---|
 | `public/index.html` | The page: layout, drawings and controls |
 | `public/calc.js` | The sums: sizes, weight and stone. It uses no page code, so you can reuse it elsewhere |
+| `public/fit.js` | Where the light sits behind the stone, with typical bulb sizes |
 | `public/lamps.js` | The 22 lamps and all their pieces |
 | `public/img/` | A picture of each lamp |
 
@@ -38,4 +41,6 @@ Each lamp in `public/lamps.js` lists its original height `H`, width `W`, depth `
 - Angled pieces use `p3` in place of `out`: their corners in space, `[x, y, z]`. The flat shape and the joint angles are worked out from these.
 - `q` is how many of that piece to cut, `t` is its thickness and `s` is its stone.
 - `base` is the stone one lamp needs at its original size, in square mm.
+- `net` says how the outside unfolds, so matching pieces can be cut side by side.
+- `fit` places the light plate and bulbs.
 - `need` sets when the "too small for the light" warning shows, for each of the three sizes.
