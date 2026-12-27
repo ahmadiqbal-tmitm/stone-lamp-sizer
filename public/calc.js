@@ -14,6 +14,8 @@ function facing(q,c){let best=[0];const a=q[0];for(let i=1;i<q.length-1;i++){con
  const n=unit3(best[1]),mid=[0,1,2].map(i=>q.reduce((s,p)=>s+p[i],0)/q.length-c[i]);return dot3(n,mid)<0?n.map(v=>-v):n}
 
 // one piece at the new size, in flat mm: outline, holes, pockets, grooves, edge angles and measurements
+// the star dome's top keeps its gentle lean at any depth, and only the slopes below it stretch
+const domeZ=(L,z,kx,kz)=>{const top=60,D=L.D*kz;return z>top-.01?D-(L.D-z)*kx:z*(D-(L.D-top)*kx)/top};
 function cut(L,p,[kx,ky,kz]){
  const K={x:kx,y:ky,z:kz};
  if(!p.p3){
@@ -27,7 +29,7 @@ function cut(L,p,[kx,ky,kz]){
    dims:p.dims.map(([k,A,B,l])=>/h/i.test(k)?[k,X(...A),X(...B),l]:[k,Y(...A),Y(...B),l]),
    text:p.tx.map(([,,t])=>{let i=0;const r=/Radius/i.test(t);return t.replace(/\{(.+?)\}/g,(_,v)=>r?shown(v*kx):p.arc?shown(v*kx):shown(v*(i++?b:a)))}),note:p.note};
  }
- const sc=q=>[q[0]*kx,q[1]*ky,L.shallow?(q[2]>0?L.D*kz-(L.D-q[2])*kx:0):q[2]*kz],q3=p.p3.map(sc),[F,mode,sx,sy]=p.fr,[f0,f1,f2]=F.map(sc),c=sc(p.c);
+ const sc=q=>[q[0]*kx,q[1]*ky,L.shallow?domeZ(L,q[2],kx,kz):q[2]*kz],q3=p.p3.map(sc),[F,mode,sx,sy]=p.fr,[f0,f1,f2]=F.map(sc),c=sc(p.c);
  const e=unit3(sub3(f1,f0)),w=sub3(f2,f0),along=dot3(w,e),m=unit3(w.map((v,i)=>v-along*e[i])),U=(mode=='h'?e:m).map(v=>v*sx),V=(mode=='h'?m:e).map(v=>v*sy);
  const flat=q=>{const r=sub3(q,f0);return [dot3(r,U),dot3(r,V)]},raw=q3.map(flat),x0=Math.min(...raw.map(q=>q[0])),y0=Math.min(...raw.map(q=>q[1])),at=q=>{const [x,y]=flat(sc(q));return [x-x0+(q[3]||0),y-y0+(q[4]||0)]};
  const out=raw.map(([x,y])=>[x-x0,y-y0]),n=facing(q3,c);
@@ -68,4 +70,4 @@ function tooSmall(L,z){
  return Object.entries(bad);
 }
 function order(L,z,count,waste){const r=sizeLamp(L,z),o={};for(const s in r.stone){const m2=+(Math.round(r.stone[s]*(1+waste/100)*1000)/1000*count).toFixed(3);o[s]={net:r.stone[s]*count,m2,ft:m2*SQFT}}return o} // m² is rounded to 3 places per lamp, so units x m² x price always matches the total
-if(typeof module!='undefined')module.exports={area,box,unfold,full,scales,cut,sizeLamp,tooSmall,order,SQFT};
+if(typeof module!='undefined')module.exports={domeZ,area,box,unfold,full,scales,cut,sizeLamp,tooSmall,order,SQFT};
