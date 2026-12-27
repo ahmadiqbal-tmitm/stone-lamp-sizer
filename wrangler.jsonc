@@ -1,0 +1,7 @@
+{
+  // Cloudflare settings. If you copy this project, change or remove "routes": it points to our own address.
+  "name": "floral-sound-e882",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./public/" },
+  "routes": [{ "pattern": "lamps.everyness.studio", "custom_domain": true }]
+}
