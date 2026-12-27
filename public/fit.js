@@ -11,7 +11,7 @@ const FIT={
  2:{shape:boxy(),open:['open','open']},8:{shape:boxy(),open:['open','open']},
  19:{shape:boxy({holes:[[58,343]]}),open:['open','open']},28:{shape:boxy({holes:[[110,310]]}),open:['open','open']},
  5:{shape:boxy({gap:g=>[70*g.kx,84*g.kx]}),open:['open','open'],at:'through one of the bulbs'},
- 3:{shape:g=>({plan:{chains:[{p:[[0,0],[0,g.D],[g.W,g.D],[g.W,0]],end:'z'}]},side:{rects:[[g.D-20,270*g.ky,g.D,g.H],[0,g.H-20,g.D,g.H]],pale:[[0,0,g.D,g.H]]}}),open:['closed','open']},
+ 3:{shape:g=>({front:[[0,0,20,270*g.ky],[g.W-20,0,g.W,270*g.ky]],plan:{chains:[{p:[[0,0],[0,g.D],[g.W,g.D],[g.W,0]],end:'z'}],slabs:[[21,0,g.W-21,20]]},side:{rects:[[0,0,20,g.H-22],[g.D-20,270*g.ky,g.D,g.H],[0,g.H-20,g.D,g.H]],pale:[[0,0,g.D,g.H]]}}),open:['closed','open'],z0:20},
  4:{shape:g=>({plan:{slabs:[[0,0,g.W,20]],chains:[{p:[[35*g.kx,20],[35*g.kx,g.D],[165*g.kx,g.D],[165*g.kx,20]],end:'z'}]},side:{rects:[[0,0,20,g.H],[g.D-20,50*g.ky,g.D,350*g.ky]],pale:[[20,50*g.ky,g.D-20,350*g.ky-65*g.kx]]}}),open:['open','open'],z0:20},
  9:{shape:g=>{const p=[[0,0],[23.43*g.kx,56.57*g.kz],[g.W/2,g.D],[136.57*g.kx,56.57*g.kz],[g.W,0]],a=Math.atan2(g.D-p[1][1],g.W/2-p[1][0]);return {plan:{chains:[{p,end:'z'}]},side:{rects:[[g.D-20/Math.cos(a),0,g.D,g.H]],pale:[[0,0,g.D,g.H]]}}},open:['open','open']},
  16:{shape:g=>({plan:{chains:[{p:[[0,0],[0,52*g.kz],[48*g.kx,g.D],[g.W,52*g.kz],[g.W,0]],end:'z'}]},side:{chains:[{p:[[52*g.kz,0],[g.D,265*g.ky],[52*g.kz,g.H]],end:'y'}],pale:[[0,0,52*g.kz,g.H]]}}),open:['open','open'],at:'through the peak'},
@@ -30,7 +30,7 @@ const FIT={
 // which side piece holds the hook pocket, and how high its bottom edge sits
 const HOOK={2:['B',0],8:['B',0],19:['B',0],28:['B',0],5:['B',0],3:['A',0],9:['A',0],16:['E',0],23:['A',90],31:['A',0],4:['C',50],24:['B',60,20],25:['B',68],26:['B',76],29:['B',62.3],27:['C',65]};
 // small hooks or screws where there is no bar: [x, y], [kind]
-const PEGS={32:['Hook',[60,240],[240,240]],33:['Hook',[90.5,100],[286.5,100]],34:['Hook',[26,110],[150,110]],15:['Screw',[66,320],[114,320],[66,110],[114,110]],21:['Screw',[50,225],[190,225]]};
+const PEGS={32:['Hook',[60,240],[240,240]],33:['Hook',[90.5,100],[286.5,100]],34:['Hook',[26,110],[150,110]],15:['Screw',[66,320],[114,320],[66,110],[114,110]],21:['Screw',[50,225],[190,225]],3:['Screw',[41,340],[99,340]]};
 
 // the inside line of a chain of stone faces
 function inside(c,ref){const t=c.t||20,p=c.p,L=[];for(let i=0;i<p.length-1;i++){const [a,b]=[p[i],p[i+1]],m=Math.hypot(b[0]-a[0],b[1]-a[1]),d=[(b[0]-a[0])/m,(b[1]-a[1])/m];let n=[-d[1],d[0]];if((ref[0]-a[0])*n[0]+(ref[1]-a[1])*n[1]<0)n=[-n[0],-n[1]];L.push([[a[0]+n[0]*t,a[1]+n[1]*t],d,n])}
@@ -40,9 +40,9 @@ function inside(c,ref){const t=c.t||20,p=c.p,L=[];for(let i=0;i<p.length-1;i++){
 
 function fitting(L,z){
  z=full(L,z);const s=scales(L,z),g={W:z.w,H:z.h,D:z.d,kx:s[0],ky:s[1],kz:s[2]},F=FIT[L.n],S=F.shape(g),tall=L.n==3;
- const plates=L.fit.plates.map(([x,y,w,h])=>({x:x*g.kx,y:y*g.ky,w:tall?z.w-42:w,h:tall?z.h-22:h,z:F.z0||0}));
+ const plates=L.fit.plates.map(([x,y,w,h])=>({x:x*g.kx,y:tall?z.h-60:y*g.ky,w,h,z:F.z0||0}));
  if(L.n==21)plates[0].y=g.H-(L.H-L.fit.plates[0][1])*g.kz;
- const bulbs=L.fit.bulbs.map(([k,dx,dy,d,a,i])=>{const P=plates[i];const near=L.n==5||L.n==28?Math.min(1,g.kx):1;return {k,x:P.x+dx*near,y:tall?z.h-Math.max(32,32*g.ky):P.y+dy,z:tall?d*Math.min(1,g.kz):d,a}});
+ const bulbs=L.fit.bulbs.map(([k,dx,dy,d,a,i])=>{const P=plates[i];const near=L.n==5||L.n==28?Math.min(1,g.kx):1;return {k,x:P.x+dx*near,y:tall?z.h-32:P.y+dy,z:tall?d*Math.min(1,g.kz):d,a}});
  for(const c of S.plan.chains||[])c.in=inside(c,[g.W/2,F.z0||0]);
  for(const c of S.side.chains||[])c.in=inside(c,[0,g.H/2]);
  const H=HOOK[L.n],bars=H?cut(L,L.pieces.find(p=>p.id==H[0]),s).pk.map(q=>H[1]*g.ky+(H[2]||0)+q[5][1]):L.n==22?[g.H-150*g.kx]:[];
@@ -55,6 +55,6 @@ function fitting(L,z){
  const hit=(d,w)=>{if(d<gap){gap=d;near=w}};
  for(const b of bulbs){const B=BULB[b.k],flat=Math.abs(b.a)==90,m=b.a==0||b.a==90?1:-1,pts=B.r==17.5?[[B.hl+B.len*.45,B.r],[B.hl+B.len*.75,B.r*.55],[B.all-1,1]]:[[B.hl+B.r,B.r],[B.hl+B.len/2,B.r],[B.all-B.r,B.r]];
   for(const [d,r] of pts){const x=b.x+(flat?m*d:0),y=b.y+(flat?0:m*d);for(const l of lines)hit(seg([x,b.z],...l)-r,'stone');for(const l of up)hit(seg([b.z,y],...l)-r,'stone');for(const l of pipe)hit(seg([b.z,y],...l)-r,'hook bar')}}
- return {g,S,F,plates,bulbs,bars,pegs:PEGS[L.n]?{kind:PEGS[L.n][0],at:PEGS[L.n].slice(1).map(([x,y])=>[x*g.kx,L.n==21?g.H-(L.H-y)*g.kz:y*g.ky])}:null,gap,near};
+ return {g,S,F,plates,bulbs,bars,pegs:PEGS[L.n]?{kind:PEGS[L.n][0],at:PEGS[L.n].slice(1).map(([x,y])=>tall?[x<70?28*g.kx+13:g.W-28*g.kx-13,g.H-100]:[x*g.kx,L.n==21?g.H-(L.H-y)*g.kz:y*g.ky])}:null,gap,near};
 }
 if(typeof module!='undefined')module.exports={FIT,BULB,fitting};
