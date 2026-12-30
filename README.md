@@ -37,7 +37,7 @@ This repo is the master copy. Every change is made here first, on the `main` bra
 | `public/fit.js` | Where the light sits behind the stone, with typical bulb sizes |
 | `public/lamps.js` | The 25 lamps and all their pieces |
 | `public/switches.js` | The switch casings, in the same layout as the lamps |
-| `public/sockets.js` | The socket casings: a stone frame round a complete standard 13 A switched socket, so plugs go fully in and the switch stays in reach |
+| `public/sockets.js` | The socket casings: stone that covers one or two complete single 13 A switched sockets, with an 80 mm round hole for each, so plugs go fully in and the switch stays in reach |
 | `public/sw/` | The light and shade of each casing, and the knobs and screws |
 | `public/art.js` | Each lamp picture as shapes, ready to be painted with any stone |
 | `public/stones.js` | The list of stones and their edge colours |
