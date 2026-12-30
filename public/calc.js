@@ -25,7 +25,7 @@ function cut(L,p,[kx,ky,kz]){
    if(p.arc){const [H,spring,bot,inset]=p.arc,top=(H+inset)*b-inset*kx,lo=bot*kx,hi=top-(H-spring)*kx;return f+(t<=bot?t*kx:t>=spring?top-(H-t)*kx:lo+(t-bot)/(spring-bot)*(hi-lo))}
    return b*t+f};
   const at=q=>[X(q[0],q[2]),Y(q[1],q[3])],line=q=>q.map(at);
-  return {out:line(p.out),holes:p.holes.map(line),pk:p.pk.map(line),rd:p.rd.map(r=>[...at(r),r[4],r[5]]),gr:p.gr.map(line),bv:p.bv.map(([A,B,t,to])=>[at(A),at(B),t,{deg:parseFloat(t),side:1,to}]),
+  return {rc:(p.rc||[]).map(([q,d])=>[line(q),d]),step:p.step?[line(p.step[0]),p.step[1]]:null,out:line(p.out),holes:p.holes.map(line),pk:p.pk.map(line),rd:p.rd.map(r=>[...at(r),r[4],r[5]]),gr:p.gr.map(line),bv:p.bv.map(([A,B,t,to])=>[at(A),at(B),t,{deg:parseFloat(t),side:1,to}]),
    dims:p.dims.map(([k,A,B,l])=>/h/i.test(k)?[k,X(...A),X(...B),l]:[k,Y(...A),Y(...B),l]),
    text:p.tx.map(([,,t])=>{let i=0;const r=/Radius/i.test(t);return t.replace(/\{(.+?)\}/g,(_,v)=>r?shown(v*kx):p.arc?shown(v*kx):shown(v*(i++?b:a)))}),note:p.note};
  }
@@ -61,6 +61,7 @@ function sizeLamp(L,z){
  const b1=first.get(L),b=blanks(L,s),stone={};
  for(const k in b)stone[k]=b[k]/b1[k]*L.base[k]/1e6; // m² for one lamp, before the extra
  let kg=0;for(const p of L.pieces){const c=cut(L,p,s);kg+=p.q*p.t*DENSITY*(area(c.out)-c.holes.reduce((a,x)=>a+area(x),0)-c.bv.reduce((a,[A,B,,x])=>a+x.side*p.t/2*Math.tan(x.deg*Math.PI/180)*Math.hypot(A[0]-B[0],A[1]-B[1]),0))} // angled edges take a wedge off
+ if(L.cat)for(const p of L.pieces){const c=cut(L,p,s);kg-=DENSITY*(10*c.pk.reduce((a,x)=>a+area(x),0)+10*c.rd.reduce((a,r)=>a+Math.PI*r[2]*r[2],0)+(c.rc||[]).reduce((a,[q,d])=>a+d*area(q),0)+(c.step?c.step[1]*(area(c.out)-area(c.step[0])):0))} // the back pocket, knob holes and carving
  return {...z,s,kg,stone};
 }
 // what is too small for the light: [[which size, smallest mm that works with the other sizes as they are]]
