@@ -1,6 +1,6 @@
 # Stone lamp sizer
 
-A small website for sizing stone wall lamps and stone casings for switches, sockets and a speaker, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 25 lamps 10 switch casings (each in 2 gang and 4 gang) , 11 socket casings (each single and double) or 8 speaker casings, type the height, width and depth you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
+A small website for sizing stone wall lamps and stone casings for switches, sockets and a speaker, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 25 lamps 10 switch casings (each in 2 gang and 4 gang) , 11 socket casings (each single and double) or 9 speaker casings, type the height, width and depth you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
 
 > **Not tested yet.** These are design drawings. None of the lamps has been built, and the hook pockets, angled edges and bulb limits are estimates. Make a full-size test in card or MDF before you cut stone. Use LED bulbs only and have an electrician do the wiring.
 
@@ -38,7 +38,7 @@ This repo is the master copy. Every change is made here first, on the `main` bra
 | `public/lamps.js` | The 25 lamps and all their pieces |
 | `public/switches.js` | The switch casings, in the same layout as the lamps |
 | `public/sockets.js` | The socket casings: stone that covers one or two complete single 13 A switched sockets, with an 80 mm round hole for each, so plugs go fully in and the switch stays in reach |
-| `public/speakers.js` | The speaker casings: a stone rim and back for a flat, square speakerphone that slips in, with its corner microphones and face left open for cloth |
+| `public/speakers.js` | The speaker casings: a stone rim and back for a flat, square speakerphone that slips in, with its corner microphones left open and cloth over its face |
 | `public/sw/` | The light and shade of each casing, and the knobs and screws |
 | `public/art.js` | Each lamp picture as shapes, ready to be painted with any stone |
 | `public/stones.js` | The list of stones and their edge colours |
