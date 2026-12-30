@@ -1,6 +1,6 @@
 # Stone lamp sizer
 
-A small website for sizing stone wall lamps and stone casings for switches and sockets, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 25 lamps 10 switch casings (each in 2 gang and 4 gang) or 11 socket casings (each single and double), type the height, width and depth you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
+A small website for sizing stone wall lamps and stone casings for switches, sockets and a speaker, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 25 lamps 10 switch casings (each in 2 gang and 4 gang) , 11 socket casings (each single and double) or 6 speaker casings, type the height, width and depth you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
 
 > **Not tested yet.** These are design drawings. None of the lamps has been built, and the hook pockets, angled edges and bulb limits are estimates. Make a full-size test in card or MDF before you cut stone. Use LED bulbs only and have an electrician do the wiring.
 
@@ -9,7 +9,7 @@ A small website for sizing stone wall lamps and stone casings for switches and s
 - Lets you change height, width and depth separately, or keep the proportions. Edge angles are worked out again for the new shape. Slab thickness, hook pockets and keyholes stay the same size, and the pieces around them adjust so the joints still meet.
 - Lets you pick the stone for each lamp, or for each colour in a mixed lamp, from a list with small pictures. The lit picture is painted with that stone, with the veins running round the corners.
 - Saves a cut file (DXF) for a CNC or waterjet machine, in real mm at the size you set, with outlines, holes, pockets, grooves and angled edges on separate layers.
-- Has a category list for wall lamps, switch casings, socket casings and speaker casings. Speaker casings have no designs yet.
+- Has a category list for wall lamps, switch casings, socket casings and speaker casings. Every category now has designs.
 - Switch casings are one piece of stone that covers a complete rotary dimmer and its plate. Set the knob width and spacing to match your dimmer, and the holes follow. The stone is only a cover: a proper dimmer and an electrician do the electrical part.
 - Shows a cutting drawing with sizes in mm, at page size or true size, a side view of every angled edge, and how the pieces meet.
 - Joins corners at an angle, with an unfolded layout so the veins can run round them.
@@ -38,6 +38,7 @@ This repo is the master copy. Every change is made here first, on the `main` bra
 | `public/lamps.js` | The 25 lamps and all their pieces |
 | `public/switches.js` | The switch casings, in the same layout as the lamps |
 | `public/sockets.js` | The socket casings: stone that covers one or two complete single 13 A switched sockets, with an 80 mm round hole for each, so plugs go fully in and the switch stays in reach |
+| `public/speakers.js` | The speaker casings: a stone rim and back for a flat, square speakerphone that slips in, with its corner microphones and face left open for cloth |
 | `public/sw/` | The light and shade of each casing, and the knobs and screws |
 | `public/art.js` | Each lamp picture as shapes, ready to be painted with any stone |
 | `public/stones.js` | The list of stones and their edge colours |
