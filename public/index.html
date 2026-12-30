@@ -4,7 +4,7 @@
 <meta property="og:title" content="Stone sizer"><meta property="og:description" content="Size 25 stone wall lamps and 20 stone switch casings. Type a size and see every piece to cut, the stone to buy and the cost."><meta property="og:url" content="https://lamps.everyness.studio/">
 <!-- Delete the next line when you want Google to list the site -->
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/9.webp?v=61e99f73">
+<link rel="icon" href="img/9.webp?v=9d5b0f10">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -103,7 +103,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
  <div class="seg"><button class="btn" id="fit" aria-pressed="true">Fit to page</button><button class="btn" id="true" aria-pressed="false">True size</button></div></div>
  <div id="dxr"><button class="btn" id="dxf">Download cut file (DXF)</button><p class="soft">For a CNC or waterjet machine, in real mm at the size you have set. Each kind of cut is on its own layer.</p></div>
  <div class="sheet" id="sheet"><div id="ruler" hidden></div>
- <div class="key"><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#111" stroke-width="2.5"/></svg>Cut right through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1b6fb5" stroke-width="2.5" stroke-dasharray="7 4"/></svg>Pocket, 10 deep, not through</span><span class="swo" hidden><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#8a2fa8" stroke-width="2.5" stroke-dasharray="10 3 2 3"/></svg>Edge of a part of the front that is carved lower</span><span data-lamp><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#e06a1b" stroke-width="4"/></svg>Edge cut at this angle from square. ① ② number the edges, to match the side views</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1e8e4e" stroke-width="2.5" stroke-dasharray="9 4"/></svg>Shallow groove</span></div>
+ <div class="key"><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#111" stroke-width="2.5"/></svg>Cut right through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1b6fb5" stroke-width="2.5" stroke-dasharray="7 4"/></svg>Pocket, 10 deep, not through</span><span class="swo" hidden><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#8a2fa8" stroke-width="2.5" stroke-dasharray="10 3 2 3"/></svg>Edge of a part of the front that is carved lower</span><span data-lamp><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#e06a1b" stroke-width="4"/></svg>Edge cut at this angle from square. ① ② number the edges, to match the side views</span><span data-lamp><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1e8e4e" stroke-width="2.5" stroke-dasharray="9 4"/></svg>Shallow groove</span></div>
  <div id="nt"></div><div class="pcs" id="pcs"></div><div id="jn"></div></div>
  <div class="after"><div><h3>Putting it together</h3><ol id="steps"></ol></div><div><h3>Watch out</h3><p id="watch"></p></div>
  <div><h3>Before you cut stone</h3><p id="bef"></p></div></div>
@@ -127,7 +127,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 </main>
 <footer class="wall band"><div class="in"><p style="max-width:70ch">These are design drawings, and nothing here has been built or tested yet. Make one in card or MDF first, use LED bulbs only, and have an electrician do the wiring.</p></div></footer>
 
-<script src="stones.js?v=360b8285"></script><script src="art.js?v=b880e1cd"></script><script src="lamps.js?v=8ad855dc"></script><script src="switches.js?v=d405b49d"></script><script src="calc.js?v=dab49bfe"></script><script src="fit.js?v=466847ef"></script>
+<script src="stones.js?v=360b8285"></script><script src="art.js?v=b880e1cd"></script><script src="lamps.js?v=8ad855dc"></script><script src="switches.js?v=69c3a53c"></script><script src="calc.js?v=dab49bfe"></script><script src="fit.js?v=466847ef"></script>
 <script>
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(LAMPS.map(l=>[l.n,l]));
@@ -162,9 +162,9 @@ function swWarn(l){const c=cut(l,l.pieces[0],scales(l,zOf(l.n))),k=c.pk[0],w=k.e
  if(s<2)return 'The outer knobs would touch the fixing screws. Use smaller knobs, or a dimmer with its knobs closer together.';return ''}
 const pth=q=>'M'+q.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L')+'Z';
 function swArt(l,z,id='a'){ // drawn in real mm with the top left corner of the casing at 0,0
- const s=scales(l,z),c=cut(l,l.pieces[0],s),o=pth(c.out.map(([x,y])=>[x,z.h-y])),x0=z.w/2,y0=z.h/2-l.cy,K=S.kn.d*1.6,pt=tn(l.n,'white').k,im=(f,x,y,w,h,e='')=>`<image href="${'sw/'+f+'.webp?v=48e6f27c'}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"${e}/>`,off=(l.n%50)*83;
- return `<defs><pattern id="p${id}" patternUnits="userSpaceOnUse" width="620" height="620" x="${-off}" y="${-off*.6}"><image href="${'stones/'+pt+'.webp?v=48e6f27c'}" width="620.5" height="620.5" preserveAspectRatio="none"/></pattern><filter id="f${id}" x="-20%" y="-20%" width="150%" height="150%"><feGaussianBlur stdDeviation="5"/></filter></defs>
- <path d="${o}" transform="translate(6 9)" fill="#2a1c14" opacity=".5" filter="url(#f${id})"/><path d="${o}" fill="url(#p${id})"/>${im(l.n,-16*s[0],-16*s[1],(l.W+32)*s[0],(l.H+32)*s[1])}`
+ const s=scales(l,z),c=cut(l,l.pieces[0],s),o=pth(c.out.map(([x,y])=>[x,z.h-y])),x0=z.w/2,y0=z.h/2-l.cy,K=S.kn.d*1.6,pt=tn(l.n,'white').k,im=(f,x,y,w,h,e='')=>`<image href="${'sw/'+f+'.webp?v=c4bbef84'}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"${e}/>`,off=(l.n%50)*83;
+ return `<defs><pattern id="p${id}" patternUnits="userSpaceOnUse" width="620" height="620" x="${-off}" y="${-off*.6}"><image href="${'stones/'+pt+'.webp?v=c4bbef84'}" width="620.5" height="620.5" preserveAspectRatio="none"/></pattern><filter id="f${id}" x="-20%" y="-20%" width="150%" height="150%"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="c${id}"><path d="${o}"/></clipPath></defs>
+ <path d="${o}" transform="translate(6 9)" fill="#2a1c14" opacity=".5" filter="url(#f${id})"/><path d="${o}" fill="url(#p${id})"/><g clip-path="url(#c${id})">${im(l.n,-16*s[0],-16*s[1],(l.W+32)*s[0],(l.H+32)*s[1])}</g>`
  +knobs(l).map(([x,y])=>{const a=x0+x-K/2,b=y0-y-K/2;return S.kn.f=='brass'?im('k-brass',a,b,K,K):im('k-hole',a,b,K,K)+`<circle cx="${x0+x}" cy="${y0-y}" r="${S.kn.d/2}" fill="url(#p${id})"/>`+im('k-stone',a,b,K,K)}).join('')+screws(l).map(([x,y])=>im('screw',x0+x-5,y0-y-5,10,10)).join('')}
 function swStage(l){
  const z=zOf(l.n),{h,w}=z,b=$('stage').getBoundingClientRect(),V=Math.max(l.H*1.62,h*b.height/(b.height-230),w*b.height/(b.width-110)),W=V*b.width/b.height,p=V/b.height,x=W/2-w/2+10*p,y=(b.height/2-(b.width<500?78:52))*p+h/2,a=x-26*p,c=y+28*p,t=7*p,L=`stroke="#2c211e" stroke-width="${1.5*p}"`,[PW,PH]=PLATE[l.gang],m=Math.max(w,PW),R=84/m;
@@ -206,7 +206,7 @@ for(const l of LAMPS)if(l.cat){l.steps=swSteps;l.watch=swWatch}
 // every face of the lamp is painted with the chosen stone. The same sheet of stone runs across neighbouring faces, so the veins turn the corners
 let artKey='';
 const alt=(l,h,w)=>`${l.name} in ${Object.keys(l.base).map(b=>ST[pickOf(l.n,b)][0]).join(' and ')}, lit, ${n1(h)} mm tall and ${n1(w)} mm wide`;
-const art=l=>`<defs><radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".38" stop-color="#ffd58c" stop-opacity=".2"/><stop offset=".62" stop-color="#7a4210" stop-opacity=".06"/><stop offset="1" stop-color="#231106" stop-opacity=".43"/></radialGradient>${Object.keys(l.base).map(b=>`<pattern id="x-${b}" patternUnits="userSpaceOnUse" width="900" height="900"><image href="${'stones/'+tn(l.n,b).k+'.webp?v=48e6f27c'}" width="900.5" height="900.5" preserveAspectRatio="none"/></pattern>`).join('')}</defs><g transform="translate(110 110)">${ART[l.n].replace(/@(\w+)(?:\.(\w))?@/g,(m,b,c)=>c?tn(l.n,b)[c]:'x-'+b)}</g>`;
+const art=l=>`<defs><radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".38" stop-color="#ffd58c" stop-opacity=".2"/><stop offset=".62" stop-color="#7a4210" stop-opacity=".06"/><stop offset="1" stop-color="#231106" stop-opacity=".43"/></radialGradient>${Object.keys(l.base).map(b=>`<pattern id="x-${b}" patternUnits="userSpaceOnUse" width="900" height="900"><image href="${'stones/'+tn(l.n,b).k+'.webp?v=c4bbef84'}" width="900.5" height="900.5" preserveAspectRatio="none"/></pattern>`).join('')}</defs><g transform="translate(110 110)">${ART[l.n].replace(/@(\w+)(?:\.(\w))?@/g,(m,b,c)=>c?tn(l.n,b)[c]:'x-'+b)}</g>`;
 function stage(){
  if(by[S.sel].cat)return swStage(by[S.sel]);$('stage').classList.remove('sw');
  const l=by[S.sel],z=zOf(l.n),{h,w}=z,k=h/l.H,j=w/l.W,b=$('stage').getBoundingClientRect(),V=Math.max(l.H*1.75,h*b.height/(b.height-275),(w+l.D*j*.5)*b.height/(b.width-90),l.W*1.6*b.height/b.width),W=V*b.width/b.height,p=V/b.height;
@@ -451,9 +451,9 @@ $('ruler').innerHTML=`<svg width="${101*96/25.4}" height="${6*96/25.4}" viewBox=
 
 // ---- fields and totals
 const priceBox=(s,p)=>`<div><label class="lab" for="${p}-${s}">Price per m²</label><span class="unit"><input type="text" inputmode="decimal" id="${p}-${s}" data-price="${s}" autocomplete="off"><i>AED</i></span></div>`;
-const nm=s=>`<span class="name"><span class="dot" style="background-image:url(${'stones/t-'+TX[s]+'.webp?v=48e6f27c'})"></span>${ST[s][0]}</span>`;
+const nm=s=>`<span class="name"><span class="dot" style="background-image:url(${'stones/t-'+TX[s]+'.webp?v=c4bbef84'})"></span>${ST[s][0]}</span>`;
 holes();
-$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}" data-c="${l.cat?'switch'+l.gang:'lamps'}"><span class="t"><img src="img/${l.n}.webp?v=61e99f73" alt="" loading="lazy"><img class="bd" alt="" hidden></span>${l.short||l.name}</button>`).join('');
+$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}" data-c="${l.cat?'switch'+l.gang:'lamps'}"><span class="t"><img src="img/${l.n}.webp?v=9d5b0f10" alt="" loading="lazy"><img class="bd" alt="" hidden></span>${l.short||l.name}</button>`).join('');
 $('rows').innerHTML=LAMPS.map(l=>`<tr data-r="${l.n}"><td class="nm"><button class="link" data-n="${l.n}">${l.tag||l.n}. ${l.name}</button></td><td data-l="Height, mm"><input type="text" inputmode="decimal" id="h-${l.n}" data-h="${l.n}" aria-label="${l.name} height in mm" autocomplete="off"></td><td data-l="Units"><input type="text" inputmode="numeric" id="q-${l.n}" data-q="${l.n}" placeholder="0" aria-label="Units of ${l.name}" autocomplete="off"></td><td data-l="Width × depth"></td><td class="r" data-l="m²"></td><td class="r" data-l="Sq ft"></td><td class="r" data-l="Cost, AED"></td></tr>`).join('');
 const put=(e,v)=>{if(e&&e!==document.activeElement&&e.value!==String(v))e.value=v};
 function lampView(){ // when the style changes
@@ -465,7 +465,7 @@ function lampView(){ // when the style changes
  document.querySelectorAll('#pick button').forEach(b=>{b.hidden=b.dataset.c!=cat;const on=+b.dataset.n===S.sel;b.setAttribute('aria-pressed',on);if(on){const p=$('pick');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+52})}});
 }
 const PART={27:{green:'Centre',white:'Wings and sides'},31:{green:'Side petals',white:'Front petal'},32:{honey10:'Narrow diamonds',green10:'Middle ring',white10:'Outer pieces'}};
-const th=s=>`<img src="${'stones/t-'+TX[s]+'.webp?v=48e6f27c'}" alt="" width="78" height="52" loading="lazy">`;
+const th=s=>`<img src="${'stones/t-'+TX[s]+'.webp?v=c4bbef84'}" alt="" width="78" height="52" loading="lazy">`;
 let openB='';
 function stonePick(l){ // the stone list, one for each colour of stone in the lamp
  const B=Object.keys(l.base);
@@ -473,7 +473,7 @@ function stonePick(l){ // the stone list, one for each colour of stone in the la
   return `<div class="sp"><span class="lab" id="sl-${b}">${B.length>1?'Stone: '+(PART[l.n]?.[b]||ST[b][0]).toLowerCase():'Stone'}</span><button class="cur" data-open="${b}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl-${b} sv-${b}">${th(v)}<span id="sv-${b}">${ST[v][0]}</span></button><div class="sl" id="so-${b}" role="listbox" aria-labelledby="sl-${b}" hidden><h4>Not decided yet</h4><div class="g">${row(b)}</div>${[['Glaze quartzite','quartzite'],['Glaze onyx range',undefined]].map(([h,c])=>`<h4>${h}</h4><div class="g">${STONES.filter(s=>s.c===c).map(s=>row(s.k+(x?'-10':''))).join('')}</div>`).join('')}</div></div>`}).join('');
  const g=[...new Set(B.map(b=>pickOf(l.n,b)).filter(s=>!GEN[stem(s)]))];
  $('sth').innerHTML=(g.length?`See ${g.map(s=>`<a href="https://glaze.ae/en/products/${SB[stem(s)].c||'onyx'}/${stem(s)}" target="_blank" rel="noopener">${SB[stem(s)].n} at Glaze</a>`).join(' and ')}. `:'')+g.filter(s=>SB[stem(s)].t).map(s=>`Glaze lists ${SB[stem(s)].n} slabs ${SB[stem(s)].t} thick${TEN(s)?', but these pieces are drawn 10 mm thick':''}. `).join('')+'Stone pictures are drawn to look like each type. Real slabs all differ, so choose from the slab itself.';
- document.querySelectorAll('#pick button').forEach(b=>{const n=+b.dataset.n,c=Object.keys(by[n].base).map(k=>pickOf(n,k)).find(s=>by[n].def?s!==by[n].def.white:!GEN[stem(s)]),i=b.querySelector('.bd');i.hidden=!c;if(c&&i.dataset.s!==c){i.dataset.s=c;i.src='stones/t-'+TX[c]+'.webp?v=48e6f27c'}});
+ document.querySelectorAll('#pick button').forEach(b=>{const n=+b.dataset.n,c=Object.keys(by[n].base).map(k=>pickOf(n,k)).find(s=>by[n].def?s!==by[n].def.white:!GEN[stem(s)]),i=b.querySelector('.bd');i.hidden=!c;if(c&&i.dataset.s!==c){i.dataset.s=c;i.src='stones/t-'+TX[c]+'.webp?v=c4bbef84'}});
 }
 function openList(b,back){document.querySelectorAll('.sl').forEach(e=>{const on=e.id=='so-'+b;e.hidden=!on;e.parentNode.querySelector('.cur').setAttribute('aria-expanded',on)});const was=openB;openB=b;if(b){const e=$('so-'+b),s=e.querySelector('[aria-selected=true]');e.scrollTop=Math.max(0,s.offsetTop-120);s.focus({preventScroll:true});const r=e.getBoundingClientRect(),over=r.bottom-innerHeight+12;if(over>0)scrollBy({top:over,behavior:'auto'})}else if(back&&was)document.querySelector(`[data-open="${was}"]`).focus({preventScroll:true})}
 // ---- the cut file: every piece once, laid out in a row, real mm, one layer for each kind of cut
