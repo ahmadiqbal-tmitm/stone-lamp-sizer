@@ -1,6 +1,6 @@
 # Stone lamp sizer
 
-A small website for sizing stone wall lamps, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 22 styles, type the height, width and depth you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
+A small website for sizing stone wall lamps, live at [lamps.everyness.studio](https://lamps.everyness.studio). Pick one of 23 styles, type the height, width and depth you want, and it works out every piece to cut, the weight, the stone to buy and the cost.
 
 > **Not tested yet.** These are design drawings. None of the lamps has been built, and the hook pockets, angled edges and bulb limits are estimates. Make a full-size test in card or MDF before you cut stone. Use LED bulbs only and have an electrician do the wiring.
 
@@ -32,13 +32,13 @@ This repo is the master copy. Every change is made here first, on the `main` bra
 | `public/index.html` | The page: layout, drawings and controls |
 | `public/calc.js` | The sums: sizes, weight and stone. It uses no page code, so you can reuse it elsewhere |
 | `public/fit.js` | Where the light sits behind the stone, with typical bulb sizes |
-| `public/lamps.js` | The 22 lamps and all their pieces |
+| `public/lamps.js` | The 23 lamps and all their pieces |
 | `public/art.js` | Each lamp picture as shapes, ready to be painted with any stone |
 | `public/stones.js` | The list of stones and their edge colours |
 | `public/stones/` | A repeating texture for each stone, 900 mm across, and its small picture |
 | `public/img/` | A small picture of each lamp for the strip at the top |
 
-The stone names follow the onyx range on [glaze.ae](https://glaze.ae/en/products/onyx), plus Lumix and the Crystallo types from its [quartzite range](https://glaze.ae/en/products/quartzite). The textures are drawn from scratch to look like each type. They are not Glaze's photos, and this project is not connected to Glaze.
+The stone names follow the onyx range on [glaze.ae](https://glaze.ae/en/products/onyx), plus Lumix, the Crystallo types and Fascination from its [quartzite range](https://glaze.ae/en/products/quartzite). The textures are drawn from scratch to look like each type. They are not Glaze's photos, and this project is not connected to Glaze.
 
 ## Add or change a lamp
 

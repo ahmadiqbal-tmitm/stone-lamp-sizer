@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Stone lamp sizer</title>
-<meta name="description" content="Size 22 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost.">
-<meta property="og:title" content="Stone lamp sizer"><meta property="og:description" content="Size 22 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost."><meta property="og:url" content="https://lamps.everyness.studio/">
+<meta name="description" content="Size 23 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost.">
+<meta property="og:title" content="Stone lamp sizer"><meta property="og:description" content="Size 23 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost."><meta property="og:url" content="https://lamps.everyness.studio/">
 <!-- Delete the next line when you want Google to list the site -->
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/9.webp?v=e79ba9f0">
+<link rel="icon" href="img/9.webp?v=76d9c03a">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -123,7 +123,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 </main>
 <footer class="wall band"><div class="in"><p style="max-width:70ch">These are design drawings, and none of the lamps has been built or tested yet. Make one in card or MDF first, use LED bulbs only, and have an electrician do the wiring.</p></div></footer>
 
-<script src="stones.js?v=34a9a793"></script><script src="art.js?v=e15056f3"></script><script src="lamps.js?v=4b4c37af"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
+<script src="stones.js?v=360b8285"></script><script src="art.js?v=7238055f"></script><script src="lamps.js?v=7e5ea71a"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
 <script>
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(LAMPS.map(l=>[l.n,l]));
@@ -144,7 +144,7 @@ const LIM={h:[80,2000,'height'],w:[40,2000,'width'],d:[30,600,'depth']},okS=(a,v
 // every face of the lamp is painted with the chosen stone. The same sheet of stone runs across neighbouring faces, so the veins turn the corners
 let artKey='';
 const alt=(l,h,w)=>`${l.name} in ${Object.keys(l.base).map(b=>ST[pickOf(l.n,b)][0]).join(' and ')}, lit, ${n1(h)} mm tall and ${n1(w)} mm wide`;
-const art=l=>`<defs><radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".38" stop-color="#ffd58c" stop-opacity=".2"/><stop offset=".62" stop-color="#7a4210" stop-opacity=".06"/><stop offset="1" stop-color="#231106" stop-opacity=".43"/></radialGradient>${Object.keys(l.base).map(b=>`<pattern id="x-${b}" patternUnits="userSpaceOnUse" width="900" height="900"><image href="${'stones/'+tn(l.n,b).k+'.webp?v=1a46b9e3'}" width="900.5" height="900.5" preserveAspectRatio="none"/></pattern>`).join('')}</defs><g transform="translate(110 110)">${ART[l.n].replace(/@(\w+)(?:\.(\w))?@/g,(m,b,c)=>c?tn(l.n,b)[c]:'x-'+b)}</g>`;
+const art=l=>`<defs><radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".38" stop-color="#ffd58c" stop-opacity=".2"/><stop offset=".62" stop-color="#7a4210" stop-opacity=".06"/><stop offset="1" stop-color="#231106" stop-opacity=".43"/></radialGradient>${Object.keys(l.base).map(b=>`<pattern id="x-${b}" patternUnits="userSpaceOnUse" width="900" height="900"><image href="${'stones/'+tn(l.n,b).k+'.webp?v=9bf5f50f'}" width="900.5" height="900.5" preserveAspectRatio="none"/></pattern>`).join('')}</defs><g transform="translate(110 110)">${ART[l.n].replace(/@(\w+)(?:\.(\w))?@/g,(m,b,c)=>c?tn(l.n,b)[c]:'x-'+b)}</g>`;
 function stage(){
  const l=by[S.sel],z=zOf(l.n),{h,w}=z,k=h/l.H,j=w/l.W,b=$('stage').getBoundingClientRect(),V=Math.max(l.H*1.75,h*b.height/(b.height-275),(w+l.D*j*.5)*b.height/(b.width-90),l.W*1.6*b.height/b.width),W=V*b.width/b.height,p=V/b.height;
  const x=W/2-w/2,y=(b.height/2-72)*p+h/2,a=x-26*p,c=y+30*p,L=`stroke="#fff" stroke-width="${1.5*p}"`,t=8*p;
@@ -230,8 +230,37 @@ function nets(l,wc){
 }
 // the light behind the stone, from four sides
 const GL='#ffc93c',MT='#5b6966',PL='#e9eef0',WL='#d9d3cf';
-$('ltk').innerHTML=[['Stone','#f3d5a4'],['Bulb',GL],['Bulb holder and hook bar',MT],['Light plate',PL],['Wall',WL]].map(([t,c])=>`<span><i style="width:18px;height:14px;background:${c};border:1px solid #1f2b2a;border-radius:3px"></i>${t}</span>`).join('');
+const keys=a=>$('ltk').innerHTML=a.map(([t,c])=>`<span><i style="width:18px;height:14px;background:${c};border:1px solid #1f2b2a;border-radius:3px"></i>${t}</span>`).join(''),KB=[['Stone','#f3d5a4'],['Bulb',GL],['Bulb holder and hook bar',MT],['Light plate',PL],['Wall',WL]];
+function ledLight(l){ // strips run round the inside of the four sides, tight behind the carved front
+ const z=zOf(l.n),g={W:z.w,H:z.h,D:z.d},T=20,wc=$('sheet').clientWidth-42,c=cut(l,l.pieces[0],scales(l,z)),mainS=tn(l.n,'white').q,B=l.led.back,O=l.led.out,LED='#ffb300';
+ keys([['Stone','#efe6da'],['LED strip in its channel',LED],['Hanging rail',MT],['Wall, painted white behind',WL]]);
+ const ln=u=>`stroke="#1f2b2a" stroke-width="${.5*u}" stroke-linejoin="round"`,wrap=(t,s1,x,y,w,h,s,o)=>`<div class="pc"><h4>${t}</h4><p>${s1}</p><svg viewBox="${x} ${y} ${w} ${h}" width="${(w*s).toFixed(1)}" height="${(h*s).toFixed(1)}" role="img" aria-label="${t}">${o}</svg></div>`;
+ // where a straight slice crosses the holes: solid stone is what is left
+ const solid=(axis,at,len)=>{const x=[];for(const h of c.holes){const v=[];h.forEach((p,i)=>{const n=h[(i+1)%h.length],a=p[axis]-at,b=n[axis]-at;if(a<0!=b<0)v.push(p[1-axis]+(n[1-axis]-p[1-axis])*a/(a-b))});v.sort((a,b)=>a-b);for(let i=0;i+1<v.length;i+=2)x.push([v[i],v[i+1]])}x.sort((a,b)=>a[0]-b[0]);const o=[];let p=0;for(const [a,b] of x){o.push([p,a]);p=b}o.push([p,len]);return o};
+ let html='';
+ {const s=Math.min(1.5,(wc-70)/g.W,400/g.H),u=3.2/s,y=v=>g.H-v,path=h=>'M'+h.map(p=>p[0].toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')+'Z';
+  let o=`<rect x="${T}" y="${T}" width="${g.W-2*T}" height="${g.H-2*T}" fill="#fff6dd"/><rect x="60" y="${T+18}" width="${g.W-120}" height="26" fill="${MT}"/><rect x="${T+O/2}" y="${T+O/2}" width="${g.W-2*T-O}" height="${g.H-2*T-O}" fill="none" stroke="${LED}" stroke-width="${O}"/>`;
+  o+=`<path d="M0 0H${g.W}V${g.H}H0Z${c.holes.map(path).join('')}" fill="${mainS}" fill-opacity=".55" fill-rule="evenodd" ${ln(u)}/>`+dh(0,g.W,g.H+7*u,g.H,u)+dv(g.H,0,-7*u,0,u);
+  html+=wrap('From the front','The stone is drawn see-through. The strip runs all the way round, behind the plain border.',-15*u,-3*u,g.W+19*u,g.H+18*u,s,o)}
+ {const s=Math.min(1.5,400/g.H,(wc-90)/(g.D+40)),u=3.2/s,mx=c.out[1][0]/2;let o=`<rect x="${-10*u}" y="${-4*u}" width="${10*u}" height="${g.H+8*u}" fill="${WL}"/><rect x="0" y="0" width="${g.D}" height="${g.H}" fill="#fff6dd"/>`;
+  o+=`<path d="M0 0H${g.D}L${g.D-T} ${T}H0ZM0 ${g.H}H${g.D}L${g.D-T} ${g.H-T}H0Z" fill="${mainS}" ${ln(u)}/>`+solid(0,mx,g.H).map(([a,b],i,q)=>i==0||i==q.length-1?`<path d="${i?`M${g.D} ${g.H-a}H${g.D-T}V${T}L${g.D} 0Z`:`M${g.D} ${g.H-b}H${g.D-T}V${g.H-T}L${g.D} ${g.H}Z`}" fill="${mainS}" ${ln(u)}/>`:`<rect x="${g.D-T}" y="${g.H-b}" width="${T}" height="${b-a}" fill="${mainS}" ${ln(u)}/>`).join('');
+  for(const y of [T,g.H-T-O])o+=`<rect x="${g.D-T-B}" y="${y}" width="${B}" height="${O}" fill="${LED}" ${ln(u*.6)}/>`;
+  o+=`<path d="M0 ${T+18}h8v13l7 -7v20h-15z" fill="${MT}"/>`+dh(0,g.D,g.H+7*u,g.H,u);
+  html+=wrap('From the side, cut in half','Cut through the middle. Wall on the left.',-12*u,-5*u,g.D+24*u,g.H+20*u,s,o)}
+ // looking down on a slice at mid height
+ const s=Math.min(1.9,(wc-70)/g.W,340/g.W*1.6),u=3.2/s,plan=(x0,x1,s,u,ray)=>{let o=`<rect x="${x0}" y="${-9*u}" width="${x1-x0}" height="${9*u}" fill="${WL}"/><rect x="0" y="0" width="${g.W}" height="${g.D}" fill="#fff6dd"/>`,row=g.H*.5;
+   o+=`<path d="M0 0V${g.D}L${T} ${g.D-T}V0ZM${g.W} 0V${g.D}L${g.W-T} ${g.D-T}V0Z" fill="${mainS}" ${ln(u)}/>`;const S=solid(1,row,g.W);S.forEach(([a,b],i)=>{const e=i==0?`M0 ${g.D}H${b}V${g.D-T}H${T}Z`:i==S.length-1?`M${g.W} ${g.D}H${a}V${g.D-T}H${g.W-T}Z`:`M${a} ${g.D}H${b}V${g.D-T}H${a}Z`;o+=`<path d="${e}" fill="${mainS}" ${ln(u)}/>`});
+   for(const x of [T,g.W-T-O])o+=`<rect x="${x}" y="${g.D-T-B}" width="${O}" height="${B}" fill="${LED}" ${ln(u*.6)}/>`;
+   if(ray&&S.length>1){const a=S[0][1],b=S[1][0],k=(b-a)/T,yb=g.D+16*u,xb=b+k*16*u,xe=Math.max(T,a-k*(g.D-T)),ye=g.D-T-(a-xe)/k;o+=`<path d="M${xb} ${yb}L${b} ${g.D}L${a} ${g.D-T}L${xe} ${ye}" fill="none" stroke="#c03a1b" stroke-width="${.8*u}" stroke-dasharray="${3*u} ${1.6*u}"/>`}
+   return o};
+ let two=wrap('From above, cut in half','Looking down. Wall at the top. The light bounces off the white wall and comes out through the holes.',-15*u,-10*u,g.W+30*u,g.D+23*u,s,plan(-14*u,g.W+14*u,s,u)+dh(0,g.W,g.D+7*u,g.D,u));
+ {const s=Math.min(2.6,(wc-20)/190),u=3.2/s;two+=wrap('Why you can\'t see the strip','The red line is the steepest you can look in through the nearest hole. It passes well clear of the strip.',-8,-9*u,190,g.D+30*u,s,`<clipPath id="nb"><rect x="-8" y="-99" width="190" height="999"/></clipPath><g clip-path="url(#nb)">${plan(-8,182,s,u,1)}</g>`+left(152,g.D+13*u,'You, looking in',u,'#c03a1b','middle'))}
+ $('lt').innerHTML=html+`<div style="display:grid;gap:26px;min-width:0">${two}</div>`;
+ $('ltx').textContent='The LED strip sits in a slim channel round the inside of the four stone sides, tight behind the plain border. The lamp hangs on a two-part rail fixed to the wall. These views follow your sizes.';
+ $('ltn').innerHTML=`<p style="font-size:14px;line-height:1.45;margin-top:18px;max-width:86ch"><b>About ${n1(2*(g.W+g.H-4*T)/1000)} metres of LED strip for one lamp.</b> The strip and channel are drawn ${O} mm wide, a guess, so measure the one you buy. The middle may look dimmer than the edges, because the light comes in from the sides. Test it with a card front before you carve stone. If it is too dim, make the lamp deeper. Have an electrician choose the strip and driver and do the wiring.</p>`;
+}
 function light(l){
+ if(l.led)return ledLight(l);keys(KB);
  const f=fitting(l,zOf(l.n)),{g,S,F,plates,bulbs,bars,pegs}=f,wc=$('sheet').clientWidth-42,B=b=>BULB[b.k],flat=b=>Math.abs(b.a)==90,mainS={honey:'#f3d5a4',white:'#efe6da',green:'#bfdcbb'}[l.n==27?'white':Object.keys(l.base)[0].replace('10','')],col=c=>c=='green'?'#bfdcbb':mainS;
  const Q=(p,at)=>p.map(q=>at(q).map(v=>v.toFixed(1)).join(',')).join(' ');
  // a bulb seen from its side, standing at the origin and pointing up
@@ -297,7 +326,7 @@ const pairs=(id,W,y=0)=>[[id,0,y],[id,W,y,1]],FRONT={2:g=>[['A',0,0]],3:g=>[['D'
  22:g=>[['A',0,0],['B',20*g.kx,20*g.kx],['C',40*g.kx,40*g.kx],['D',55*g.kx,55*g.kx]],24:g=>[['A',20*g.kx,60*g.ky+20],['D',20*g.kx,380*g.ky]],25:g=>[['A',0,0]],26:g=>[['A',0,0]],27:g=>[['A',23*g.kx,0],['B',0,65*g.ky],['B',g.W,65*g.ky,1]],28:g=>[['A',0,0]],29:g=>[['A',0,0]]};
 function draw(p,c,u,s,u2,s2){
  const out=c.out,[W,H]=box(out),y=v=>H-v,pts=q=>q.map(([a,b])=>a.toFixed(2)+','+y(b).toFixed(2)).join(' '),path=q=>'M'+q.map(([a,b])=>a.toFixed(2)+' '+y(b).toFixed(2)).join('L')+'Z',D=path(out)+c.holes.map(path).join('');
- let o=`<path d="${D}" fill="${{honey:'#fdf0da',green:'#e4f1e4'}[p.s.replace('10','')]||'#fbfaf7'}" fill-rule="evenodd"/>`;
+ let o=`<path d="${D}" fill="${tone(p)}" fill-rule="evenodd"/>`;
  if(p.grid){let g='';for(let i=0;i<=W;i+=10)g+=`M${i} 0V${H}`;for(let i=0;i<=H;i+=10)g+=`M0 ${H-i}H${W}`;o+=`<path d="${g}" stroke="#bfd0cb" stroke-width="${.2*u}" fill="none"/>`}
  o+=`<path d="${D}" fill="none" stroke="#111" stroke-width="${.55*u}"/>`;
  for(const [a,b] of c.gr){o+=`<path d="M${a[0]} ${y(a[1])}L${b[0]} ${y(b[1])}" stroke="#1e8e4e" stroke-width="${.7*u}" stroke-dasharray="${4*u} ${1.6*u}"/>`}
@@ -328,8 +357,8 @@ $('ruler').innerHTML=`<svg width="${101*96/25.4}" height="${6*96/25.4}" viewBox=
 
 // ---- fields and totals
 const priceBox=(s,p)=>`<div><label class="lab" for="${p}-${s}">Price per m²</label><span class="unit"><input type="text" inputmode="decimal" id="${p}-${s}" data-price="${s}" autocomplete="off"><i>AED</i></span></div>`;
-const nm=s=>`<span class="name"><span class="dot" style="background-image:url(${'stones/t-'+TX[s]+'.webp?v=1a46b9e3'})"></span>${ST[s][0]}</span>`;
-$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=e79ba9f0" alt="" loading="lazy"><img class="bd" alt="" hidden></span>${l.name}</button>`).join('');
+const nm=s=>`<span class="name"><span class="dot" style="background-image:url(${'stones/t-'+TX[s]+'.webp?v=9bf5f50f'})"></span>${ST[s][0]}</span>`;
+$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=76d9c03a" alt="" loading="lazy"><img class="bd" alt="" hidden></span>${l.name}</button>`).join('');
 $('rows').innerHTML=LAMPS.map(l=>`<tr data-r="${l.n}"><td class="nm"><button class="link" data-n="${l.n}">${l.n}. ${l.name}</button></td><td data-l="Height, mm"><input type="text" inputmode="decimal" id="h-${l.n}" data-h="${l.n}" aria-label="${l.name} height in mm" autocomplete="off"></td><td data-l="Units"><input type="text" inputmode="numeric" id="q-${l.n}" data-q="${l.n}" placeholder="0" aria-label="Units of ${l.name}" autocomplete="off"></td><td data-l="Width × depth"></td><td class="r" data-l="m²"></td><td class="r" data-l="Sq ft"></td><td class="r" data-l="Cost, AED"></td></tr>`).join('');
 const put=(e,v)=>{if(e&&e!==document.activeElement&&e.value!==String(v))e.value=v};
 function lampView(){ // when the style changes
@@ -340,15 +369,15 @@ function lampView(){ // when the style changes
  document.querySelectorAll('#pick button').forEach(b=>{const on=+b.dataset.n===S.sel;b.setAttribute('aria-pressed',on);if(on){const p=$('pick');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+52})}});
 }
 const PART={27:{green:'Centre',white:'Wings and sides'},31:{green:'Side petals',white:'Front petal'},32:{honey10:'Narrow diamonds',green10:'Middle ring',white10:'Outer pieces'}};
-const th=s=>`<img src="${'stones/t-'+TX[s]+'.webp?v=1a46b9e3'}" alt="" width="78" height="52" loading="lazy">`;
+const th=s=>`<img src="${'stones/t-'+TX[s]+'.webp?v=9bf5f50f'}" alt="" width="78" height="52" loading="lazy">`;
 let openB='';
 function stonePick(l){ // the stone list, one for each colour of stone in the lamp
  const B=Object.keys(l.base);
  $('stn').innerHTML=B.map(b=>{const v=pickOf(l.n,b),x=TEN(b),row=s=>`<button role="option" data-pick="${s}" data-b="${b}" aria-selected="${s===v}">${th(s)}<span>${ST[s][0].replace(', 10 mm','')}</span></button>`;
-  return `<div class="sp"><span class="lab" id="sl-${b}">${B.length>1?'Stone: '+(PART[l.n]?.[b]||ST[b][0]).toLowerCase():'Stone'}</span><button class="cur" data-open="${b}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl-${b} sv-${b}">${th(v)}<span id="sv-${b}">${ST[v][0]}</span></button><div class="sl" id="so-${b}" role="listbox" aria-labelledby="sl-${b}" hidden><h4>Not decided yet</h4><div class="g">${row(b)}</div>${[['Glaze quartzite: Lumix and Crystallo','quartzite'],['Glaze onyx range',undefined]].map(([h,c])=>`<h4>${h}</h4><div class="g">${STONES.filter(s=>s.c===c).map(s=>row(s.k+(x?'-10':''))).join('')}</div>`).join('')}</div></div>`}).join('');
+  return `<div class="sp"><span class="lab" id="sl-${b}">${B.length>1?'Stone: '+(PART[l.n]?.[b]||ST[b][0]).toLowerCase():'Stone'}</span><button class="cur" data-open="${b}" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sl-${b} sv-${b}">${th(v)}<span id="sv-${b}">${ST[v][0]}</span></button><div class="sl" id="so-${b}" role="listbox" aria-labelledby="sl-${b}" hidden><h4>Not decided yet</h4><div class="g">${row(b)}</div>${[['Glaze quartzite','quartzite'],['Glaze onyx range',undefined]].map(([h,c])=>`<h4>${h}</h4><div class="g">${STONES.filter(s=>s.c===c).map(s=>row(s.k+(x?'-10':''))).join('')}</div>`).join('')}</div></div>`}).join('');
  const g=[...new Set(B.map(b=>pickOf(l.n,b)).filter(s=>!GEN[stem(s)]))];
  $('sth').innerHTML=(g.length?`See ${g.map(s=>`<a href="https://glaze.ae/en/products/${SB[stem(s)].c||'onyx'}/${stem(s)}" target="_blank" rel="noopener">${SB[stem(s)].n} at Glaze</a>`).join(' and ')}. `:'')+g.filter(s=>SB[stem(s)].t).map(s=>`Glaze lists ${SB[stem(s)].n} slabs ${SB[stem(s)].t} thick${TEN(s)?', but these pieces are drawn 10 mm thick':''}. `).join('')+'Stone pictures are drawn to look like each type. Real slabs all differ, so choose from the slab itself.';
- document.querySelectorAll('#pick button').forEach(b=>{const n=+b.dataset.n,c=Object.keys(by[n].base).map(k=>pickOf(n,k)).find(s=>!GEN[stem(s)]),i=b.querySelector('.bd');i.hidden=!c;if(c&&i.dataset.s!==c){i.dataset.s=c;i.src='stones/t-'+TX[c]+'.webp?v=1a46b9e3'}});
+ document.querySelectorAll('#pick button').forEach(b=>{const n=+b.dataset.n,c=Object.keys(by[n].base).map(k=>pickOf(n,k)).find(s=>!GEN[stem(s)]),i=b.querySelector('.bd');i.hidden=!c;if(c&&i.dataset.s!==c){i.dataset.s=c;i.src='stones/t-'+TX[c]+'.webp?v=9bf5f50f'}});
 }
 function openList(b,back){document.querySelectorAll('.sl').forEach(e=>{const on=e.id=='so-'+b;e.hidden=!on;e.parentNode.querySelector('.cur').setAttribute('aria-expanded',on)});const was=openB;openB=b;if(b){const e=$('so-'+b),s=e.querySelector('[aria-selected=true]');e.scrollTop=Math.max(0,s.offsetTop-120);s.focus({preventScroll:true});const r=e.getBoundingClientRect(),over=r.bottom-innerHeight+12;if(over>0)scrollBy({top:over,behavior:'auto'})}else if(back&&was)document.querySelector(`[data-open="${was}"]`).focus({preventScroll:true})}
 let listKey='';
@@ -357,8 +386,8 @@ function paint(draws=true){
  for(const a of ['h','w','d']){put($(a),n1(z[a]));$(a+'r').value=z[a]}$('keep').checked=S.keep;$('kn').textContent=l.fixD?'The depth of this style is set by its layers of stone, so it stays the same.':l.round?'This one is a round dome, so its height and width stay equal.':'';$('kn').hidden=!$('kn').textContent;
  put($('units'),nq);$('un').textContent=nq?'In your shopping list.':'Not in your shopping list yet. Add 1 or more units to put it there.';$('sh').textContent=nq?`Stone to buy for ${nq} ${nq===1?'unit':'units'}`:'Stone for one lamp';put($('waste'),S.waste);$('reset').disabled=same;$('reset').style.opacity=$('reset').disabled?.5:1;
  $('facts').innerHTML=[[z.kg.toFixed(1)+' kg','per lamp, about'],[l.pieces.reduce((a,p)=>a+p.q,0),'pieces to cut']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
- const N=$('note'),bulb=/candle/.test(l.light)?'the candle bulb':/spot/.test(l.light)?'the spotlight':'the bulbs';fz=fitting(l,z),touch=fz.gap<0?fz.near:'';N.className=small.length||touch?'warn':'soft';
- N.textContent=small.length?`Too small for the light. For ${bulb} and hooks to fit, make the ${small.map(([a,v])=>`${a} at least ${v} mm`).join(' and the ')}. That limit is an estimate.`:touch?`At this size the bulb would touch the ${touch}. Look at the light drawings below, and make the lamp bigger.`:Math.max(...z.s)>1.25?`Bigger than the drawing I checked. The lamp is heavier, and ${/^1/.test(l.light)?'one bulb':'two bulbs'} may leave dark corners. Try the light behind a full-size test piece first.`:`Light: ${l.light}. Hanging: ${l.hang[0].toLowerCase()+l.hang.slice(1)}.`;
+ const N=$('note'),bulb=l.led?'the strips':/candle/.test(l.light)?'the candle bulb':/spot/.test(l.light)?'the spotlight':'the bulbs';fz=l.led?{gap:99}:fitting(l,z),touch=fz.gap<0?fz.near:'';N.className=small.length||touch?'warn':'soft';
+ N.textContent=small.length?`Too small for the light. For ${l.led?'the stone between the holes to stay strong and the light to spread':bulb+' and hooks to fit'}, make the ${small.map(([a,v])=>`${a} at least ${v} mm`).join(' and the ')}. That limit is an estimate.`:touch?`At this size the bulb would touch the ${touch}. Look at the light drawings below, and make the lamp bigger.`:Math.max(...z.s)>1.25?`Bigger than the drawing I checked. The lamp is heavier, and ${l.led?'the strips':/^1/.test(l.light)?'one bulb':'two bulbs'} may leave dark corners. Try the light behind a full-size test piece first.`:`Light: ${l.light}. Hanging: ${l.hang[0].toLowerCase()+l.hang.slice(1)}.`;
  for(const s in o){document.querySelector(`[data-ft="${s}"]`).textContent=f2(o[s].ft)+' sq ft';document.querySelector(`[data-m2="${s}"]`).textContent=f3(o[s].m2)+' m²';document.querySelector(`[data-m="${s}"]`).textContent=`Without the extra: ${f3(o[s].net)} m², ${f2(o[s].net*SQFT)} sq ft`}
  $('tq').textContent=nq>1?nq+' units':'one lamp';$('tc').textContent=aed(cost(o));
  const T={};let cnt=0,styles=0;
@@ -368,9 +397,9 @@ function paint(draws=true){
  const miss=Object.keys(ST).filter(s=>T[s]&&S.price[s]==null);let known=0;for(const s in T)if(S.price[s]!=null)known+=T[s].m2*S.price[s];
  $('tu').textContent=cnt;$('tm').textContent=cnt?f3(sum(T,'m2')):'0';$('tf').textContent=cnt?f2(sum(T,'ft')):'0';$('ta').innerHTML=f0(known)+(miss.length?`<small>so far, ${miss.length===1?'1 stone needs':miss.length+' stones need'} a price below</small>`:'');
  const keys=Object.keys(ST).filter(s=>T[s]),K=keys.join();
- if(K!==listKey){listKey=K;$('list').innerHTML=keys.map(s=>`<div class="sr"><div>${nm(s)}<b data-lm="${s}"></b><span data-lf="${s}"></span></div>${priceBox(s,'l')}<div class="c" data-lc="${s}"></div></div>`).join('')+(keys.length?'<div class="tot"><span>Total stone cost</span><b id="lt"></b></div>':'')}
+ if(K!==listKey){listKey=K;$('list').innerHTML=keys.map(s=>`<div class="sr"><div>${nm(s)}<b data-lm="${s}"></b><span data-lf="${s}"></span></div>${priceBox(s,'l')}<div class="c" data-lc="${s}"></div></div>`).join('')+(keys.length?'<div class="tot"><span>Total stone cost</span><b id="ltot"></b></div>':'')}
  for(const s of keys){document.querySelector(`[data-lf="${s}"]`).textContent=f2(T[s].ft)+' sq ft';document.querySelector(`[data-lm="${s}"]`).textContent=f3(T[s].m2)+' m²';document.querySelector(`[data-lc="${s}"]`).textContent=S.price[s]==null?'–':'AED '+f0(T[s].m2*S.price[s])}
- if(keys.length){$('lt').textContent=miss.length?(known?'AED '+f0(known)+' so far':'Add prices'):'AED '+f0(known)}
+ if(keys.length){$('ltot').textContent=miss.length?(known?'AED '+f0(known)+' so far':'Add prices'):'AED '+f0(known)}
  $('tbl').hidden=!shown;$('buy').hidden=!keys.length;$('ls').textContent=shown?`${cnt} ${cnt===1?'unit':'units'} in ${styles} ${styles===1?'style':'styles'}, with ${S.waste}% extra for waste. To add another style, pick it at the top and give it 1 or more units. Set units to 0 to take one out.`:'Nothing here yet. Pick a style at the top and give it 1 or more units, and it shows up here.';
  document.querySelectorAll('[data-price]').forEach(e=>put(e,S.price[e.dataset.price]??''));
  if(draws){stage();pieces()}
@@ -382,7 +411,7 @@ const docOf=id=>id=='prices'?{...S.price}:id=='page'?{waste:S.waste,sel:S.sel,ke
 const say=t=>$('saved').textContent=t;
 function save(){const all={prices:docOf('prices'),page:docOf('page')};for(const l of LAMPS)all['lamp'+l.n]=docOf('lamp'+l.n);try{localStorage.setItem(KEY,JSON.stringify(all));say('Saved on this device only.')}catch(e){say("Your browser won't save changes here. They will be lost when you close the page.")}}
 function load(id,d){if(id=='prices'){S.price={};for(const s in ST)if(typeof d[s]=='number')S.price[s]=d[s]}
- else if(id=='page'){if(typeof d.waste=='number')S.waste=d.waste;if(typeof d.keep=='boolean')S.keep=d.keep;if(!ready&&by[d.sel])S.sel=d.sel}
+ else if(id=='page'){if(typeof d.waste=='number')S.waste=d.waste;if(typeof d.keep=='boolean')S.keep=d.keep;if(!ready&&by[d.sel])S.sel=linked()||d.sel}
  else{const n=+id.slice(4);if(by[n]){const g=a=>okS(a,d[a])?d[a]:undefined;S.lamp[n]={h:g('h'),w:g('w'),d:g('d'),q:okQ(d.q)?d.q:undefined,s:Object.fromEntries(Object.entries(d.s||{}).filter(([b,v])=>b in by[n].base&&ST[v]&&TEN(b)===TEN(v)))}}}}
 try{const all=JSON.parse(localStorage.getItem(KEY)||'{}');for(const id in all)load(id,all[id]);if(all.page)say('Saved on this device only.')}catch(e){}
 ready=true;
@@ -410,6 +439,7 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-pick]'),o=
  if(o)return openList(openB===o.dataset.open?'':o.dataset.open,true);
  if(openB&&!e.target.closest('.sl'))openList('')});
 document.addEventListener('keydown',e=>{if(!openB)return;if(e.key=='Escape')return openList('',true);const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],a=[...$('so-'+openB).querySelectorAll('button')],i=a.indexOf(document.activeElement);if(d&&i>=0){e.preventDefault();a[Math.max(0,Math.min(a.length-1,i+d))].focus()}});
+function linked(){const n=+location.hash.slice(1);return by[n]?n:0}addEventListener('hashchange',()=>linked()&&pickLamp(linked(),1));
 lampView();paint();
 }
 </script></body></html>

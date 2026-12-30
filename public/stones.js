@@ -47,5 +47,6 @@ const STONES=[
 {"k":"crystallo-ragnatella","n":"Crystallo Ragnatella","c":"quartzite","t":"2 cm or 3 cm","a":"#ebe7e0","b":"#dddad6","e":"#9a9997","v":"#5a5958","p":"#f8f8f7","q":"#ebeae8"},
 {"k":"cristallo-rosa-pink-quartz","n":"Crystallo Rosa (Pink Quartz)","c":"quartzite","t":"2 cm or 3 cm","a":"#ebd3cf","b":"#ddb8b9","e":"#9b7c7e","v":"#5a4849","p":"#f8f1f2","q":"#ebd5d7"},
 {"k":"crystallo-vitrum","n":"Crystallo Vitrum","c":"quartzite","t":"2 cm","a":"#f4f1ea","b":"#edece6","e":"#a8a8a4","v":"#626260","p":"#fbfbfa","q":"#f4f4f1"},
-{"k":"statuario-crystallo","n":"Statuario Crystallo","c":"quartzite","t":"2 cm or 3 cm","a":"#f5f2ed","b":"#efedeb","e":"#aaa9a8","v":"#636262","p":"#fcfbfb","q":"#f5f5f4"}
+{"k":"statuario-crystallo","n":"Statuario Crystallo","c":"quartzite","t":"2 cm or 3 cm","a":"#f5f2ed","b":"#efedeb","e":"#aaa9a8","v":"#636262","p":"#fcfbfb","q":"#f5f5f4"},
+{"k":"fascination","n":"Fascination","c":"quartzite","t":"2 cm or 3 cm","a":"#d3cbb9","b":"#b4aa92","e":"#78705d","v":"#464136","p":"#f1efeb","q":"#d3cdc0"}
 ];
