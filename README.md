@@ -38,7 +38,7 @@ This repo is the master copy. Every change is made here first, on the `main` bra
 | `public/lamps.js` | The 25 lamps and all their pieces |
 | `public/switches.js` | The switch casings, in the same layout as the lamps |
 | `public/sockets.js` | The socket casings: stone that covers one or two complete single 13 A switched sockets, with an 80 mm round hole for each, so plugs go fully in and the switch stays in reach |
-| `public/speakers.js` | The speaker casings: a stone rim and back for a flat, square speakerphone that slips in, with its corner microphones left open and cloth over its face |
+| `public/speakers.js` | The speaker casings: a stone rim and back for a flat, square speakerphone that slips in, with its corner microphones left open and cloth over its face. The wall casings hang on a hidden plate, and the cable slot is open to the edge |
 | `public/sw/` | The light and shade of each casing, and the knobs and screws |
 | `public/art.js` | Each lamp picture as shapes, ready to be painted with any stone |
 | `public/stones.js` | The list of stones and their edge colours |

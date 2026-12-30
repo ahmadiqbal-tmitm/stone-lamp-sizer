@@ -60,8 +60,8 @@ function sizeLamp(L,z){
  z=full(L,z);const s=scales(L,z);if(!first.has(L))first.set(L,blanks(L,[1,1,1]));
  const b1=first.get(L),b=blanks(L,s),stone={};
  for(const k in b)stone[k]=b[k]/b1[k]*L.base[k]/1e6; // m² for one lamp, before the extra
- let kg=0;for(const p of L.pieces){const c=cut(L,p,s);kg+=p.q*p.t*DENSITY*(area(c.out)-c.holes.reduce((a,x)=>a+area(x),0)-c.bv.reduce((a,[A,B,,x])=>a+x.side*p.t/2*Math.tan(x.deg*Math.PI/180)*Math.hypot(A[0]-B[0],A[1]-B[1]),0))} // angled edges take a wedge off
- if(L.cat)for(const p of L.pieces){const c=cut(L,p,s);kg-=DENSITY*(10*c.pk.reduce((a,x)=>a+area(x),0)+10*c.rd.reduce((a,r)=>a+Math.PI*r[2]*r[2],0)+(c.rc||[]).reduce((a,[q,d])=>a+d*area(q),0)+(c.step?c.step[1]*(area(c.out)-area(c.step[0])):0))} // the back pocket, knob holes and carving
+ let kg=0;for(const p of L.pieces)if(!p.plate){const c=cut(L,p,s);kg+=p.q*p.t*DENSITY*(area(c.out)-c.holes.reduce((a,x)=>a+area(x),0)-c.bv.reduce((a,[A,B,,x])=>a+x.side*p.t/2*Math.tan(x.deg*Math.PI/180)*Math.hypot(A[0]-B[0],A[1]-B[1]),0))} // angled edges take a wedge off
+ if(L.cat)for(const p of L.pieces)if(!p.plate){const c=cut(L,p,s);kg-=DENSITY*(10*c.pk.reduce((a,x)=>a+area(x),0)+10*c.rd.reduce((a,r)=>a+Math.PI*r[2]*r[2],0)+(c.rc||[]).reduce((a,[q,d])=>a+d*area(q),0)+(c.step?c.step[1]*(area(c.out)-area(c.step[0])):0))} // the back pocket, knob holes and carving
  return {...z,s,kg,stone};
 }
 // what is too small for the light: [[which size, smallest mm that works with the other sizes as they are]]
