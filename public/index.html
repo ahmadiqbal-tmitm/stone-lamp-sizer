@@ -440,6 +440,6 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-pick]'),o=
  if(openB&&!e.target.closest('.sl'))openList('')});
 document.addEventListener('keydown',e=>{if(!openB)return;if(e.key=='Escape')return openList('',true);const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],a=[...$('so-'+openB).querySelectorAll('button')],i=a.indexOf(document.activeElement);if(d&&i>=0){e.preventDefault();a[Math.max(0,Math.min(a.length-1,i+d))].focus()}});
 function linked(){const n=+location.hash.slice(1);return by[n]?n:0}addEventListener('hashchange',()=>linked()&&pickLamp(linked(),1));
-lampView();paint();
+if(linked())S.sel=linked();lampView();paint();
 }
 </script></body></html>
