@@ -30,7 +30,7 @@ const FIT={
 // which side piece holds the hook pocket, and how high its bottom edge sits
 const HOOK={2:['B',0],8:['B',0],19:['B',0],28:['B',0],5:['B',0],3:['A',0],9:['A',0],16:['E',0],23:['A',90],31:['A',0],4:['C',50],24:['B',60,20],25:['B',68],26:['B',76],29:['B',62.3],27:['C',65]};
 // small hooks or screws where there is no bar: [x, y], [kind]
-const PEGS={32:['Hook',[58,242],[242,242]],33:['Hook',[90.5,100],[286.5,100]],34:['Hook',[26,110],[150,110]],15:['Screw',[66,320],[114,320],[66,110],[114,110]],21:['Screw',[50,225],[190,225]],3:['Screw',[41,340],[99,340]]};
+const PEGS={32:['Hook',[58,242],[242,242]],33:['Hook',[128,85],[249,85]],34:['Hook',[40,112],[136,112]],15:['Screw',[66,320],[114,320],[66,110],[114,110]],21:['Screw',[50,225],[190,225]],3:['Screw',[41,340],[99,340]]};
 
 // the inside line of a chain of stone faces
 function inside(c,ref){const t=c.t||20,p=c.p,L=[];for(let i=0;i<p.length-1;i++){const [a,b]=[p[i],p[i+1]],m=Math.hypot(b[0]-a[0],b[1]-a[1]),d=[(b[0]-a[0])/m,(b[1]-a[1])/m];let n=[-d[1],d[0]];if((ref[0]-a[0])*n[0]+(ref[1]-a[1])*n[1]<0)n=[-n[0],-n[1]];L.push([[a[0]+n[0]*t,a[1]+n[1]*t],d,n])}

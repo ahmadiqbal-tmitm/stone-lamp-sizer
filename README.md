@@ -12,6 +12,7 @@ A small website for sizing stone wall lamps and stone casings for switches, sock
 - Has a category list for wall lamps, switch casings, socket casings and speaker casings. Every category now has designs.
 - Switch casings are one piece of stone that covers a complete rotary dimmer and its plate. Set the knob width and spacing to match your dimmer, and the holes follow. The stone is only a cover: a proper dimmer and an electrician do the electrical part.
 - Shows a cutting drawing with sizes in mm, at page size or true size, a side view of every angled edge, and how the pieces meet.
+- Shows how each lamp and speaker casing goes on the wall and lifts off again without tools. [HANGING.md](HANGING.md) explains the methods and which design uses which.
 - Joins corners at an angle, with an unfolded layout so the veins can run round them.
 - Shows the bulb, holder and hook bar behind the stone from the front, side, above and below, and warns when the bulb is too close.
 - Adds up stone in square metres and square feet, with an extra for waste.
