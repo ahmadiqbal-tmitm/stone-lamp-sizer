@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Stone lamp sizer</title>
-<meta name="description" content="Size 23 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost.">
-<meta property="og:title" content="Stone lamp sizer"><meta property="og:description" content="Size 23 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost."><meta property="og:url" content="https://lamps.everyness.studio/">
+<meta name="description" content="Size 25 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost.">
+<meta property="og:title" content="Stone lamp sizer"><meta property="og:description" content="Size 25 stone wall lamp designs. Type a height and see every piece to cut, the stone to buy and the cost."><meta property="og:url" content="https://lamps.everyness.studio/">
 <!-- Delete the next line when you want Google to list the site -->
 <meta name="robots" content="noindex">
-<link rel="icon" href="img/9.webp?v=76d9c03a">
+<link rel="icon" href="img/9.webp?v=da9b8b39">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -52,12 +52,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 .sl{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);max-height:min(420px,60vh);overflow-y:auto;overscroll-behavior:contain;background:var(--field);border:1px solid var(--soft);border-radius:8px;box-shadow:0 12px 32px #0004;padding:6px}.sl[hidden]{display:none}
 .sl h4{margin:10px 6px 4px;font-size:14px;color:var(--soft);font-weight:600}.sl .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px}.sl button{display:flex;gap:12px;align-items:center;border:0;border-radius:6px;background:none;text-align:left;padding:5px;min-height:62px;line-height:1.25}.sl button:hover{background:var(--wash)}.sl button[aria-selected=true]{background:var(--act);color:var(--on)}.sl button[aria-selected=true] small{color:inherit}
 #sth{font-size:14px;margin-top:-6px}#sth a{color:var(--act);font-weight:600}.pick .t{position:relative}.pick .bd{position:absolute;right:4px;bottom:2px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;object-fit:cover;transform:none}.pick .bd[hidden]{display:none}@media(min-width:641px){.stage{position:sticky;top:0;align-self:start;height:clamp(460px,100vh,780px);min-height:0}}
-.dot{background-size:cover}
+.dot{background-size:cover}.cat{display:flex;align-items:center;gap:10px;margin-right:auto}.cat label{font-size:15px;color:#d6c9c2}.cat select{font:inherit;font-weight:600;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid #a8958d;background:#4a3c38;color:#fff}#soon{min-height:60vh}#soon[hidden],main[hidden],#pick[hidden]{display:none}#dxr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 18px}#dxr p{font-size:14px;margin:0;flex:1 1 260px;max-width:60ch}
 @media(max-width:640px){.room{width:86px!important}.work{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;height:440px}}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.sr{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
-<header class="wall"><div class="top"><h1>Stone lamp sizer</h1><p>Pick a style, set its size, and everything else follows.</p></div>
+<header class="wall"><div class="top"><h1>Stone sizer</h1><div class="cat"><label for="cat">Category</label><select id="cat"><option value="lamps">Wall lamps</option><option value="switch">Switch casings</option><option value="socket">Socket casings</option><option value="speaker">Speaker casings</option></select></div><p>Pick a style, set its size, and everything else follows.</p></div>
 <div class="pick" id="pick" role="group" aria-label="Lamp styles"></div></header>
+<section class="band" id="soon" hidden><div class="in"><h2 id="soonh"></h2><p style="margin-top:10px">No designs here yet. They will show up here once the first ones are drawn.</p></div></section>
 <main>
 <section class="work wall">
 <div class="stage" id="stage"></div>
@@ -98,6 +99,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 <section class="band"><div class="in">
  <div class="ph"><div><h2>Pieces to cut for one lamp</h2><p>Sizes are in mm and follow your height, width and depth. The angles do too. The stone stays <span id="thk"></span> mm thick, and the hook pockets and keyholes stay the same size, so the pieces still fit each other.</p></div>
  <div class="seg"><button class="btn" id="fit" aria-pressed="true">Fit to page</button><button class="btn" id="true" aria-pressed="false">True size</button></div></div>
+ <div id="dxr"><button class="btn" id="dxf">Download cut file (DXF)</button><p class="soft">For a CNC or waterjet machine, in real mm at the size you have set. Each kind of cut is on its own layer.</p></div>
  <div class="sheet" id="sheet"><div id="ruler" hidden></div>
  <div class="key"><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#111" stroke-width="2.5"/></svg>Cut right through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1b6fb5" stroke-width="2.5" stroke-dasharray="7 4"/></svg>Pocket, 10 deep, not through</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#e06a1b" stroke-width="4"/></svg>Edge cut at this angle from square. ① ② number the edges, to match the side views</span><span><svg viewBox="0 0 34 10"><path d="M0 5H34" stroke="#1e8e4e" stroke-width="2.5" stroke-dasharray="9 4"/></svg>Shallow groove</span></div>
  <div id="nt"></div><div class="pcs" id="pcs"></div><div id="jn"></div></div>
@@ -123,7 +125,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--act);margin:0}
 </main>
 <footer class="wall band"><div class="in"><p style="max-width:70ch">These are design drawings, and none of the lamps has been built or tested yet. Make one in card or MDF first, use LED bulbs only, and have an electrician do the wiring.</p></div></footer>
 
-<script src="stones.js?v=360b8285"></script><script src="art.js?v=7238055f"></script><script src="lamps.js?v=7e5ea71a"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
+<script src="stones.js?v=360b8285"></script><script src="art.js?v=b880e1cd"></script><script src="lamps.js?v=8ad855dc"></script><script src="calc.js?v=407c4ab7"></script><script src="fit.js?v=466847ef"></script>
 <script>
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(LAMPS.map(l=>[l.n,l]));
@@ -231,22 +233,52 @@ function nets(l,wc){
 // the light behind the stone, from four sides
 const GL='#ffc93c',MT='#5b6966',PL='#e9eef0',WL='#d9d3cf';
 const keys=a=>$('ltk').innerHTML=a.map(([t,c])=>`<span><i style="width:18px;height:14px;background:${c};border:1px solid #1f2b2a;border-radius:3px"></i>${t}</span>`).join(''),KB=[['Stone','#f3d5a4'],['Bulb',GL],['Bulb holder and hook bar',MT],['Light plate',PL],['Wall',WL]];
+const stoneIn=(c,axis,at,len)=>{const x=[];for(const h of c.holes){const v=[];h.forEach((p,i)=>{const n=h[(i+1)%h.length],a=p[axis]-at,b=n[axis]-at;if(a<0!=b<0)v.push(p[1-axis]+(n[1-axis]-p[1-axis])*a/(a-b))});v.sort((a,b)=>a-b);for(let i=0;i+1<v.length;i+=2)x.push([v[i],v[i+1]])}x.sort((a,b)=>a[0]-b[0]);const o=[];let p=0;for(const [a,b] of x){o.push([p,a]);p=b}o.push([p,len]);return o};
+function haloLight(l){ // the slab stands on a frame a little smaller than itself: one strip outside it facing out, one inside it facing in
+ const z=zOf(l.n),g={W:z.w,H:z.h,D:z.d},T=20,wc=$('sheet').clientWidth-42,c=cut(l,l.pieces[0],scales(l,z)),mainS=tn(l.n,'white').q,B=l.led.back,O=l.led.out,N=l.led.inset,K=l.led.frame,Z=g.D-T,LED='#ffb300';
+ keys([['Stone','#efe6da'],['LED strip in its channel',LED],['Metal frame',MT],['Wall, painted white behind',WL]]);
+ const ln=u=>`stroke="#1f2b2a" stroke-width="${.5*u}" stroke-linejoin="round"`,wrap=(t,s1,x,y,w,h,s,o)=>`<div class="pc"><h4>${t}</h4><p>${s1}</p><svg viewBox="${x} ${y} ${w} ${h}" width="${(w*s).toFixed(1)}" height="${(h*s).toFixed(1)}" role="img" aria-label="${t}">${o}</svg></div>`;
+ const ring=(i,w,f)=>`<rect x="${i+w/2}" y="${i+w/2}" width="${g.W-2*i-w}" height="${g.H-2*i-w}" fill="none" stroke="${f}" stroke-width="${w}"/>`,F0=N+O,F1=F0+K;
+ let html='';
+ {const s=Math.min(1.5,(wc-70)/g.W,400/g.H),u=3.2/s,y=v=>g.H-v,path=h=>'M'+h.map(p=>p[0].toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')+'Z';
+  let o=`<rect x="0" y="0" width="${g.W}" height="${g.H}" fill="#fff6dd"/>`+ring(N,O,LED)+ring(F0,K,MT)+ring(F1,O,LED);
+  o+=`<path d="M0 0H${g.W}V${g.H}H0Z${c.holes.map(path).join('')}" fill="${mainS}" fill-opacity=".55" fill-rule="evenodd" ${ln(u)}/>`+dh(0,g.W,g.H+7*u,g.H,u)+dv(g.H,0,-7*u,0,u);
+  html+=wrap('From the front','The stone is drawn see-through. The frame and both strips hide behind the solid border.',-15*u,-3*u,g.W+19*u,g.H+18*u,s,o)}
+ // the frame and strips on one side of the slab, across a slice. v is how far in from the edge
+ const bits=(L,put)=>[0,1].map(m=>{const r=(v,w,a,b,f)=>put(m?L-v-w:v,w,a,b,f);return r(F0,K,0,Z,MT)+r(N,O,Math.max(0,(Z-B)/2),B,LED)+r(F1,O,Z-B,B,LED)}).join('');
+ {const s=Math.min(1.5,400/g.H,(wc-90)/(g.D+40)),u=3.2/s;let o=`<rect x="${-10*u}" y="${-12*u}" width="${10*u}" height="${g.H+22*u}" fill="${WL}"/><rect x="0" y="${F1}" width="${Z}" height="${g.H-2*F1}" fill="#fff6dd"/>`;
+  o+=bits(g.H,(v,w,a,b,f)=>`<rect x="${a}" y="${v}" width="${f==MT?b:b}" height="${w}" fill="${f}" ${ln(u*.6)}/>`);
+  o+=stoneIn(c,0,g.W/2,g.H).map(([a,b])=>`<rect x="${Z}" y="${g.H-b}" width="${T}" height="${b-a}" fill="${mainS}" ${ln(u)}/>`).join('')+dh(0,g.D,g.H+12*u,g.H,u);
+  html+=wrap('From the side, cut in half','Cut through the middle. Wall on the left.',-12*u,-12*u,g.D+24*u,g.H+32*u,s,o)}
+ const plan=(x0,x1,u,arrows)=>{let o=`<rect x="${x0}" y="${-9*u}" width="${x1-x0}" height="${9*u}" fill="${WL}"/><rect x="${F1}" y="0" width="${g.W-2*F1}" height="${Z}" fill="#fff6dd"/>`;
+  o+=bits(g.W,(v,w,a,b,f)=>`<rect x="${v}" y="${a}" width="${w}" height="${b}" fill="${f}" ${ln(u*.6)}/>`)+stoneIn(c,1,g.H*.435,g.W).map(([a,b])=>`<rect x="${a}" y="${Z}" width="${b-a}" height="${T}" fill="${mainS}" ${ln(u)}/>`).join('');
+  if(arrows){const A=(p)=>{const [a,b]=p.slice(-2),t=Math.atan2(b[1]-a[1],b[0]-a[0]),h=2.6*u;return ink('M'+p.map(q=>q.join(' ')).join('L')+[2.6,-2.6].map(k=>`M${b[0]} ${b[1]}l${h*Math.cos(t+k)} ${h*Math.sin(t+k)}`).join(''),'#c0660a',.7*u,' stroke-linejoin="round"')},ym=Z/2,S=stoneIn(c,1,g.H*.435,g.W),hx=i=>S[i+1]?(S[i][1]+S[i+1][0])/2:g.W/2,yl=Z-B/2;
+   o+=A([[N,ym],[-34,ym+Z*.3]])+A([[N,ym],[-6,0],[-40,Z*.45]])+A([[F1+O,yl],[hx(0)-12,0],[hx(0)+6,g.D+11*u]])}
+  return o};
+ const s=Math.min(1.9,(wc-70)/g.W),u=3.2/s;let two=wrap('From above, cut in half','Looking down. Wall at the top. The slab stands off the wall, with nothing closing its edges.',-15*u,-10*u,g.W+30*u,g.D+23*u,s,plan(-14*u,g.W+14*u,u)+dh(0,g.W,g.D+7*u,g.D,u));
+ {const s=Math.min(2.6,(wc-20)/210),u=3.2/s;two+=wrap('Where the light goes','The outer strip washes the wall around the slab. The inner strip bounces off the white wall and comes out through the holes.',-50,-9*u,210,g.D+24*u,s,`<clipPath id="nb"><rect x="-50" y="-99" width="210" height="999"/></clipPath><g clip-path="url(#nb)">${plan(-50,160,u,1)}</g>`)}
+ $('lt').innerHTML=html+`<div style="display:grid;gap:26px;min-width:0">${two}</div>`;
+ $('ltx').textContent=`The slab is fixed to a hidden metal frame that holds it ${n1(Z)} mm off the wall. One LED strip faces out from all four edges, and a second one faces in to light the pattern. These views follow your sizes.`;
+ const out=2*(g.W+g.H-4*N)/1000,inn=2*(g.W+g.H-4*(F1+O))/1000;
+ $('ltn').innerHTML=`<p style="font-size:14px;line-height:1.45;margin-top:18px;max-width:86ch"><b>About ${n1(out+inn)} metres of LED strip for one lamp: ${n1(out)} m facing out and ${n1(inn)} m facing in.</b> The strips and frame are drawn at guessed sizes, so measure the ones you buy. The middle of the pattern may look dimmer than its edges. Test it with a card front before you carve stone. Have an electrician choose the strips and driver and do the wiring.</p>`;
+}
 function ledLight(l){ // strips run round the inside of the four sides, tight behind the carved front
- const z=zOf(l.n),g={W:z.w,H:z.h,D:z.d},T=20,wc=$('sheet').clientWidth-42,c=cut(l,l.pieces[0],scales(l,z)),mainS=tn(l.n,'white').q,B=l.led.back,O=l.led.out,LED='#ffb300';
+ const z=zOf(l.n),g={W:z.w,H:z.h,D:z.d},T=20,wc=$('sheet').clientWidth-42,c=cut(l,l.pieces[0],scales(l,z)),mainS=tn(l.n,'white').q,B=l.led.back,O=l.led.out,E=l.led.open||0,LED='#ffb300';
  keys([['Stone','#efe6da'],['LED strip in its channel',LED],['Hanging rail',MT],['Wall, painted white behind',WL]]);
  const ln=u=>`stroke="#1f2b2a" stroke-width="${.5*u}" stroke-linejoin="round"`,wrap=(t,s1,x,y,w,h,s,o)=>`<div class="pc"><h4>${t}</h4><p>${s1}</p><svg viewBox="${x} ${y} ${w} ${h}" width="${(w*s).toFixed(1)}" height="${(h*s).toFixed(1)}" role="img" aria-label="${t}">${o}</svg></div>`;
  // where a straight slice crosses the holes: solid stone is what is left
- const solid=(axis,at,len)=>{const x=[];for(const h of c.holes){const v=[];h.forEach((p,i)=>{const n=h[(i+1)%h.length],a=p[axis]-at,b=n[axis]-at;if(a<0!=b<0)v.push(p[1-axis]+(n[1-axis]-p[1-axis])*a/(a-b))});v.sort((a,b)=>a-b);for(let i=0;i+1<v.length;i+=2)x.push([v[i],v[i+1]])}x.sort((a,b)=>a[0]-b[0]);const o=[];let p=0;for(const [a,b] of x){o.push([p,a]);p=b}o.push([p,len]);return o};
+ const solid=(axis,at,len)=>stoneIn(c,axis,at,len);
  let html='';
  {const s=Math.min(1.5,(wc-70)/g.W,400/g.H),u=3.2/s,y=v=>g.H-v,path=h=>'M'+h.map(p=>p[0].toFixed(1)+' '+y(p[1]).toFixed(1)).join('L')+'Z';
-  let o=`<rect x="${T}" y="${T}" width="${g.W-2*T}" height="${g.H-2*T}" fill="#fff6dd"/><rect x="60" y="${T+18}" width="${g.W-120}" height="26" fill="${MT}"/><rect x="${T+O/2}" y="${T+O/2}" width="${g.W-2*T-O}" height="${g.H-2*T-O}" fill="none" stroke="${LED}" stroke-width="${O}"/>`;
+  let o=`<rect x="${T}" y="${T}" width="${g.W-2*T}" height="${g.H-2*T}" fill="#fff6dd"/><rect x="60" y="${E?E+O+8:T+18}" width="${g.W-120}" height="26" fill="${MT}"/>`+(E?[T,g.W-T-O].map(x=>`<rect x="${x}" y="${E+O+6}" width="${O}" height="${g.H-2*(E+O+6)}" fill="${LED}"/>`).join('')+[E,g.H-E-O].map(y=>`<rect x="${T}" y="${y}" width="${g.W-2*T}" height="${O}" fill="${LED}"/>`).join(''):`<rect x="${T+O/2}" y="${T+O/2}" width="${g.W-2*T-O}" height="${g.H-2*T-O}" fill="none" stroke="${LED}" stroke-width="${O}"/>`);
   o+=`<path d="M0 0H${g.W}V${g.H}H0Z${c.holes.map(path).join('')}" fill="${mainS}" fill-opacity=".55" fill-rule="evenodd" ${ln(u)}/>`+dh(0,g.W,g.H+7*u,g.H,u)+dv(g.H,0,-7*u,0,u);
-  html+=wrap('From the front','The stone is drawn see-through. The strip runs all the way round, behind the plain border.',-15*u,-3*u,g.W+19*u,g.H+18*u,s,o)}
+  html+=wrap('From the front',E?'The stone is drawn see-through. The side strips light the pattern. The top one shines up and the bottom one shines down.':'The stone is drawn see-through. The strip runs all the way round, behind the plain border.',-15*u,-3*u,g.W+19*u,g.H+18*u,s,o)}
  {const s=Math.min(1.5,400/g.H,(wc-90)/(g.D+40)),u=3.2/s,mx=c.out[1][0]/2;let o=`<rect x="${-10*u}" y="${-4*u}" width="${10*u}" height="${g.H+8*u}" fill="${WL}"/><rect x="0" y="0" width="${g.D}" height="${g.H}" fill="#fff6dd"/>`;
-  o+=`<path d="M0 0H${g.D}L${g.D-T} ${T}H0ZM0 ${g.H}H${g.D}L${g.D-T} ${g.H-T}H0Z" fill="${mainS}" ${ln(u)}/>`+solid(0,mx,g.H).map(([a,b],i,q)=>i==0||i==q.length-1?`<path d="${i?`M${g.D} ${g.H-a}H${g.D-T}V${T}L${g.D} 0Z`:`M${g.D} ${g.H-b}H${g.D-T}V${g.H-T}L${g.D} ${g.H}Z`}" fill="${mainS}" ${ln(u)}/>`:`<rect x="${g.D-T}" y="${g.H-b}" width="${T}" height="${b-a}" fill="${mainS}" ${ln(u)}/>`).join('');
-  for(const y of [T,g.H-T-O])o+=`<rect x="${g.D-T-B}" y="${y}" width="${B}" height="${O}" fill="${LED}" ${ln(u*.6)}/>`;
-  o+=`<path d="M0 ${T+18}h8v13l7 -7v20h-15z" fill="${MT}"/>`+dh(0,g.D,g.H+7*u,g.H,u);
-  html+=wrap('From the side, cut in half','Cut through the middle. Wall on the left.',-12*u,-5*u,g.D+24*u,g.H+20*u,s,o)}
+  if(E)o+=solid(0,mx,g.H).map(([a,b])=>`<rect x="${g.D-T}" y="${g.H-b}" width="${T}" height="${b-a}" fill="${mainS}" ${ln(u)}/>`).join('');else o+=`<path d="M0 0H${g.D}L${g.D-T} ${T}H0ZM0 ${g.H}H${g.D}L${g.D-T} ${g.H-T}H0Z" fill="${mainS}" ${ln(u)}/>`+solid(0,mx,g.H).map(([a,b],i,q)=>i==0||i==q.length-1?`<path d="${i?`M${g.D} ${g.H-a}H${g.D-T}V${T}L${g.D} 0Z`:`M${g.D} ${g.H-b}H${g.D-T}V${g.H-T}L${g.D} ${g.H}Z`}" fill="${mainS}" ${ln(u)}/>`:`<rect x="${g.D-T}" y="${g.H-b}" width="${T}" height="${b-a}" fill="${mainS}" ${ln(u)}/>`).join('');
+  for(const y of E?[E,g.H-E-O]:[T,g.H-T-O])o+=`<rect x="${g.D-T-B}" y="${y}" width="${B}" height="${O}" fill="${LED}" ${ln(u*.6)}/>`;
+  o+=`<path d="M0 ${E?E+O+8:T+18}h8v13l7 -7v20h-15z" fill="${MT}"/>`+dh(0,g.D,g.H+7*u,g.H,u);
+  if(E)for(const [y,k] of [[E-6,-1],[g.H-E+6,1]]){const x=(g.D-T)*.5,e=k<0?-13*u:g.H+3*u;o+=ink(`M${x} ${y}V${e}M${x-2*u} ${e-k*2.4*u}L${x} ${e}L${x+2*u} ${e-k*2.4*u}`,'#c0660a',.9*u)}
+  html+=wrap('From the side, cut in half',`Cut through the middle. Wall on the left.${E?' Light flows out at both ends.':''}`,-12*u,(E?-15:-5)*u,g.D+24*u,g.H+(E?30:20)*u,s,o)}
  // looking down on a slice at mid height
  const s=Math.min(1.9,(wc-70)/g.W,340/g.W*1.6),u=3.2/s,plan=(x0,x1,s,u,ray)=>{let o=`<rect x="${x0}" y="${-9*u}" width="${x1-x0}" height="${9*u}" fill="${WL}"/><rect x="0" y="0" width="${g.W}" height="${g.D}" fill="#fff6dd"/>`,row=g.H*.5;
    o+=`<path d="M0 0V${g.D}L${T} ${g.D-T}V0ZM${g.W} 0V${g.D}L${g.W-T} ${g.D-T}V0Z" fill="${mainS}" ${ln(u)}/>`;const S=solid(1,row,g.W);S.forEach(([a,b],i)=>{const e=i==0?`M0 ${g.D}H${b}V${g.D-T}H${T}Z`:i==S.length-1?`M${g.W} ${g.D}H${a}V${g.D-T}H${g.W-T}Z`:`M${a} ${g.D}H${b}V${g.D-T}H${a}Z`;o+=`<path d="${e}" fill="${mainS}" ${ln(u)}/>`});
@@ -256,11 +288,11 @@ function ledLight(l){ // strips run round the inside of the four sides, tight be
  let two=wrap('From above, cut in half','Looking down. Wall at the top. The light bounces off the white wall and comes out through the holes.',-15*u,-10*u,g.W+30*u,g.D+23*u,s,plan(-14*u,g.W+14*u,s,u)+dh(0,g.W,g.D+7*u,g.D,u));
  {const s=Math.min(2.6,(wc-20)/190),u=3.2/s;two+=wrap('Why you can\'t see the strip','The red line is the steepest you can look in through the nearest hole. It passes well clear of the strip.',-8,-9*u,190,g.D+30*u,s,`<clipPath id="nb"><rect x="-8" y="-99" width="190" height="999"/></clipPath><g clip-path="url(#nb)">${plan(-8,182,s,u,1)}</g>`+left(152,g.D+13*u,'You, looking in',u,'#c03a1b','middle'))}
  $('lt').innerHTML=html+`<div style="display:grid;gap:26px;min-width:0">${two}</div>`;
- $('ltx').textContent='The LED strip sits in a slim channel round the inside of the four stone sides, tight behind the plain border. The lamp hangs on a two-part rail fixed to the wall. These views follow your sizes.';
- $('ltn').innerHTML=`<p style="font-size:14px;line-height:1.45;margin-top:18px;max-width:86ch"><b>About ${n1(2*(g.W+g.H-4*T)/1000)} metres of LED strip for one lamp.</b> The strip and channel are drawn ${O} mm wide, a guess, so measure the one you buy. The middle may look dimmer than the edges, because the light comes in from the sides. Test it with a card front before you carve stone. If it is too dim, make the lamp deeper. Have an electrician choose the strip and driver and do the wiring.</p>`;
+ $('ltx').textContent=E?'The stone sides close the left and right. Strips behind the front light the pattern, and one more at each end shines up and down the wall. The lamp hangs on a two-part rail. These views follow your sizes.':'The LED strip sits in a slim channel round the inside of the four stone sides, tight behind the plain border. The lamp hangs on a two-part rail fixed to the wall. These views follow your sizes.';
+ $('ltn').innerHTML=`<p style="font-size:14px;line-height:1.45;margin-top:18px;max-width:86ch"><b>About ${n1((E?2*(g.H-2*(E+O+6))+2*(g.W-2*T):2*(g.W+g.H-4*T))/1000)} metres of LED strip for one lamp.</b> The strip and channel are drawn ${O} mm wide, a guess, so measure the one you buy. The middle may look dimmer than the edges, because the light comes in from the sides. Test it with a card front before you carve stone. If it is too dim, make the lamp deeper. Have an electrician choose the strip and driver and do the wiring.</p>`;
 }
 function light(l){
- if(l.led)return ledLight(l);keys(KB);
+ if(l.led)return l.led.frame?haloLight(l):ledLight(l);keys(KB);
  const f=fitting(l,zOf(l.n)),{g,S,F,plates,bulbs,bars,pegs}=f,wc=$('sheet').clientWidth-42,B=b=>BULB[b.k],flat=b=>Math.abs(b.a)==90,mainS={honey:'#f3d5a4',white:'#efe6da',green:'#bfdcbb'}[l.n==27?'white':Object.keys(l.base)[0].replace('10','')],col=c=>c=='green'?'#bfdcbb':mainS;
  const Q=(p,at)=>p.map(q=>at(q).map(v=>v.toFixed(1)).join(',')).join(' ');
  // a bulb seen from its side, standing at the origin and pointing up
@@ -358,7 +390,7 @@ $('ruler').innerHTML=`<svg width="${101*96/25.4}" height="${6*96/25.4}" viewBox=
 // ---- fields and totals
 const priceBox=(s,p)=>`<div><label class="lab" for="${p}-${s}">Price per m²</label><span class="unit"><input type="text" inputmode="decimal" id="${p}-${s}" data-price="${s}" autocomplete="off"><i>AED</i></span></div>`;
 const nm=s=>`<span class="name"><span class="dot" style="background-image:url(${'stones/t-'+TX[s]+'.webp?v=9bf5f50f'})"></span>${ST[s][0]}</span>`;
-$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=76d9c03a" alt="" loading="lazy"><img class="bd" alt="" hidden></span>${l.name}</button>`).join('');
+$('pick').innerHTML=LAMPS.map(l=>`<button data-n="${l.n}"><span class="t"><img src="img/${l.n}.webp?v=da9b8b39" alt="" loading="lazy"><img class="bd" alt="" hidden></span>${l.name}</button>`).join('');
 $('rows').innerHTML=LAMPS.map(l=>`<tr data-r="${l.n}"><td class="nm"><button class="link" data-n="${l.n}">${l.n}. ${l.name}</button></td><td data-l="Height, mm"><input type="text" inputmode="decimal" id="h-${l.n}" data-h="${l.n}" aria-label="${l.name} height in mm" autocomplete="off"></td><td data-l="Units"><input type="text" inputmode="numeric" id="q-${l.n}" data-q="${l.n}" placeholder="0" aria-label="Units of ${l.name}" autocomplete="off"></td><td data-l="Width × depth"></td><td class="r" data-l="m²"></td><td class="r" data-l="Sq ft"></td><td class="r" data-l="Cost, AED"></td></tr>`).join('');
 const put=(e,v)=>{if(e&&e!==document.activeElement&&e.value!==String(v))e.value=v};
 function lampView(){ // when the style changes
@@ -380,6 +412,25 @@ function stonePick(l){ // the stone list, one for each colour of stone in the la
  document.querySelectorAll('#pick button').forEach(b=>{const n=+b.dataset.n,c=Object.keys(by[n].base).map(k=>pickOf(n,k)).find(s=>!GEN[stem(s)]),i=b.querySelector('.bd');i.hidden=!c;if(c&&i.dataset.s!==c){i.dataset.s=c;i.src='stones/t-'+TX[c]+'.webp?v=9bf5f50f'}});
 }
 function openList(b,back){document.querySelectorAll('.sl').forEach(e=>{const on=e.id=='so-'+b;e.hidden=!on;e.parentNode.querySelector('.cur').setAttribute('aria-expanded',on)});const was=openB;openB=b;if(b){const e=$('so-'+b),s=e.querySelector('[aria-selected=true]');e.scrollTop=Math.max(0,s.offsetTop-120);s.focus({preventScroll:true});const r=e.getBoundingClientRect(),over=r.bottom-innerHeight+12;if(over>0)scrollBy({top:over,behavior:'auto'})}else if(back&&was)document.querySelector(`[data-open="${was}"]`).focus({preventScroll:true})}
+// ---- the cut file: every piece once, laid out in a row, real mm, one layer for each kind of cut
+function cutFile(l){
+ const s=scales(l,zOf(l.n)),r=v=>(+v).toFixed(4),E=[],ACI={OUTLINE:7,HOLES:1,POCKET_10MM:5,GROOVE:3,ANGLED_EDGE:30,LABELS:8};let X=0;
+ const line=(lay,q,closed,b)=>{E.push('0','POLYLINE','8',lay,'66','1','10','0.0','20','0.0','30','0.0','70',closed?'1':'0');q.forEach(p=>E.push('0','VERTEX','8',lay,'10',r(p[0]),'20',r(p[1]),'30','0.0','42',b||'0.0'));E.push('0','SEQEND','8',lay)};
+ const text=(x,y,h,t)=>E.push('0','TEXT','8','LABELS','10',r(x),'20',r(y),'30','0.0','40',String(h),'1',t.replace(/[^ -~]/g,''));
+ for(const p of l.pieces){const c=cut(l,p,s),mv=q=>q.map(a=>[a[0]+X,a[1]]),[w,h]=box(c.out),same=Math.abs(s[0]-s[1])<1e-6,rose=new Map(same&&p.rose?p.rose[1].map(a=>[a[0],a]):[]);
+  line('OUTLINE',mv(c.out),1);
+  c.holes.forEach((q,i)=>{const a=rose.get(i);if(!a)return line('HOLES',mv(q),1);const k=s[0],R=p.rose[0]*k,x=a[1]*k+X,y=a[2]*k;line('HOLES',[[x+R,y+R],[x+R,y-R],[x-R,y-R],[x-R,y+R]],1,'-1.0')}); // four half circles, exact
+  c.pk.forEach(q=>line('POCKET_10MM',mv(q),1));
+  for(const [x,y,R,name] of c.rd)E.push('0','CIRCLE','8',/Pocket/.test(name)?'POCKET_10MM':'HOLES','10',r(x+X),'20',r(y),'30','0.0','40',r(R));
+  let run=[];const flush=()=>{if(run.length){const a=run[0],b=run.at(-1),shut=run.length>3&&Math.hypot(a[0]-b[0],a[1]-b[1])<.01;line('GROOVE',mv(shut?run.slice(0,-1):run),shut)}run=[]};
+  for(const [a,b] of c.gr){const e=run.at(-1);if(!e||Math.hypot(e[0]-a[0],e[1]-a[1])>.01){flush();run=[a]}run.push(b)}flush();
+  for(const [a,b,,x] of c.bv)line('ANGLED_EDGE',mv([a,b]));
+  const t=[`${p.id}. ${p.name}: cut ${p.q}${p.mir?', '+p.mir+' mirrored':''}, ${p.t} mm thick`,...(p.face&&p.face!='front'?[`Drawn from the ${p.face}`]:[]),...(c.bv.length?['Angled edges: '+[...new Set(c.bv.map(b=>+b[3].deg.toFixed(1)+' deg from square'))].join(', ')]:[]),...(c.gr.length&&l.led?['GROOVE is 3 mm deep, not through']:[])];
+  t.forEach((q,i)=>text(X,-20-14*i,8,q));X+=Math.max(w,t[0].length*6.4)+60}
+ text(0,-104,8,`${l.n}. ${l.name}. Units: mm. Lines are the finished size: offset the tool to the waste side. Cut a test piece first.`);
+ const L=Object.entries(ACI);return ['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','4','9','$MEASUREMENT','70','1','0','ENDSEC','0','SECTION','2','TABLES','0','TABLE','2','LAYER','70',String(L.length),...L.flatMap(([n,c])=>['0','LAYER','2',n,'70','0','62',String(c),'6','CONTINUOUS']),'0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES',...E,'0','ENDSEC','0','EOF',''].join('\r\n')}
+$('dxf').addEventListener('click',()=>{const l=by[S.sel],z=zOf(l.n),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cutFile(l)],{type:'application/dxf'}));a.download=`${l.n} ${l.name} ${n1(z.w)}x${n1(z.h)} mm.dxf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)});
+$('cat').value='lamps';$('cat').addEventListener('change',e=>{const c=e.target,on=c.value=='lamps';document.querySelector('main').hidden=$('pick').hidden=!on;$('soon').hidden=on;$('soonh').textContent=c.selectedOptions[0].text;scrollTo(0,0)});
 let listKey='';
 function paint(draws=true){
  const l=by[S.sel],z=sizeLamp(l,zOf(l.n)),nq=qOf(l.n),o=ord(l.n,nq||1),small=tooSmall(l,z),same=isOrig(l.n);
