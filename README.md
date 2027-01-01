@@ -10,7 +10,8 @@ A small website for sizing stone wall lamps and stone casings for switches, sock
 - Lets you pick the stone for each lamp, or for each colour in a mixed lamp, from a list with small pictures. The lit picture is painted with that stone, with the veins running round the corners.
 - Saves a cut file (DXF) for a CNC or waterjet machine, in real mm at the size you set, with outlines, holes, pockets, grooves and angled edges on separate layers.
 - Has a category list for wall lamps, switch casings, socket casings and speaker casings. Every category now has designs.
-- Switch and socket casings are one piece of stone around a real metal plate: Don Marco's S1 stainless steel range. Pick 2, 3 or 4 gang toggle switches or one of 24 socket types, and one of 7 metal colours, and compare all 7 on the stone you chose. The plate can sit on the stone or behind it. Plate sizes (86 x 90 and 146 x 90 mm) come from the maker's data sheets. Where the parts sit on the plate is measured from photos, so buy one and measure it first. The stone is only a cover: an electrician does the electrical part.
+- Switch casings are one piece of stone that hides the switch's own metal plate, so only the metal toggle knobs come through. Pick 2, 3 or 4 gang and one of 7 knob colours, and compare all 7 on the stone you chose. The knobs are drawn from Don Marco's S1 range: the plate sizes (86 x 90 and 146 x 90 mm) come from its data sheets, and the knob positions and lengths are measured from photos, so buy one and measure it first.
+- Socket casings cover complete switched sockets, with one 80 mm round hole for each. In both cases the stone is only a cover, and an electrician does the electrical part.
 - Shows a cutting drawing with sizes in mm, at page size or true size, a side view of every angled edge, and how the pieces meet.
 - Shows how each lamp and speaker casing goes on the wall and lifts off again without tools. [HANGING.md](HANGING.md) explains the methods and which design uses which.
 - Joins corners at an angle, with an unfolded layout so the veins can run round them.
@@ -38,7 +39,7 @@ This repo is the master copy. Every change is made here first, on the `main` bra
 | `public/fit.js` | Where the light sits behind the stone, with typical bulb sizes |
 | `public/lamps.js` | The 25 lamps and all their pieces |
 | `public/switches.js` | The switch casings, in the same layout as the lamps |
-| `public/sockets.js` | The socket casings, in the same shapes and sizes as the switch casings, so they match side by side |
+| `public/sockets.js` | The socket casings, in the same layout as `lamps.js` |
 | `public/speakers.js` | The speaker casings: a stone rim and back for a flat, square speakerphone that slips in, with its corner microphones left open and cloth over its face. The wall casings hang on a hidden plate, and the cable slot is open to the edge |
 | `public/sw/` | The light and shade of each casing, and the knobs and screws |
 | `public/art.js` | Each lamp picture as shapes, ready to be painted with any stone |
